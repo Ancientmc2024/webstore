@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Season Reset — Infrastructure Dashboard — LaughTale Admin</title>
+  <link rel="icon" href="../favicon.ico">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/season-reset.css">
+</head>
+<body>
+
+  <!-- Auth Gate -->
+  <div class="auth-overlay" id="gate">
+    <div class="auth-box">
+      <div class="auth-icon">
+        <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+      </div>
+      <h2>Infrastructure Dashboard</h2>
+      <p>Season reset tool dengan monitoring infrastruktur Supabase. Login sebagai superadmin untuk melanjutkan.</p>
+      <input type="email" class="auth-input" id="email-input" placeholder="Email admin" autocomplete="email">
+      <input type="password" class="auth-input" id="pw-input" placeholder="Password" autocomplete="current-password">
+      <div id="auth-error" style="display:none;color:#f87171;font-size:12px;margin-bottom:10px;text-align:left"></div>
+      <button class="btn btn-danger" style="width:100%;justify-content:center" id="auth-btn">Authenticate</button>
+    </div>
+  </div>
+
+  <!-- Main UI -->
+  <div class="shell" id="main-ui" style="display:none">
+    <!-- ═══ Side Rail ═══ -->
+    <aside class="side-rail">
+      <a href="./index.html" class="rail-back">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 12H5m0 0l7 7m-7-7l7-7"/></svg>
+        Admin Panel
+      </a>
+      <div class="rail-title">Season Reset</div>
+      <div class="rail-sub">Infrastructure dashboard + database reset tool. Data BDS (gem, particle, pity) tidak tersentuh.</div>
+      <div class="rail-sep"></div>
+
+      <!-- DB Capacity -->
+      <div class="rail-stat">
+        <div class="rail-stat-label">Database Usage</div>
+        <div class="rail-stat-val accent" id="rail-db-usage">...</div>
+        <div class="rail-meter"><div class="rail-meter-fill" id="rail-db-meter" style="width:0%;background:var(--green)"></div></div>
+        <div class="rail-stat-sub">Free tier: 500 MB limit</div>
+      </div>
+
+      <div class="rail-stat">
+        <div class="rail-stat-label">Total Rows (All Tables)</div>
+        <div class="rail-stat-val" id="sum-total">...</div>
+      </div>
+      <div class="rail-stat">
+        <div class="rail-stat-label">Tabel Terpilih</div>
+        <div class="rail-stat-val" id="sum-selected">0</div>
+      </div>
+      <div class="rail-stat">
+        <div class="rail-stat-label">Rows Akan Dihapus</div>
+        <div class="rail-stat-val red" id="sum-delete">0</div>
+      </div>
+
+      <div class="rail-sep"></div>
+
+      <!-- Storage Summary -->
+      <div class="rail-stat">
+        <div class="rail-stat-label">Storage Buckets</div>
+        <div class="rail-stat-val" id="rail-storage-val" style="font-size:1rem">...</div>
+        <div class="rail-stat-sub" id="rail-storage-sub">...</div>
+      </div>
+
+      <div class="rail-footer">
+        <span>Laughtale Admin v5.0</span>
+        <span>Supabase · PostgreSQL 17.6</span>
+      </div>
+    </aside>
+
+    <!-- ═══ Main Content ═══ -->
+    <main class="main-scroll">
+      <div style="max-width:800px">
+
+        <!-- ── Alert Banners ── -->
+        <div class="alert-strip alert-danger fade-in">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <div><strong>Destruktif &amp; Permanen.</strong> Tabel yang dicentang akan dihapus seluruhnya (TRUNCATE via DELETE). Data SAFE auto re-populate via sync BDS (~5 menit). Data PERMANEN hilang selamanya.</div>
+        </div>
+        <div class="alert-strip alert-info fade-in fade-in-d1">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          <div><strong>Iron rule:</strong> Tool ini hanya DELETE, tidak menulis ke <code>leaderboard_sync</code>. Pastikan <code>OFFLINE_MODE = false</code> di behavior pack setelah reset.</div>
+        </div>
+
+        <!-- ═══ SECTION: Infrastructure Overview ═══ -->
+        <div class="sec-title fade-in fade-in-d2">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          <span>Infrastructure Overview</span>
+        </div>
+
+        <div class="infra-grid fade-in fade-in-d2">
+          <div class="infra-card">
+            <div class="infra-icon" style="background:var(--accent-muted);color:var(--accent)">
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+            </div>
+            <div class="infra-val" id="infra-db-size">...</div>
+            <div class="infra-label">Database Size</div>
+            <div class="infra-sub"><span id="infra-db-cap">...</span> of 500 MB</div>
+          </div>
+          <div class="infra-card">
+            <div class="infra-icon" style="background:var(--green-muted);color:var(--green)">
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+            </div>
+            <div class="infra-val" id="infra-tables">...</div>
+            <div class="infra-label">Public Tables</div>
+            <div class="infra-sub">schema: public</div>
+          </div>
+          <div class="infra-card">
+            <div class="infra-icon" style="background:var(--yellow-muted);color:var(--yellow)">
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            </div>
+            <div class="infra-val" id="infra-total-rows">...</div>
+            <div class="infra-label">Total Rows</div>
+            <div class="infra-sub">all public tables</div>
+          </div>
+          <div class="infra-card">
+            <div class="infra-icon" style="background:var(--purple-muted);color:var(--purple)">
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            </div>
+            <div class="infra-val" id="infra-cache-hit">...</div>
+            <div class="infra-label">Cache Hit Ratio</div>
+            <div class="infra-sub">buffer cache</div>
+          </div>
+        </div>
+
+        <!-- Secondary Infra Row -->
+        <div class="infra-grid fade-in fade-in-d2" style="grid-template-columns:repeat(3,1fr);margin-bottom:20px">
+          <div class="infra-card">
+            <div class="infra-val" style="font-size:1.1rem" id="infra-connections">...</div>
+            <div class="infra-label">Connections</div>
+            <div class="infra-sub">active / max</div>
+          </div>
+          <div class="infra-card">
+            <div class="infra-val" style="font-size:1.1rem" id="infra-pg-version">...</div>
+            <div class="infra-label">PostgreSQL</div>
+            <div class="infra-sub">aarch64-linux</div>
+          </div>
+          <div class="infra-card">
+            <div class="infra-val" style="font-size:1.1rem" id="infra-region">...</div>
+            <div class="infra-label">Region</div>
+            <div class="infra-sub">Singapore</div>
+          </div>
+        </div>
+
+        <!-- ═══ SECTION: Disk Allocation ═══ -->
+        <div class="sec-title fade-in fade-in-d3">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21.21 15.89A10 10 0 118 2.83"/><path d="M22 12A10 10 0 0012 2v10z"/></svg>
+          <span>Disk Allocation by Table</span>
+        </div>
+        <div class="card fade-in fade-in-d3">
+          <div id="donut-chart"><div style="text-align:center;padding:20px;color:var(--text-faint);font-size:12px">Loading chart...</div></div>
+        </div>
+
+        <!-- ═══ SECTION: Storage Buckets ═══ -->
+        <div class="sec-title fade-in fade-in-d3">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg>
+          <span>Storage Buckets</span>
+        </div>
+        <div id="storage-grid" class="bucket-grid fade-in fade-in-d3"></div>
+
+        <!-- ═══ SECTION: Table Selection ═══ -->
+        <div class="sec-title fade-in fade-in-d3">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+          <span>Table Selection</span>
+        </div>
+        <div class="card fade-in fade-in-d3">
+          <div class="card-head">
+            <span class="card-title">Pilih Tabel untuk Reset</span>
+            <div class="btn-row">
+              <button class="btn btn-ghost" id="check-safe" style="padding:5px 11px;font-size:11.5px">SAFE Only</button>
+              <button class="btn btn-ghost" id="check-all" style="padding:5px 11px;font-size:11.5px">Pilih Semua</button>
+              <button class="btn btn-ghost" id="check-none" style="padding:5px 11px;font-size:11.5px">Hapus Semua</button>
+              <button class="btn btn-ghost" id="refresh-counts" style="padding:5px 11px;font-size:11.5px">
+                <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/></svg>
+                Refresh
+              </button>
+            </div>
+          </div>
+          <div id="table-list"></div>
+        </div>
+
+        <!-- ═══ SECTION: Impact Analysis ═══ -->
+        <div class="sec-title">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+          <span>Pre-Reset Impact Analysis</span>
+        </div>
+        <div class="impact-grid">
+          <div class="impact-card">
+            <div class="impact-val" style="color:var(--red)" id="impact-rows">0</div>
+            <div class="impact-label">Rows to Delete</div>
+          </div>
+          <div class="impact-card">
+            <div class="impact-val" style="color:var(--yellow)" id="impact-space">0 B</div>
+            <div class="impact-label">Space to Free</div>
+          </div>
+          <div class="impact-card">
+            <div class="impact-val" style="color:var(--purple)" id="impact-index">0 B</div>
+            <div class="impact-label">Index Overhead</div>
+          </div>
+        </div>
+
+        <!-- ═══ SECTION: Execute ═══ -->
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">Eksekusi</span>
+          </div>
+          <p style="color:var(--text-muted);font-size:12.5px;margin-bottom:14px;line-height:1.6">Export backup dulu (opsional), lalu klik Reset. Konfirmasi 2x sebelum delete dijalankan. Log audit tercatat di bawah.</p>
+          <div class="progress-track" id="progress-track" style="display:none"><div class="progress-fill" id="progress-fill"></div></div>
+          <div class="btn-row" style="margin-bottom:14px">
+            <button class="btn btn-accent" id="export-btn" disabled onclick="exportSelectedTables()">
+              <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Export Backup
+            </button>
+            <button class="btn btn-danger" id="execute-btn" disabled>Eksekusi Reset (0 tabel)</button>
+          </div>
+          <div class="log-box" id="log" style="display:none"></div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="../libs/supabase.js"></script>
+  <script src="../js/config.js"></script>
+  <script src="js/season-reset.js"></script>
+</body>
+</html>

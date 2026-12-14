@@ -1,0 +1,1438 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<base href="/admin/">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Admin Panel — Laughtale SMP</title>
+<!-- PWA -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#4a8fff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="LT Admin">
+<link rel="apple-touch-icon" href="../assets/logo.jpeg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="css/admin.css">
+<link rel="stylesheet" href="css/finance.css">
+<link rel="stylesheet" href="css/admin-enhance.css">
+<link rel="stylesheet" href="css/admin-panels.css?v=2">
+<link rel="stylesheet" href="css/mobile.css">
+<style>
+/* ─── Page-specific overrides ─── */
+.topbar { height: 50px; padding: 0 16px; }
+
+.filter-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 13px; }
+.filter-bar label { font-size: 11px; color: var(--text-faint); font-weight: 600; }
+.filter-bar select, .filter-bar input {
+  background: var(--surface2); border: 1px solid var(--border);
+  border-radius: var(--r-md); color: var(--text);
+  padding: 6px 10px; font-size: 12.5px; outline: none; font-family: inherit;
+}
+
+@keyframes oeditIn {
+  from { opacity:0; transform:translateY(14px) scale(0.97); }
+  to   { opacity:1; transform:translateY(0) scale(1); }
+}
+
+/* Req cards */
+.req-card { background: var(--surface2); }
+
+/* order-time */
+.order-time { font-size: 11.5px; color: var(--text-faint); }
+.order-tags { display: flex; flex-wrap: wrap; gap: 5px; margin: 7px 0; }
+.price-tag  { color: var(--green); font-weight: 600; }
+.btn-edit-order, .btn-delete-order {
+  padding: 5px 9px; font-size: 11.5px; border-radius: var(--r-sm);
+  border: 1px solid var(--border2); background: var(--surface2);
+  color: var(--text-muted); cursor: pointer; transition: all var(--t-normal);
+}
+.btn-edit-order:hover   { border-color: rgba(74,143,255,.35); color: var(--accent); background: var(--accent-muted); }
+.btn-delete-order:hover { border-color: rgba(248,113,113,.3); color: #fca5a5; background: var(--red-muted); }
+
+/* Finance V2 modal open state */
+.fv2-modal-overlay[style*="flex"] { display: flex; }
+
+/* ════════════════════════════════════════════════════
+   PLAYER MINI STATS — untuk kartu Player Online
+   ════════════════════════════════════════════════════ */
+.fv2-player-mini-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 7px;
+  margin: 10px 0 8px;
+}
+
+.fv2-pmini-card {
+  background: rgba(255,255,255,0.028);
+  border: 1px solid rgba(255,255,255,0.055);
+  border-radius: 8px;
+  padding: 8px 6px;
+  text-align: center;
+  transition: border-color 160ms, background 160ms;
+}
+.fv2-pmini-card:hover {
+  border-color: rgba(74,143,255,0.2);
+  background: rgba(74,143,255,0.04);
+}
+
+.fv2-pmini-val {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--text-main);
+  letter-spacing: -0.5px;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.fv2-pmini-label {
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-faint);
+  margin-top: 3px;
+  white-space: nowrap;
+}
+
+/* Responsive: stack 2x2 on narrow */
+@media (max-width: 480px) {
+  .fv2-player-mini-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ── Player dot fix (dipakai oleh admin-finance.js & admin-finance-v2.js) ── */
+.fv2-player-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--text-faint);
+  flex-shrink: 0;
+  transition: background 300ms, box-shadow 300ms;
+}
+.fv2-player-dot.online {
+  background: var(--green);
+  box-shadow: 0 0 0 3px rgba(52,211,153,0.2);
+  animation: playerDotPulse 2s ease-in-out infinite;
+}
+.fv2-player-dot.offline { background: var(--red); }
+@keyframes playerDotPulse {
+  0%,100% { box-shadow: 0 0 0 3px rgba(52,211,153,0.2); }
+  50%     { box-shadow: 0 0 0 6px rgba(52,211,153,0.04); }
+}
+
+/* ── Charts row-b responsive fix ── */
+@media (max-width: 760px) {
+  .fv2-charts-row-b {
+    grid-template-columns: 1fr !important;
+  }
+  .fv2-player-mini-stats {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+@media (max-width: 480px) {
+  .fv2-player-mini-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .fv2-pmini-val { font-size: 0.95rem; }
+}
+
+/* ── Topbar Notif Bell ── */
+.topbar-notif {
+  position:relative; background:none; border:1px solid var(--border);
+  border-radius:8px; padding:6px 8px; cursor:pointer;
+  color:var(--text-muted); transition:all .15s; display:flex; align-items:center;
+}
+.topbar-notif:hover { border-color:var(--accent); color:var(--accent); background:var(--accent-muted); }
+.topbar-notif-badge {
+  position:absolute; top:-5px; right:-5px;
+  background:#f87171; color:#fff; font-size:9px; font-weight:800;
+  min-width:16px; height:16px; border-radius:99px;
+  display:inline-flex; align-items:center; justify-content:center;
+  padding:0 3px; line-height:1;
+}
+
+/* ── Mobile order cards (Semua Pesanan) ── */
+@media (max-width: 768px) {
+  .orders-stats-strip { grid-template-columns: repeat(2, 1fr) !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════ AUTH SCREEN ═══════════ -->
+<div id="auth-screen">
+
+  <!-- Left: Brand panel -->
+  <div class="auth-left">
+    <div class="auth-left-glow"></div>
+    <div class="auth-left-grid"></div>
+
+    <div class="auth-brand">
+      <div class="auth-brand-mark">
+        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <rect x="2" y="3" width="20" height="14" rx="2"/>
+          <line x1="8" y1="21" x2="16" y2="21"/>
+          <line x1="12" y1="17" x2="12" y2="21"/>
+        </svg>
+      </div>
+      <span class="auth-brand-name">Laughtale SMP</span>
+    </div>
+
+    <div class="auth-hero">
+      <div class="auth-hero-eyebrow">Admin Panel</div>
+      <div class="auth-hero-title">Server<br>Configuration</div>
+      <p class="auth-hero-desc">Kelola konfigurasi server Laughtale SMP dari satu panel terpusat yang aman.</p>
+
+      <div class="auth-status-list">
+        <div class="auth-status-item">
+          <div class="auth-status-left">
+            <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <rect x="2" y="3" width="20" height="14" rx="2"/>
+              <line x1="8" y1="21" x2="16" y2="21"/>
+              <line x1="12" y1="17" x2="12" y2="21"/>
+            </svg>
+            <div>
+              <span class="auth-status-label">Server Status</span>
+              <span class="auth-status-sub">laughtale.my.id</span>
+            </div>
+          </div>
+          <div class="auth-dot auth-dot-green"></div>
+        </div>
+        <div class="auth-status-item">
+          <div class="auth-status-left">
+            <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+            <div>
+              <span class="auth-status-label">Supabase Auth</span>
+              <span class="auth-status-sub">Row Level Security aktif</span>
+            </div>
+          </div>
+          <div class="auth-dot auth-dot-blue"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="auth-left-foot">
+      <span>2025 Laughtale SMP</span>
+      <span>v2.1</span>
+    </div>
+  </div>
+
+  <!-- Right: Form area -->
+  <div class="auth-right">
+    <div class="auth-tabs-bar">
+      <button class="auth-tab active" id="tab-pill-login"    onclick="switchAuthTab('login')">Masuk</button>
+      <button class="auth-tab"        id="tab-pill-register" onclick="switchAuthTab('register')">Daftar Admin</button>
+    </div>
+
+    <div class="auth-slide-track" id="auth-slide-track">
+
+      <!-- LOGIN -->
+      <div class="auth-slide-panel" id="auth-panel-login">
+        <div class="auth-form-wrap">
+          <div class="auth-form-heading">Selamat datang</div>
+          <p class="auth-form-sub">Masuk menggunakan akun admin yang sudah terdaftar.</p>
+
+          <div id="auth-error" class="alert alert-error" style="display:none">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+            </svg>
+            <span id="auth-error-msg"></span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Email</label>
+            <div class="input-wrap">
+              <span class="input-icon">
+                <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                  <polyline points="22,6 12,13 2,6"/>
+                </svg>
+              </span>
+              <input class="form-input" id="login-email" type="email" placeholder="admin@laughtale.my.id" autocomplete="email">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Password</label>
+            <div class="input-wrap">
+              <span class="input-icon">
+                <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                </svg>
+              </span>
+              <input class="form-input" id="login-password" type="password" placeholder="••••••••" autocomplete="current-password">
+              <button class="input-eye" type="button" onclick="togglePw('login-password',this)" tabindex="-1">
+                <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <button class="btn-primary" onclick="doLogin()" id="login-btn">
+            <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
+              <polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/>
+            </svg>
+            Masuk ke Panel
+          </button>
+
+          <!-- Forgot password -->
+          <div id="forgot-msg" class="alert" style="display:none; margin-top:12px">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>
+            </svg>
+            <span id="forgot-msg-text"></span>
+          </div>
+          <div style="text-align:right; margin-top:10px">
+            <button class="auth-forgot-btn" onclick="doForgotPassword()" id="forgot-btn">Lupa password?</button>
+          </div>
+
+          <div class="auth-switch">Belum punya akses? <button onclick="switchAuthTab('register')">Daftar sekarang</button></div>
+        </div>
+      </div>
+
+      <!-- REGISTER -->
+      <div class="auth-slide-panel" id="auth-panel-register">
+        <div class="auth-form-wrap">
+          <div class="auth-form-heading">Ajukan Akses</div>
+          <p class="auth-form-sub">Permintaanmu dikirim ke super admin untuk di-review dan disetujui.</p>
+
+          <div id="req-error" class="alert alert-error" style="display:none">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+            </svg>
+            <span id="req-error-msg"></span>
+          </div>
+          <div id="req-success" class="alert alert-success" style="display:none">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+            <span>Permintaan terkirim! Tunggu persetujuan super admin.</span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Nama Tampilan</label>
+            <div class="input-wrap">
+              <span class="input-icon">
+                <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+                </svg>
+              </span>
+              <input class="form-input" id="req-display" type="text" placeholder="cth: Blackdamen">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email</label>
+            <div class="input-wrap">
+              <span class="input-icon">
+                <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                  <polyline points="22,6 12,13 2,6"/>
+                </svg>
+              </span>
+              <input class="form-input" id="req-email" type="email" placeholder="kamu@email.com">
+            </div>
+          </div>
+          <div class="form-row-2" style="margin-bottom:13px">
+            <div class="form-group" style="margin-bottom:0">
+              <label class="form-label">Password</label>
+              <div class="input-wrap">
+                <span class="input-icon">
+                  <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                  </svg>
+                </span>
+                <input class="form-input" id="req-password" type="password" placeholder="Min. 6 karakter" autocomplete="new-password">
+              </div>
+            </div>
+            <div class="form-group" style="margin-bottom:0">
+              <label class="form-label">Konfirmasi</label>
+              <div class="input-wrap">
+                <span class="input-icon">
+                  <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                  </svg>
+                </span>
+                <input class="form-input" id="req-password2" type="password" placeholder="Ulangi" autocomplete="new-password">
+              </div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Role yang Diminta</label>
+            <select class="form-input" id="req-role">
+              <option value="admin">Admin</option>
+              <option value="moderator">Moderator</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Alasan <span style="color:var(--text-faint);font-weight:400;text-transform:none;letter-spacing:0">(opsional)</span></label>
+            <textarea class="form-input" id="req-reason" rows="2" placeholder="Kenapa kamu ingin jadi admin?" style="resize:vertical;min-height:58px;"></textarea>
+          </div>
+
+          <button class="btn-primary" onclick="doRequestAccess()" id="req-submit-btn">
+            <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
+            </svg>
+            Kirim Permintaan
+          </button>
+          <div class="auth-switch">Sudah punya akun? <button onclick="switchAuthTab('login')">Masuk di sini</button></div>
+          <p style="font-size:11px;color:var(--text-faint);text-align:center;margin-top:10px;line-height:1.6;">Akunmu aktif setelah disetujui super admin.</p>
+        </div>
+      </div>
+
+    </div><!-- /auth-slide-track -->
+  </div><!-- /auth-right -->
+</div><!-- /auth-screen -->
+
+
+<!-- ═══════════ APP ═══════════ -->
+<div id="app">
+  <div class="topbar">
+    <button class="hamburger" id="hamburger-btn" aria-label="Toggle menu" onclick="toggleSidebar()">
+      <svg id="hamburger-icon" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <line x1="3" y1="6" x2="21" y2="6"/>
+        <line x1="3" y1="12" x2="21" y2="12"/>
+        <line x1="3" y1="18" x2="21" y2="18"/>
+      </svg>
+    </button>
+    <div class="topbar-brand">
+      <div class="topbar-brand-mark">
+        <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <rect x="2" y="3" width="20" height="14" rx="2"/>
+          <line x1="8" y1="21" x2="16" y2="21"/>
+          <line x1="12" y1="17" x2="12" y2="21"/>
+        </svg>
+      </div>
+      <span class="topbar-brand-name">Laughtale SMP</span>
+    </div>
+    <div class="topbar-sep"></div>
+    <span class="topbar-breadcrumb" id="topbar-section">Info Server</span>
+    <div class="topbar-right">
+      <button class="topbar-notif" id="topbar-notif-btn" onclick="showSection('orders',document.getElementById('nav-orders'))" title="Pesanan Pending">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        <span class="topbar-notif-badge" id="topbar-notif-badge" style="display:none">0</span>
+      </button>
+      <span class="topbar-user-name" id="topbar-email">—</span>
+      <span class="role-badge" id="topbar-role">admin</span>
+      <button class="btn-logout" onclick="doLogout()">Keluar</button>
+    </div>
+  </div>
+
+  <div class="app-body">
+    <!-- ═══ SIDEBAR ═══ -->
+    <div class="sidebar">
+      <div class="sidebar-back" onclick="goToMain()">
+        <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <polyline points="15 18 9 12 15 6"/>
+        </svg>
+        Panel Utama
+      </div>
+
+      <div class="nav-group-label">Overview</div>
+      <div class="nav-item active" onclick="showSection('dashboard',this)">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+          <rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>
+        </svg>
+        Dashboard
+      </div>
+
+      <div class="nav-group-label">Server</div>
+      <div class="nav-item" onclick="showSection('server',this)">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <rect x="2" y="3" width="20" height="14" rx="2"/>
+          <line x1="8" y1="21" x2="16" y2="21"/>
+          <line x1="12" y1="17" x2="12" y2="21"/>
+        </svg>
+        Info Server
+      </div>
+      <div class="nav-item" onclick="showSection('server-status',this)">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path d="M5 12.55a11 11 0 0 1 14.08 0"/>
+          <path d="M1.42 9a16 16 0 0 1 21.16 0"/>
+          <path d="M8.53 16.11a6 6 0 0 1 6.95 0"/>
+          <circle cx="12" cy="20" r="1"/>
+        </svg>
+        Server Status
+      </div>
+      <div class="nav-item" onclick="showSection('maintenance',this)">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+        Maintenance
+      </div>
+      <div class="nav-item" onclick="showSection('season',this)">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+        </svg>
+        Season &amp; World
+      </div>
+
+      <div class="nav-group-label">Toko</div>
+      <div class="nav-item" onclick="showSection('orders',this)" id="nav-orders">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <path d="M16 10a4 4 0 0 1-8 0"/>
+        </svg>
+        Pesanan Masuk
+        <span class="nav-badge" id="orders-badge" style="display:none">0</span>
+      </div>
+      <div class="nav-item" onclick="showSection('all-orders',this)">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/>
+          <line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/>
+          <line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/>
+        </svg>
+        Semua Pesanan
+      </div>
+      <div class="nav-item" onclick="showSection('gem-topup',this)" id="nav-gem-topup">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path d="M6 3h12l4 6-10 13L2 9z"/><path d="M6 3l6 6 6-6"/><path d="M2 9h20"/>
+        </svg>
+        Topup Gem / Koin
+        <span class="nav-badge" id="topup-badge" style="display:none">0</span>
+      </div>
+      <!-- Nav items tambahan diinjeksi oleh admin-shop.js -->
+
+      <div class="nav-group-label">Admin</div>
+      <div class="nav-item" onclick="showSection('admins-wa',this)">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.37 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.96a16 16 0 0 0 6 6l1.27-.73a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+        </svg>
+        Admin WhatsApp
+      </div>
+      <div class="nav-item" onclick="showSection('finance-v2',this)" id="nav-finance-v2">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <line x1="12" y1="1" x2="12" y2="23"/>
+          <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+        </svg>
+        Keuangan
+      </div>
+      <div class="nav-item" id="nav-access-requests" style="display:none" onclick="showSection('access-requests',this)">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+          <circle cx="9" cy="7" r="4"/>
+          <path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+        </svg>
+        Permintaan Akses
+        <span class="nav-badge" id="access-req-badge" style="display:none">0</span>
+      </div>
+
+      <div class="nav-group-label">Integrasi</div>
+      <div class="nav-item" onclick="showSection('mimi-inka',this)" id="nav-mimi-inka">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path d="M12 2a2 2 0 0 1 2 2c0 .74-.4 1.39-1 1.73V7h1a7 7 0 0 1 7 7h1a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-1v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1H2a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h1a7 7 0 0 1 7-7h1V5.73c-.6-.34-1-.99-1-1.73a2 2 0 0 1 2-2z"/>
+          <circle cx="9" cy="13" r="1" fill="currentColor"/>
+          <circle cx="15" cy="13" r="1" fill="currentColor"/>
+          <path d="M10 17a3 3 0 0 0 4 0"/>
+        </svg>
+        Mimi Inka
+      </div>
+      <div class="nav-item" onclick="showSection('glyph-sheets',this)" id="nav-glyph-sheets">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>
+          <rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>
+        </svg>
+        Glyph Sheets
+      </div>
+    </div><!-- /sidebar -->
+
+    <!-- ═══════════ MAIN CONTENT ═══════════ -->
+    <div class="main-content">
+
+      <!-- ── MIMI INKA ── -->
+      <div class="section" id="sec-mimi-inka">
+        <div class="page-header" style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:10px">
+          <div>
+            <div class="page-title">Mimi Inka</div>
+            <div class="page-sub">Daftar semua title &amp; nametag player — termasuk tampilan glyph</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <input type="text" id="mimi-search" placeholder="Cari player..."
+              style="background:var(--surface2);border:1px solid var(--border);border-radius:var(--r-md);
+                     color:var(--text);padding:6px 12px;font-size:12px;outline:none;font-family:inherit;width:175px">
+            <!-- Auto-refresh countdown -->
+            <div id="mimi-timer" style="display:flex;align-items:center;gap:6px;background:rgba(52,211,153,.08);padding:4px 10px;border-radius:20px;border:1px solid rgba(52,211,153,.2)" title="Auto-refresh">
+              <svg width="14" height="14" viewBox="0 0 24 24" style="transform:rotate(-90deg)">
+                <circle cx="12" cy="12" r="10" stroke="var(--border)" stroke-width="3" fill="none"/>
+                <circle id="mimi-timer-ring" cx="12" cy="12" r="10" stroke="#34d399" stroke-width="3" fill="none"
+                  stroke-dasharray="62.8" stroke-dashoffset="0" style="transition:stroke-dashoffset 1s linear"/>
+              </svg>
+              <span id="mimi-timer-txt" style="font-size:10px;color:#34d399;font-weight:700;font-variant-numeric:tabular-nums;width:22px;text-align:right">60s</span>
+            </div>
+            <button id="mimi-refresh" class="btn-ghost" style="font-size:11.5px;padding:5px 12px;display:inline-flex;align-items:center;gap:5px">
+              <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+              Refresh
+            </button>
+          </div>
+        </div>
+        <div id="mimi-body" style="margin-top:4px">
+          <div class="empty-state">Klik Refresh atau buka halaman ini untuk memuat data.</div>
+        </div>
+      </div>
+
+      <!-- ── DASHBOARD ── -->
+      <div class="section active" id="sec-dashboard">
+        <div class="page-header">
+          <div class="page-title">Dashboard</div>
+          <div class="page-sub">Ringkasan aktivitas server & toko hari ini</div>
+        </div>
+        <div id="dash-clock" style="display:flex;flex-direction:column;gap:2px;margin-bottom:16px"></div>
+        <div class="orders-stats-strip" id="dash-stats-strip">
+          <div class="ostat-card">
+            <div class="ostat-num" id="dash-pending" style="color:#fbbf24">—</div>
+            <div class="ostat-label">Pesanan Pending</div>
+          </div>
+          <div class="ostat-card">
+            <div class="ostat-num" id="dash-done">—</div>
+            <div class="ostat-label">Selesai Hari Ini</div>
+          </div>
+          <div class="ostat-card">
+            <div class="ostat-num" id="dash-revenue" style="color:#34d399">—</div>
+            <div class="ostat-label">Revenue Hari Ini</div>
+          </div>
+          <div class="ostat-card">
+            <div class="ostat-num" id="dash-requests">—</div>
+            <div class="ostat-label">Request Akses</div>
+          </div>
+        </div>
+        <div class="dash-pc-grid">
+          <!-- Kolom kiri: recent orders -->
+          <div class="card" style="margin-top:12px">
+            <div class="card-header">
+              <div class="card-title">Pesanan Terbaru</div>
+              <button class="btn-ghost" style="font-size:11px;padding:4px 10px;display:inline-flex;align-items:center;gap:4px" onclick="showSection('orders',document.getElementById('nav-orders'))">
+                Lihat Semua
+                <svg width="10" height="10" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+              </button>
+            </div>
+            <div id="dash-recent-orders"><div class="empty-state">Memuat...</div></div>
+          </div>
+          <!-- Kolom kanan: quick actions (hanya tampil di PC via CSS) -->
+          <div class="dash-sidebar" style="margin-top:12px;display:flex;flex-direction:column;gap:10px">
+            <div class="card" style="margin:0">
+              <div class="card-header" style="margin-bottom:10px;padding-bottom:10px">
+                <div class="card-title">Navigasi Cepat</div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:6px">
+                <button class="btn-ghost" style="padding:10px;font-size:12px;display:flex;align-items:center;gap:8px;width:100%;justify-content:flex-start" onclick="showSection('finance-v2',document.getElementById('nav-finance-v2'))">
+                  <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                  Keuangan
+                </button>
+                <button class="btn-ghost" style="padding:10px;font-size:12px;display:flex;align-items:center;gap:8px;width:100%;justify-content:flex-start" onclick="showSection('gem-topup',document.getElementById('nav-gem-topup'))">
+                  <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 13L2 9z"/><path d="M6 3l6 6 6-6"/><path d="M2 9h20"/></svg>
+                  Topup Gem
+                </button>
+                <button class="btn-ghost" style="padding:10px;font-size:12px;display:flex;align-items:center;gap:8px;width:100%;justify-content:flex-start" onclick="showSection('orders',document.getElementById('nav-orders'))">
+                  <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                  Pesanan Masuk
+                </button>
+                <button class="btn-ghost" style="padding:10px;font-size:12px;display:flex;align-items:center;gap:8px;width:100%;justify-content:flex-start" onclick="showSection('glyph-sheets',document.getElementById('nav-glyph-sheets'))">
+                  <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+                  Glyph Sheets
+                </button>
+                <button class="btn-ghost" style="padding:10px;font-size:12px;display:flex;align-items:center;gap:8px;width:100%;justify-content:flex-start" onclick="showSection('mimi-inka',document.getElementById('nav-mimi-inka'))">
+                  <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2a2 2 0 0 1 2 2c0 .74-.4 1.39-1 1.73V7h1a7 7 0 0 1 7 7h1a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-1v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1H2a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h1a7 7 0 0 1 7-7h1V5.73c-.6-.34-1-.99-1-1.73a2 2 0 0 1 2-2z"/></svg>
+                  Mimi Inka
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── INFO SERVER ── -->
+      <div class="section" id="sec-server">
+        <div class="page-header">
+          <div class="page-title">Info Server</div>
+          <div class="page-sub">Pengaturan dasar server Laughtale SMP</div>
+        </div>
+        <div class="server-live" id="server-live-card">
+          <div class="live-indicator"><div class="live-indicator-dot" id="live-orb-dot"></div></div>
+          <div class="server-live-info">
+            <h4 id="live-status-text">Memuat status...</h4>
+            <p id="live-ip-text">Menghubungi API...</p>
+          </div>
+          <div class="server-live-meta">
+            <strong id="live-players">—</strong>
+            <span id="live-latency">— ms</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Konfigurasi Server</div>
+            <div class="card-icon">
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <rect x="2" y="3" width="20" height="14" rx="2"/>
+                <line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>
+              </svg>
+            </div>
+          </div>
+          <div class="field-group">
+            <div class="field">
+              <label>IP / Domain Server</label>
+              <input id="cfg-server_ip" placeholder="laughtale.my.id:19214">
+              <div class="field-hint">Format: domain:port atau IP:port</div>
+            </div>
+            <div class="field">
+              <label>Platform</label>
+              <select id="cfg-server_type">
+                <option value="Bedrock">Bedrock Edition</option>
+                <option value="Java">Java Edition</option>
+                <option value="Bedrock+Java">Bedrock + Java (Crossplay)</option>
+              </select>
+            </div>
+          </div>
+          <div class="field-group full">
+            <div class="field">
+              <label>Nama Server</label>
+              <input id="cfg-server_name" placeholder="Laughtale SMP">
+            </div>
+          </div>
+          <div class="divider"></div>
+          <div style="font-size:10px;font-weight:700;letter-spacing:0.8px;text-transform:uppercase;color:var(--text-faint);margin-bottom:8px;">Preview</div>
+          <div class="preview-box">
+            <div class="preview-row"><span class="preview-key">IP Server</span><span class="preview-val" id="pv-ip">—</span></div>
+            <div class="preview-row"><span class="preview-key">Platform</span><span class="preview-val" id="pv-type">—</span></div>
+            <div class="preview-row"><span class="preview-key">Nama</span><span class="preview-val" id="pv-name">—</span></div>
+          </div>
+        </div>
+        <div class="save-bar">
+          <span class="save-bar-hint">Perubahan tersimpan langsung ke Supabase.</span>
+          <button class="save-btn" onclick="saveSection('server')">Simpan Info Server</button>
+        </div>
+      </div>
+
+      <!-- ── SERVER STATUS ── -->
+      <div class="section" id="sec-server-status">
+        <div class="page-header"><div class="page-title">Server Status</div><div class="page-sub">Atur bagaimana data status server diambil dan ditampilkan</div></div>
+        <div class="server-live">
+          <div class="live-indicator"><div class="live-indicator-dot" id="ss-orb-dot"></div></div>
+          <div class="server-live-info"><h4 id="ss-status-text">Belum dicek</h4><p id="ss-ip-text">Tekan "Test Koneksi" untuk cek sekarang</p></div>
+          <div class="server-live-meta"><strong id="ss-players">—</strong><span id="ss-latency">— ms</span></div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">API &amp; Polling</div>
+            <div class="card-icon">
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M5 12.55a11 11 0 0 1 14.08 0"/>
+                <path d="M1.42 9a16 16 0 0 1 21.16 0"/>
+                <path d="M8.53 16.11a6 6 0 0 1 6.95 0"/>
+                <circle cx="12" cy="20" r="1"/>
+              </svg>
+            </div>
+          </div>
+          <div class="field-group">
+            <div class="field">
+              <label>API Provider</label>
+              <select id="cfg-status_api_provider" onchange="onProviderChange()">
+                <option value="mcsrvstat">mcsrvstat.us (default)</option>
+                <option value="mcstatus">mcstatus.io</option>
+                <option value="custom">Custom URL</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Interval Auto-Refresh (detik)</label>
+              <input id="cfg-status_refresh_interval" type="number" min="30" max="600" placeholder="60">
+            </div>
+          </div>
+          <div class="field-group full" id="ss-custom-url-wrap" style="display:none">
+            <div class="field">
+              <label>Custom API URL</label>
+              <input id="cfg-status_custom_url" placeholder="https://api.example.com/status/{host}/{port}">
+            </div>
+          </div>
+          <div class="divider"></div>
+          <div class="toggle-row"><div class="toggle-label"><strong>Tampilkan Latency</strong><span>Menampilkan angka latency (ms) di kartu status</span></div><div class="toggle" id="toggle-status_show_latency" onclick="this.classList.toggle('on')"></div></div>
+          <div class="toggle-row"><div class="toggle-label"><strong>Tampilkan Daftar Pemain</strong><span>Menampilkan nama-nama pemain yang sedang online</span></div><div class="toggle" id="toggle-status_show_playerlist" onclick="this.classList.toggle('on')"></div></div>
+          <div class="toggle-row"><div class="toggle-label"><strong>Pause saat Tab Tidak Aktif</strong><span>Hentikan auto-refresh saat pengguna berpindah tab</span></div><div class="toggle on" id="toggle-status_pause_hidden" onclick="this.classList.toggle('on')"></div></div>
+          <div class="divider"></div>
+          <div class="preview-box">
+            <div class="preview-row"><span class="preview-key">URL yang dipakai</span><span class="preview-val" id="pv-api-url" style="font-size:11px;word-break:break-all;text-align:right;max-width:60%">—</span></div>
+            <div class="preview-row"><span class="preview-key">Interval Refresh</span><span class="preview-val" id="pv-refresh-interval">—</span></div>
+          </div>
+        </div>
+        <div class="save-bar">
+          <button class="btn-ghost" onclick="testStatusConnection()" style="display:inline-flex;align-items:center;gap:6px;">
+            <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            Test Koneksi
+          </button>
+          <button class="save-btn" onclick="saveSection('server-status')">Simpan Konfigurasi</button>
+        </div>
+      </div>
+
+      <!-- ── MAINTENANCE ── -->
+      <div class="section" id="sec-maintenance">
+        <div class="page-header"><div class="page-title">Maintenance Mode</div><div class="page-sub">Aktifkan saat server sedang dalam perbaikan</div></div>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Status Maintenance</div>
+            <span class="status-pill pill-online" id="maint-status-pill"><span class="pill-dot"></span>Normal</span>
+          </div>
+          <div class="toggle-row"><div class="toggle-label"><strong>Maintenance Mode</strong><span>Website akan menampilkan halaman maintenance kepada pengunjung</span></div><div class="toggle" id="toggle-maintenance" onclick="toggleMaintenance(this)"></div></div>
+          <div id="maint-on-preview" class="maint-preview-box" style="display:none"><strong>Mode Maintenance Aktif</strong>Website sedang dalam mode perbaikan dan tidak dapat diakses pengunjung.</div>
+          <div class="divider"></div>
+          <div class="field-group full"><div class="field"><label>Pesan Maintenance</label><textarea id="cfg-maintenance_message" placeholder="Server sedang dalam perbaikan. Mohon tunggu sebentar..."></textarea></div></div>
+          <div class="field-group">
+            <div class="field"><label>Estimasi Selesai (ETA)</label><input id="cfg-maintenance_eta" placeholder="cth: 30 menit, 2 jam"></div>
+            <div class="field"><label>Kontak Admin</label><input id="cfg-maintenance_contact" placeholder="Discord: admin#0001"></div>
+          </div>
+        </div>
+        <div class="save-bar"><span class="save-bar-hint">Hati-hati: aktifkan hanya saat diperlukan.</span><button class="save-btn" onclick="saveSection('maintenance')">Simpan Maintenance</button></div>
+      </div>
+
+      <!-- ── SEASON ── -->
+      <div class="section" id="sec-season">
+        <div class="page-header"><div class="page-title">Season &amp; World</div><div class="page-sub">Informasi season dan dunia saat ini</div></div>
+        <div class="season-pc-layout">
+          <div class="card" style="margin-bottom:0">
+            <div class="card-header"><div class="card-title">Info Season</div></div>
+            <div class="field-group">
+              <div class="field"><label>Nomor Season</label><input id="cfg-season" type="number" min="1" placeholder="1"></div>
+              <div class="field"><label>World Seed</label><input id="cfg-seed" placeholder="1234567890"></div>
+            </div>
+            <div class="field-group">
+              <div class="field"><label>Tanggal Mulai Season</label><input id="cfg-season_start" type="date"></div>
+              <div class="field"><label>Status Season</label><select id="cfg-season_status"><option value="active">Aktif</option><option value="hiatus">Hiatus</option><option value="ended">Selesai</option></select></div>
+            </div>
+            <div class="field-group full"><div class="field"><label>Deskripsi Season</label><textarea id="cfg-season_desc" placeholder="Season 1 — Dunia survival baru dimulai!..."></textarea></div></div>
+          </div>
+          <!-- Preview panel (PC sidebar) -->
+          <div class="card" style="margin-bottom:0">
+            <div class="card-header"><div class="card-title">Pratinjau Season</div></div>
+            <div class="preview-box" style="margin-top:0">
+              <div class="preview-row"><span class="preview-key">Nomor Season</span><span class="preview-val" id="pv-season-num">—</span></div>
+              <div class="preview-row"><span class="preview-key">World Seed</span><span class="preview-val" id="pv-season-seed">—</span></div>
+              <div class="preview-row"><span class="preview-key">Tanggal Mulai</span><span class="preview-val" id="pv-season-start">—</span></div>
+              <div class="preview-row"><span class="preview-key">Status</span><span class="preview-val" id="pv-season-status">—</span></div>
+            </div>
+            <div style="margin-top:12px">
+              <div class="field"><label>Deskripsi</label><div id="pv-season-desc" style="font-size:12.5px;color:var(--text-muted);line-height:1.6;min-height:40px">—</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="save-bar" style="margin-top:16px"><span class="save-bar-hint">Info season tampil di halaman utama dan about.</span><button class="save-btn" onclick="saveSection('season')">Simpan Season</button></div>
+      </div>
+
+      <!-- ── ADMIN WA ── -->
+      <div class="section" id="sec-admins-wa">
+        <div class="page-header"><div class="page-title">Admin WhatsApp</div><div class="page-sub">Nomor WhatsApp admin untuk pemesanan di toko</div></div>
+        <!-- PC: 2 kartu side by side -->
+        <div class="wa-cards-grid">
+          <div class="card" style="margin-bottom:0"><div class="card-header"><div class="card-title">Admin Utama (Shop)</div><button class="btn-add" onclick="addAdminWA('main')"><svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Tambah</button></div><div id="wa-main-list"><div class="empty-state">Memuat data...</div></div></div>
+          <div class="card" style="margin-bottom:0"><div class="card-header"><div class="card-title">Admin Gem Coins</div><button class="btn-add" onclick="addAdminWA('gem')"><svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Tambah</button></div><div id="wa-gem-list"><div class="empty-state">Memuat data...</div></div></div>
+        </div>
+        <div class="card" id="wa-add-form" style="display:none;margin-top:12px">
+          <div class="card-header"><div class="card-title" id="wa-add-title">Tambah Admin</div></div>
+          <div class="field-group">
+            <div class="field"><label>Nama Admin</label><input id="wa-new-name" placeholder="Blackdamen"></div>
+            <div class="field"><label>Nomor WhatsApp</label><input id="wa-new-number" placeholder="6282323645879"><div class="field-hint">Format: 62 + nomor tanpa 0</div></div>
+          </div>
+          <div class="form-actions"><button class="btn-ghost" onclick="cancelAddWA()">Batal</button><button class="save-btn" onclick="saveAdminWA()">Simpan</button></div>
+        </div>
+      </div>
+
+      <!-- ── PESANAN MASUK ── -->
+      <div class="section" id="sec-orders">
+        <div class="page-header"><div class="page-title">Pesanan Masuk</div><div class="page-sub">Order yang belum diproses — update real-time</div></div>
+        <div class="orders-stats-strip">
+          <div class="ostat-card"><div class="ostat-num" id="ostat-pending">—</div><div class="ostat-label">Pending</div></div>
+          <div class="ostat-card"><div class="ostat-num" id="ostat-done-today">—</div><div class="ostat-label">Selesai Hari Ini</div></div>
+          <div class="ostat-card"><div class="ostat-num" id="ostat-rev-today">—</div><div class="ostat-label">Pemasukan Hari Ini</div></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:13px;">
+          <span class="live-pill"><span class="live-pill-dot"></span>LIVE</span>
+          <span style="font-size:12px;color:var(--text-faint)">Update otomatis saat pesanan baru masuk.</span>
+          <button class="btn-ghost" style="margin-left:auto;font-size:12px;padding:5px 11px;display:inline-flex;align-items:center;gap:5px;" onclick="ordersRefresh()">
+            <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            Refresh
+          </button>
+        </div>
+        <div id="orders-list"><div class="empty-state">Memuat pesanan...</div></div>
+      </div>
+
+      <!-- ── SEMUA PESANAN ── -->
+      <div class="section" id="sec-all-orders">
+        <div class="page-header"><div class="page-title">Semua Pesanan</div><div class="page-sub">Riwayat seluruh pesanan — pending, selesai, refund, cancelled</div></div>
+        <div class="card" style="padding:13px 16px;margin-bottom:10px;">
+          <div class="filter-bar">
+            <label>Status</label>
+            <select id="ao-filter-status">
+              <option value="">Semua</option>
+              <option value="pending">Pending</option>
+              <option value="selesai">Selesai</option>
+              <option value="refund">Refund</option>
+              <option value="cancelled">Cancelled</option>
+            </select>
+            <label>Cari</label>
+            <input id="ao-search" placeholder="username / item..." style="min-width:140px;flex:1;">
+            <button class="save-btn" style="padding:6px 14px;font-size:12px;" onclick="allOrdersLoad()">Tampilkan</button>
+            <button class="btn-ghost" style="padding:5px 10px;font-size:12px;display:inline-flex;align-items:center;gap:4px;" onclick="allOrdersLoad()">
+              <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+              Refresh
+            </button>
+          </div>
+        </div>
+        <div style="overflow-x:auto;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);">
+          <div id="all-orders-table"><div class="empty-state">Pilih filter dan klik Tampilkan.</div></div>
+        </div>
+      </div>
+
+
+      <!-- ── KEUANGAN (Finance V2) ── -->
+      <div class="section" id="sec-finance-v2">
+        <div class="page-header" style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:10px">
+          <div>
+            <div class="page-title">Keuangan</div>
+            <div class="page-sub">Dashboard keuangan — pemasukan, pengeluaran, donasi &amp; grafik tren</div>
+          </div>
+          <button class="fv2-btn fv2-btn-exp" onclick="financeV2Export()" style="align-self:flex-start">
+            <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            Export Excel
+          </button>
+        </div>
+
+        <!-- Period selector -->
+        <div class="fv2-period-bar">
+          <span style="font-size:11px;font-weight:600;color:var(--text-faint);margin-right:3px">Periode</span>
+          <button class="fv2-period-btn"        onclick="fv2SetPeriod('today',this)">Hari Ini</button>
+          <button class="fv2-period-btn"        onclick="fv2SetPeriod('week',this)">7 Hari</button>
+          <button class="fv2-period-btn active" onclick="fv2SetPeriod('month',this)">Bulan Ini</button>
+          <button class="fv2-period-btn"        onclick="fv2SetPeriod('year',this)">Tahun Ini</button>
+          <button class="fv2-period-btn"        onclick="fv2SetPeriod('all',this)">Semua</button>
+          <input type="hidden" id="fv2-period" value="month">
+        </div>
+
+        <!-- Summary strip -->
+        <div class="fv2-summary">
+          <div class="fv2-sum-card c-in">
+            <div class="fv2-sum-icon"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></div>
+            <div class="fv2-sum-label">Total Pemasukan</div>
+            <div class="fv2-sum-val pos" id="fv2-sum-in">—</div>
+            <div class="fv2-sum-delta" id="fv2-delta-in"><span style="color:var(--text-faint)">Memuat…</span></div>
+          </div>
+          <div class="fv2-sum-card c-out">
+            <div class="fv2-sum-icon"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/><polyline points="17 18 23 18 23 12"/></svg></div>
+            <div class="fv2-sum-label">Total Pengeluaran</div>
+            <div class="fv2-sum-val neg" id="fv2-sum-out">—</div>
+            <div class="fv2-sum-delta" id="fv2-delta-out"><span style="color:var(--text-faint)">Memuat…</span></div>
+          </div>
+          <div class="fv2-sum-card c-don">
+            <div class="fv2-sum-icon"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+            <div class="fv2-sum-label">Total Donasi</div>
+            <div class="fv2-sum-val" style="color:#a78bfa" id="fv2-sum-don">—</div>
+            <div class="fv2-sum-delta" id="fv2-delta-don"><span style="color:var(--text-faint)">Memuat…</span></div>
+          </div>
+          <div class="fv2-sum-card c-bal">
+            <div class="fv2-sum-icon"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+            <div class="fv2-sum-label">Saldo Bersih</div>
+            <div class="fv2-sum-val" id="fv2-sum-bal">—</div>
+            <div class="fv2-sum-delta" id="fv2-delta-bal"><span style="color:var(--text-faint)">Memuat…</span></div>
+          </div>
+        </div>
+
+        <!-- Charts Row A -->
+        <div class="fv2-charts-row">
+          <div class="fv2-chart-card">
+            <div class="fv2-chart-title">Tren Keuangan</div>
+            <div class="fv2-chart-sub">Pemasukan &amp; pengeluaran per hari</div>
+            <div class="fv2-chart-legend">
+              <span class="fv2-leg-item"><span class="fv2-leg-dot" style="background:#34d399"></span>Pemasukan</span>
+              <span class="fv2-leg-item"><span class="fv2-leg-dot" style="background:#f87171"></span>Pengeluaran</span>
+            </div>
+            <div style="position:relative;width:100%;height:180px"><canvas id="fv2-line-chart"></canvas></div>
+          </div>
+          <div class="fv2-chart-card">
+            <div class="fv2-chart-title">Distribusi Pemasukan</div>
+            <div class="fv2-chart-sub">Berdasarkan kategori</div>
+            <div style="display:grid;grid-template-columns:120px 1fr;gap:12px;align-items:center">
+              <div style="position:relative;width:120px;height:120px"><canvas id="fv2-pie-chart"></canvas></div>
+              <div id="fv2-pie-legend" class="fv2-pie-legend"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Charts Row B — FIXED: player card dengan mini stats langsung di HTML -->
+        <div class="fv2-charts-row-b">
+          <div class="fv2-bar-card">
+            <div class="fv2-bar-inner">
+              <div>
+                <div class="fv2-chart-title">Top Kategori Pemasukan</div>
+                <div class="fv2-chart-sub" style="margin-bottom:12px">Berdasarkan jumlah nominal</div>
+                <div style="position:relative;width:100%;height:160px"><canvas id="fv2-bar-chart"></canvas></div>
+              </div>
+              <div>
+                <div class="fv2-chart-title" style="margin-bottom:4px">Breakdown Kategori</div>
+                <div class="fv2-chart-sub" style="margin-bottom:14px">Proporsi kontribusi</div>
+                <div id="fv2-mini-bars"></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Action buttons -->
+        <div class="fv2-actions">
+          <button class="fv2-btn fv2-btn-in"  onclick="financeV2ShowForm('income')"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Pemasukan</button>
+          <button class="fv2-btn fv2-btn-out" onclick="financeV2ShowForm('expense')"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/></svg>Pengeluaran</button>
+          <button class="fv2-btn fv2-btn-don" onclick="financeV2ShowForm('donation')">♦ Donasi</button>
+          <button class="fv2-btn fv2-btn-tr"  onclick="financeV2ShowForm('transfer')"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>Transfer</button>
+          <button class="fv2-btn fv2-btn-adj" onclick="financeV2ShowForm('adjustment')">⚙ Penyesuaian</button>
+        </div>
+
+        <!-- Tabs -->
+        <div class="fv2-tabs">
+          <button class="fv2-tab active" onclick="fv2SwitchTab('transactions',this)">Semua Transaksi</button>
+          <button class="fv2-tab"        onclick="fv2SwitchTab('cashflow',this)">Cashflow Bulanan</button>
+        </div>
+
+        <!-- Tab: Transactions -->
+        <div class="fv2-tab-panel active" id="fv2-panel-transactions">
+          <div class="fv2-filter-bar">
+            <label>Tipe</label>
+            <select id="fv2-filter-type" onchange="financeV2LoadList()">
+              <option value="">Semua</option>
+              <option value="income">Pemasukan</option>
+              <option value="expense">Pengeluaran</option>
+              <option value="donation">Donasi</option>
+              <option value="transfer">Transfer</option>
+              <option value="adjustment">Penyesuaian</option>
+            </select>
+            <label>Kategori</label>
+            <select id="fv2-filter-cat" onchange="financeV2LoadList()">
+              <option value="">Semua</option>
+              <option value="shop">Toko</option>
+              <option value="donation">Donasi</option>
+              <option value="sponsorship">Sponsorship</option>
+              <option value="server">Server</option>
+              <option value="operational">Operasional</option>
+              <option value="event">Event</option>
+              <option value="misc">Lainnya</option>
+            </select>
+            <label>Dari</label>
+            <input type="date" id="fv2-from" onchange="financeV2LoadList()">
+            <label>Sampai</label>
+            <input type="date" id="fv2-to" onchange="financeV2LoadList()">
+            <input id="fv2-search" placeholder="Cari catatan / referensi…" style="flex:1;min-width:120px" oninput="financeV2LoadList()">
+            <button class="btn-ghost" style="padding:5px 9px;font-size:12px;display:inline-flex;align-items:center;" onclick="financeV2LoadList()">
+              <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            </button>
+          </div>
+          <!-- Swipe hint (mobile only, auto-fades) -->
+          <div class="fv2-table-hint">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="8 8 4 12 8 16"/><polyline points="16 8 20 12 16 16"/></svg>
+            Geser kiri/kanan untuk lihat semua kolom
+          </div>
+          <div id="fv2-list"><div class="empty-state">Memuat data...</div></div>
+          <div class="fv2-pagination" id="fv2-pagination" style="display:none">
+            <span id="fv2-pg-info" style="font-size:11.5px;color:var(--text-faint)"></span>
+            <div class="fv2-pg-btns">
+              <button class="fv2-pg-btn" id="fv2-pg-prev" onclick="financeV2PgPrev()">← Prev</button>
+              <button class="fv2-pg-btn" id="fv2-pg-next" onclick="financeV2PgNext()">Next →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab: Cashflow -->
+        <div class="fv2-tab-panel" id="fv2-panel-cashflow">
+          <div id="fv2-cashflow"><div class="empty-state">Klik tab Cashflow untuk memuat.</div></div>
+        </div>
+
+        <!-- Setup DB helper (hidden, accessible via developer tools) -->
+        <div id="fv2-sql-box" style="display:none;margin-top:12px">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+            <span style="font-size:12px;font-weight:600;color:var(--text-muted)">SQL Setup — jalankan di Supabase SQL Editor</span>
+            <div style="display:flex;gap:6px">
+              <button class="btn-ghost" style="font-size:11px;padding:4px 10px;display:inline-flex;align-items:center;gap:4px" onclick="financeV2SetupDB()">
+                <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+                Setup DB
+              </button>
+              <button class="btn-ghost" style="font-size:11px;padding:4px 10px" onclick="financeV2CopySQL()">Copy SQL</button>
+            </div>
+          </div>
+          <pre id="fv2-sql-code" style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:14px;font-size:11.5px;overflow-x:auto;color:var(--text);white-space:pre-wrap;font-family:var(--mono);line-height:1.6"></pre>
+        </div>
+      </div><!-- /sec-finance-v2 -->
+
+      <!-- ── PERMINTAAN AKSES (legacy, hidden for superadmin use) ── -->
+      <div class="section" id="sec-access-requests">
+        <div class="page-header"><div class="page-title">Permintaan Akses Admin</div><div class="page-sub">Review dan setujui atau tolak pendaftaran admin baru</div></div>
+        <div class="orders-stats-strip">
+          <div class="ostat-card"><div class="ostat-num" id="req-stat-pending">—</div><div class="ostat-label">Menunggu</div></div>
+          <div class="ostat-card"><div class="ostat-num" id="req-stat-approved">—</div><div class="ostat-label">Disetujui</div></div>
+          <div class="ostat-card"><div class="ostat-num" id="req-stat-rejected">—</div><div class="ostat-label">Ditolak</div></div>
+        </div>
+        <div class="req-filter-bar">
+          <label style="font-size:11px;color:var(--text-faint);font-weight:600;">Filter</label>
+          <select id="req-filter-status" onchange="loadAccessRequests()">
+            <option value="">Semua</option>
+            <option value="pending">Menunggu</option>
+            <option value="approved">Disetujui</option>
+            <option value="rejected">Ditolak</option>
+          </select>
+          <button class="btn-ghost" style="padding:5px 11px;font-size:12px;display:inline-flex;align-items:center;gap:4px;margin-left:auto;" onclick="loadAccessRequests()">
+            <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            Refresh
+          </button>
+        </div>
+        <div id="access-requests-list"><div class="empty-state">Memuat data...</div></div>
+      </div>
+
+      <!-- ── TOPUP GEM/KOIN ── -->
+      <div class="section" id="sec-gem-topup">
+        <div class="page-header">
+          <div class="page-title">Topup Gem / Koin</div>
+          <div class="page-sub">Kirim gem atau koin ke player secara langsung dari panel admin. BDS memproses otomatis.</div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Kirim Topup</div>
+            <div class="card-icon"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 13L2 9z"/><path d="M6 3l6 6 6-6"/><path d="M2 9h20"/></svg></div>
+          </div>
+          <form id="gt-form" autocomplete="off">
+            <div class="field-group">
+              <div class="field">
+                <label>Nama Player</label>
+                <input id="gt-player" placeholder="Ketik nama persis seperti di game" list="gt-player-list" required>
+                <datalist id="gt-player-list"></datalist>
+                <div class="field-hint">Nama harus sama persis dengan yang terdaftar di server</div>
+              </div>
+              <div class="field">
+                <label>Jumlah</label>
+                <input id="gt-amount" type="number" min="1" max="100000" placeholder="100" required>
+              </div>
+            </div>
+            <div class="field-group">
+              <div class="field">
+                <label>Mata Uang</label>
+                <select id="gt-currency">
+                  <option value="gem">💎 Gem</option>
+                  <option value="coin">🪙 Koin</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Catatan (opsional)</label>
+                <input id="gt-note" placeholder="Contoh: Pembelian Rp50.000">
+              </div>
+            </div>
+            <div class="save-bar">
+              <span class="save-bar-hint">BDS memproses dalam ~30 detik setelah pengiriman.</span>
+              <button type="submit" class="save-btn" id="gt-submit">Kirim Topup</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card" style="margin-top:10px">
+          <div class="card-header">
+            <div class="card-title">Riwayat Topup</div>
+            <button class="btn-ghost" style="font-size:12px;padding:5px 11px;display:inline-flex;align-items:center;gap:5px;" onclick="gtRefresh()">
+              <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+              Refresh
+            </button>
+          </div>
+          <div id="gt-history"><div class="empty-state">Memuat riwayat...</div></div>
+        </div>
+      </div>
+
+    </div><!-- /main-content -->
+  </div><!-- /app-body -->
+</div><!-- /app -->
+
+
+<!-- ── FINANCE V2 MODAL ── -->
+<div class="fv2-modal-overlay" id="fv2-modal" style="display:none" onclick="if(event.target===this)financeV2CloseModal()">
+  <div class="fv2-modal">
+    <div class="fv2-modal-header">
+      <div class="fv2-modal-title" id="fv2-modal-title">Tambah Transaksi</div>
+      <button class="fv2-modal-close" onclick="financeV2CloseModal()">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+    <div class="fv2-modal-body">
+      <input type="hidden" id="fv2-form-type" value="income">
+      <div class="field" style="margin-bottom:12px">
+        <label>Nominal (Rp) <span style="color:var(--red)">*</span></label>
+        <input id="fv2-form-amount" type="number" min="0" placeholder="0" inputmode="numeric" style="width:100%;box-sizing:border-box">
+      </div>
+      <div class="field" style="margin-bottom:12px">
+        <label>Kategori</label>
+        <select id="fv2-form-cat" style="width:100%;box-sizing:border-box"></select>
+      </div>
+      <div class="field" style="margin-bottom:12px">
+        <label>Keterangan</label>
+        <input id="fv2-form-note" type="text" placeholder="Deskripsi transaksi..." style="width:100%;box-sizing:border-box">
+      </div>
+      <div class="field" style="margin-bottom:12px">
+        <label id="fv2-ref-label">Referensi (opsional)</label>
+        <input id="fv2-form-ref" type="text" placeholder="" style="width:100%;box-sizing:border-box">
+      </div>
+      <div class="field">
+        <label>Tanggal</label>
+        <input id="fv2-form-date" type="date" style="width:100%;box-sizing:border-box;color-scheme:dark">
+      </div>
+    </div>
+    <div class="fv2-modal-footer">
+      <button class="btn-ghost" onclick="financeV2CloseModal()">Batal</button>
+      <button class="save-btn" id="fv2-submit-btn" onclick="financeV2Submit()">Simpan Transaksi</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ BOTTOM NAV (mobile only) ═══ -->
+<nav class="bottom-nav" id="bottom-nav" aria-label="Mobile navigation">
+
+  <button class="bnav-item active" id="bnav-dashboard" data-section="dashboard" aria-label="Dashboard">
+    <svg class="bnav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>
+      <rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>
+    </svg>
+    <span class="bnav-label">Dashboard</span>
+  </button>
+
+  <button class="bnav-item" id="bnav-orders" data-section="orders" aria-label="Pesanan">
+    <svg class="bnav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+      <line x1="3" y1="6" x2="21" y2="6"/>
+      <path d="M16 10a4 4 0 01-8 0"/>
+    </svg>
+    <span class="bnav-label">Pesanan</span>
+    <span class="bnav-badge" id="bnav-orders-badge" style="display:none">0</span>
+  </button>
+
+  <button class="bnav-item" id="bnav-recovery" data-section="recovery" aria-label="Recovery">
+    <svg class="bnav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+      <path d="M3 3v5h5"/>
+    </svg>
+    <span class="bnav-label">Recovery</span>
+  </button>
+
+  <button class="bnav-item" id="bnav-mimi" data-section="mimi-inka" aria-label="Mimi Inka">
+    <svg class="bnav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M12 2a2 2 0 0 1 2 2c0 .74-.4 1.39-1 1.73V7h1a7 7 0 0 1 7 7h1a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-1v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1H2a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h1a7 7 0 0 1 7-7h1V5.73c-.6-.34-1-.99-1-1.73a2 2 0 0 1 2-2z"/>
+      <circle cx="9" cy="13" r="1" fill="currentColor"/><circle cx="15" cy="13" r="1" fill="currentColor"/>
+      <path d="M10 17a3 3 0 0 0 4 0"/>
+    </svg>
+    <span class="bnav-label">Mimi</span>
+  </button>
+
+  <button class="bnav-item" id="bnav-more" aria-label="Menu lainnya" onclick="toggleSidebar()">
+    <svg class="bnav-icon" id="bnav-more-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+    </svg>
+    <span class="bnav-label">Menu</span>
+  </button>
+
+</nav>
+
+<div class="sidebar-backdrop" id="sidebar-backdrop" onclick="closeSidebar()"></div>
+<div id="toast"></div>
+
+
+<!-- ═══ SCRIPTS ═══ -->
+<script src="../js/config.js"></script>
+<script src="../libs/supabase.js"></script>
+<script src="js/admin-init.js"></script>
+<script src="js/admin-auth.js" defer></script>
+<script src="js/admin-config.js" defer></script>
+<script src="js/admin-wa.js" defer></script>
+<script src="js/admin-nav.js" defer></script>
+<script src="js/gestures.js" defer></script>
+<script src="js/admin-wa-template.js" defer></script>
+<script src="js/admin-banner.js" defer></script>
+<script src="js/admin-server-status.js" defer></script>
+<script src="js/admin-shop.js" defer></script>
+<script src="js/admin-orders.js?v=3" defer></script>
+<script src="js/admin-users.js" defer></script>
+<script src="js/admin-finance.js" defer></script>
+<script src="js/admin-finance-v2.js" defer></script>
+<script src="js/admin-collapse.js" defer></script>
+<script src="js/admin-activity-log.js" defer></script>
+<script src="js/admin-topup.js?v=2" defer></script>
+<script src="js/admin-glyph-manager.js" defer></script>
+<script src="js/admin-glyph-sheets.js" defer></script>
+<script src="js/admin-recovery.js?v=2" defer></script>
+<script src="js/admin-mimi-inka.js?v=19" defer></script>
+
+
+<!-- Deps -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
+
+<script src="js/admin-dashboard.js" defer></script>
+<script src="js/admin-inline.js" defer></script>
+
+<!-- ═══ PWA: Service Worker + Install Banner ═══ -->
+<script>
+(function () {
+  'use strict';
+
+  /* ── Register Service Worker ── */
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('/admin/sw-admin.js', { scope: '/admin/' })
+        .then(function (reg) {
+          console.log('[SW Admin] Registered:', reg.scope);
+          // Listen for update
+          reg.addEventListener('updatefound', function () {
+            var newSW = reg.installing;
+            if (!newSW) return;
+            newSW.addEventListener('statechange', function () {
+              if (newSW.state === 'installed' && navigator.serviceWorker.controller) {
+                // New version available — skip waiting silently
+                newSW.postMessage({ type: 'SKIP_WAITING' });
+              }
+            });
+          });
+        })
+        .catch(function (err) {
+          console.warn('[SW Admin] Registration failed:', err.message);
+        });
+    });
+  }
+
+  /* ── PWA Install Banner ── */
+  var _deferredPrompt = null;
+  var DISMISS_KEY = 'pwa_admin_banner_dismissed';
+
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    _deferredPrompt = e;
+
+    // Don't show if user dismissed within the last 7 days
+    var dismissed = localStorage.getItem(DISMISS_KEY);
+    if (dismissed && (Date.now() - Number(dismissed)) < 7 * 24 * 3600 * 1000) return;
+
+    // Only show when dashboard is visible (not on login screen)
+    var authScreen = document.getElementById('auth-screen');
+    if (authScreen && authScreen.style.display !== 'none') {
+      // Delay until login
+      var _waitLogin = setInterval(function () {
+        var auth = document.getElementById('auth-screen');
+        if (!auth || auth.style.display === 'none') {
+          clearInterval(_waitLogin);
+          setTimeout(_showBanner, 1500);
+        }
+      }, 800);
+    } else {
+      setTimeout(_showBanner, 1500);
+    }
+  });
+
+  function _showBanner() {
+    if (document.getElementById('pwa-install-banner')) return;
+    var banner = document.createElement('div');
+    banner.id = 'pwa-install-banner';
+    banner.innerHTML =
+      '<img src="../assets/logo.jpeg" class="pwa-icon" alt="">' +
+      '<div class="pwa-text">' +
+        '<div class="pwa-title">Pasang LT Admin</div>' +
+        '<div class="pwa-sub">Install sebagai aplikasi — akses cepat tanpa browser</div>' +
+      '</div>' +
+      '<button class="pwa-btn-install" id="pwa-btn-install">Install</button>' +
+      '<button class="pwa-btn-dismiss" id="pwa-btn-dismiss" title="Tutup">&times;</button>';
+    document.body.appendChild(banner);
+
+    document.getElementById('pwa-btn-install').addEventListener('click', function () {
+      banner.remove();
+      if (_deferredPrompt) {
+        _deferredPrompt.prompt();
+        _deferredPrompt.userChoice.then(function (choice) {
+          if (choice.outcome === 'accepted') {
+            console.log('[PWA] Admin app installed');
+          }
+          _deferredPrompt = null;
+        });
+      }
+    });
+
+    document.getElementById('pwa-btn-dismiss').addEventListener('click', function () {
+      banner.remove();
+      localStorage.setItem(DISMISS_KEY, String(Date.now()));
+    });
+  }
+
+  /* Hide banner after install */
+  window.addEventListener('appinstalled', function () {
+    var banner = document.getElementById('pwa-install-banner');
+    if (banner) banner.remove();
+    localStorage.setItem(DISMISS_KEY, String(Date.now() + 365 * 24 * 3600 * 1000));
+  });
+})();
+</script>
+
+<script>
+/* ── Season Preview Live Sync (PC 2-col layout) ── */
+(function () {
+  function syncSeasonPreview() {
+    var num   = document.getElementById('cfg-season');
+    var seed  = document.getElementById('cfg-seed');
+    var start = document.getElementById('cfg-season_start');
+    var stat  = document.getElementById('cfg-season_status');
+    var desc  = document.getElementById('cfg-season_desc');
+
+    var pvNum   = document.getElementById('pv-season-num');
+    var pvSeed  = document.getElementById('pv-season-seed');
+    var pvStart = document.getElementById('pv-season-start');
+    var pvStat  = document.getElementById('pv-season-status');
+    var pvDesc  = document.getElementById('pv-season-desc');
+
+    if (!pvNum) return; /* preview panel not in DOM */
+
+    if (pvNum)   pvNum.textContent   = (num   && num.value)   ? 'Season ' + num.value : '—';
+    if (pvSeed)  pvSeed.textContent  = (seed  && seed.value)  ? seed.value  : '—';
+    if (pvStart) pvStart.textContent = (start && start.value) ? new Date(start.value).toLocaleDateString('id-ID', {day:'numeric',month:'long',year:'numeric'}) : '—';
+    if (pvStat)  {
+      var statMap = { active:'🟢 Aktif', hiatus:'🟡 Hiatus', ended:'🔴 Selesai' };
+      pvStat.textContent = stat ? (statMap[stat.value] || stat.value) : '—';
+    }
+    if (pvDesc)  pvDesc.textContent  = (desc  && desc.value)  ? desc.value  : '—';
+  }
+
+  /* Attach listeners once section is visible */
+  function attachSeasonListeners() {
+    ['cfg-season','cfg-seed','cfg-season_start','cfg-season_status','cfg-season_desc'].forEach(function(id) {
+      var el = document.getElementById(id);
+      if (el) el.addEventListener('input', syncSeasonPreview);
+      if (el) el.addEventListener('change', syncSeasonPreview);
+    });
+    syncSeasonPreview();
+  }
+
+  /* Run after DOM ready */
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', attachSeasonListeners);
+  } else {
+    attachSeasonListeners();
+  }
+
+  /* Also sync when section becomes active */
+  var _origShowSection = window.showSection;
+  if (typeof _origShowSection === 'function') {
+    window.showSection = function(name, el) {
+      _origShowSection(name, el);
+      if (name === 'season') setTimeout(syncSeasonPreview, 100);
+    };
+  }
+
+  /* Expose globally so saveSection can call it */
+  window.syncSeasonPreview = syncSeasonPreview;
+})();
+</script>
+
+</body>
+</html>

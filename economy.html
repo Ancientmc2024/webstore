@@ -1,0 +1,999 @@
+ <!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <meta name="description"
+    content="Laughtale SMP — Analisis ekonomi server dan log aktivitas: distribusi kekayaan, inflasi, pricing intelligence.">
+  <meta name="theme-color" content="#a855f7">
+  <title>Economy — Laughtale SMP</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <style>
+    .eco-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;margin-bottom:.75rem}
+    .eco-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-sm);padding:.85rem .6rem;text-align:center;transition:border-color .2s,transform .15s}
+    .eco-card:hover{border-color:var(--border2);transform:translateY(-1px)}
+    .eco-lbl{font-size:.42rem;color:var(--mute);letter-spacing:.6px;margin-bottom:4px;text-transform:uppercase;font-weight:600}
+    .eco-val{font-family:'JetBrains Mono',monospace;font-size:1rem;font-weight:700;line-height:1}
+    .eco-sub{font-size:.38rem;color:var(--dim);margin-top:3px}
+    .wb{display:flex;height:8px;border-radius:4px;overflow:hidden;border:1px solid var(--border);margin:8px 0}
+    .wb div{height:100%;transition:width .6s}
+    .ptbl{width:100%;border-collapse:separate;border-spacing:0;font-family:'JetBrains Mono',monospace;font-size:.48rem}
+    .ptbl th{text-align:left;color:var(--dim);font-weight:700;padding:8px 10px;border-bottom:1px solid var(--border2);font-size:.4rem;text-transform:uppercase;letter-spacing:1px;background:rgba(15,15,26,0.95);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);position:sticky;top:0;z-index:10}
+    .ptbl td{padding:8px 10px;border-bottom:1px solid rgba(255,255,255,.03);color:var(--text);transition:background .2s, color .2s}
+    .ptbl tr:hover td{background:rgba(168,85,247,.08);color:#fff;border-bottom-color:rgba(168,85,247,.15)}
+    .ptbl tr:last-child td{border-bottom:none}
+    .mod-tabs{display:flex;gap:4px;margin-bottom:.75rem;border-bottom:1px solid var(--border);padding-bottom:6px;flex-wrap:wrap}
+    .mod-tab{font-family:'JetBrains Mono',monospace;font-size:.5rem;font-weight:600;padding:6px 14px;border-radius:var(--r-xs) var(--r-xs) 0 0;background:none;border:1px solid transparent;color:var(--mute);cursor:pointer;letter-spacing:.5px;transition:all .2s;white-space:nowrap}
+    .mod-tab:hover{color:var(--text);background:rgba(255,255,255,.03)}
+    .mod-tab.active{color:var(--ac);border-color:var(--border);border-bottom-color:var(--bg);background:var(--surface)}
+    .mod{display:none}.mod.active{display:block}
+    .sv.bk{color:var(--green)}.sv.ac{color:var(--cyan)}.sv.gc{color:var(--ac)}.sv.tp{color:var(--orange)}
+    .st.clickable{cursor:pointer}
+    .log-amount.coin{color:var(--gold)}.log-amount.add{color:var(--green)}.log-amount.deduct{color:var(--red)}
+    .log-amount.expired{color:var(--mute);font-size:.6rem}
+    .log-amount .cur{font-size:.52rem;font-weight:500;opacity:.7}
+    .log-amount .cur.gem{color:var(--cyan)}.log-amount .cur.coin{color:var(--gold)}
+    .tx{font-size:.52rem;color:var(--red);opacity:.7;display:block}
+    .dup{opacity:.5;font-size:.5rem}
+    .dc-empty{text-align:center;padding:1rem;color:var(--mute);font-size:.6rem;border:1px dashed var(--border);border-radius:var(--r-sm)}
+    .dc-toast{position:fixed;bottom:1.5rem;left:50%;transform:translateX(-50%) translateY(20px);background:rgba(168,85,247,.9);color:#fff;font-family:'JetBrains Mono',monospace;font-size:.62rem;font-weight:600;padding:6px 16px;border-radius:var(--r-xs);opacity:0;transition:all .3s;z-index:100;pointer-events:none}
+    .dc-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+    #inf-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+    #tx-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+    .holder-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .holder-label{font-family:'JetBrains Mono',monospace;font-size:.4rem;color:var(--mute);margin-bottom:4px;letter-spacing:.5px}
+
+    /* ═══ Premium Trend Chart — v2 ═══ */
+    .trend-ohlc-bar{font-family:'JetBrains Mono',monospace;font-size:.44rem;color:var(--dim);margin-bottom:8px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;min-height:28px}
+    .trend-info-line{font-family:'JetBrains Mono',monospace;font-size:.36rem;color:var(--mute);margin-bottom:8px;letter-spacing:.3px}
+    .trend-canvas-wrap{position:relative;width:100%;margin-bottom:8px;border-radius:12px;overflow:hidden;
+      border:1px solid rgba(255,255,255,0.06);
+      box-shadow:inset 0 2px 12px rgba(0,0,0,0.5),0 0 0 1px rgba(168,85,247,0.06),0 8px 32px rgba(0,0,0,0.3);
+      background:linear-gradient(180deg,rgba(15,15,26,0.7) 0%,rgba(9,9,15,0.9) 100%)}
+    #trend-scroll{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;cursor:grab;user-select:none;position:relative}
+    #trend-scroll::-webkit-scrollbar{display:none}
+    #trend-scroll.grabbing{cursor:grabbing}
+    #trend-scroll canvas{display:block}
+    .trend-minimap{height:6px;border-radius:3px;background:rgba(255,255,255,0.035);margin-top:0;position:relative;overflow:hidden;
+      border-top:1px solid rgba(255,255,255,0.04);box-shadow:inset 0 1px 3px rgba(0,0,0,0.3)}
+    .trend-minimap-thumb{height:100%;border-radius:3px;
+      background:linear-gradient(90deg,rgba(168,85,247,0.45),rgba(34,211,238,0.4));
+      position:absolute;transition:left .15s ease,width .15s ease;
+      box-shadow:0 0 6px rgba(168,85,247,0.25)}
+    .trend-toolbar{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+    .trend-zoom{display:flex;align-items:center;gap:4px;margin-left:auto;padding:3px;border-radius:8px;
+      background:rgba(255,255,255,0.025);border:1px solid rgba(255,255,255,0.06);
+      backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+    .trend-zoom button{font-family:'JetBrains Mono',monospace;font-size:.38rem;font-weight:700;padding:5px 12px;border-radius:6px;
+      background:transparent;border:1px solid transparent;color:var(--mute);cursor:pointer;
+      transition:all .2s ease;line-height:1;letter-spacing:.3px}
+    .trend-zoom button:hover{color:var(--text);border-color:rgba(168,85,247,0.25);background:rgba(168,85,247,.06)}
+    .trend-zoom button:active{background:rgba(168,85,247,0.15);color:var(--ac);transform:scale(0.95)}
+    .trend-zoom span{font-family:'JetBrains Mono',monospace;font-size:.36rem;color:var(--dim);min-width:40px;text-align:center;padding:0 6px;
+      border-left:1px solid rgba(255,255,255,0.04);border-right:1px solid rgba(255,255,255,0.04)}
+    .trend-metric-bar .tab{font-size:.42rem;padding:4px 10px;transition:all .2s}
+    .trend-metric-bar .tab.a{box-shadow:0 0 10px rgba(168,85,247,0.12)}
+    #health-content{font-family:'JetBrains Mono',monospace;font-size:.42rem;color:var(--dim);line-height:1.7}
+    .ptbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none}
+    .ptbl-wrap::-webkit-scrollbar{display:none}
+    @keyframes fs{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+    @media(max-width:700px){
+      .eco-grid{grid-template-columns:repeat(2,1fr)}
+      #tx-grid{grid-template-columns:repeat(2,1fr)}
+      .eco-val{font-size:.8rem}
+      .mod-tab{font-size:.42rem;padding:5px 10px}
+      .trend-metric-bar .tab{font-size:.38rem;padding:3px 8px}
+      .trend-ohlc-bar{font-size:.38rem;gap:4px}
+      .ts-grid{grid-template-columns:1fr}
+      .ts-kpi-val{font-size:.56rem}
+      .guide-grid{grid-template-columns:1fr}
+    }
+    @media(max-width:480px){
+      .eco-grid{grid-template-columns:1fr 1fr;gap:.35rem}
+      #inf-grid{grid-template-columns:repeat(3,1fr)}
+      #tx-grid{grid-template-columns:1fr 1fr}
+      .eco-card{padding:.6rem .4rem}
+      .eco-val{font-size:.7rem}
+      .eco-lbl{font-size:.36rem}
+      .ptbl{font-size:.38rem}
+      .ptbl th{font-size:.32rem;padding:4px 5px}
+      .ptbl td{padding:4px 5px;font-size:.38rem}
+      #health-content{font-size:.36rem;line-height:1.6}
+      .mod-tab{font-size:.36rem;padding:4px 8px}
+      .trend-metric-bar .tab{font-size:.32rem;padding:3px 5px}
+      .sec-title{font-size:.42rem !important}
+      .trend-zoom button{padding:5px 10px;font-size:.38rem}
+      .trend-zoom span{font-size:.36rem}
+      .trend-ohlc-bar{font-size:.36rem;gap:3px}
+      .trend-ohlc-bar span{padding:2px 5px !important}
+      .guide-grid{grid-template-columns:1fr;gap:8px}
+      /* Pricing table — autofit kolom, scroll jika overflow */
+      #tbl-price{width:max-content;min-width:100%}
+      #tbl-price th,#tbl-price td{white-space:nowrap;padding:4px 5px;font-size:.36rem}
+      #tbl-price th{font-size:.3rem}
+      /* Pricing basis text wrapping */
+      #pricing-basis{font-size:.32rem !important;word-break:break-all}
+      /* Tax KPI row responsive */
+      .ts-kpi-row{grid-template-columns:repeat(2,1fr) !important;gap:4px}
+      .ts-kpi-val{font-size:.48rem !important}
+      .ts-kpi-lbl{font-size:.28rem}
+      /* Inflation flow tags compact */
+      #inf-flows span{font-size:.3rem !important}
+      /* Trend bottom panel compact */
+      .trend-btm-panel{padding:10px !important;gap:10px !important}
+    }
+
+    /* ════ STORE TAB — Compact, Professional ════ */
+    /* 2-column grid untuk Tax+Store */
+    .ts-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+    /* Guide cards grid — responsive 2-col → 1-col */
+    .guide-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    @media(max-width:900px){.guide-grid{grid-template-columns:1fr}}
+    .ts-col{display:flex;flex-direction:column;gap:8px;min-width:0}
+    .ts-col .cd{padding:10px 12px}
+    .ts-head{background:linear-gradient(180deg,var(--surface),rgba(255,255,255,0.008))}
+    .ts-kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:6px}
+    .ts-kpi{text-align:center;padding:5px 3px;border-radius:4px;background:rgba(0,0,0,.2);border:1px solid rgba(255,255,255,.03)}
+    .ts-kpi-lbl{font-family:'JetBrains Mono',monospace;font-size:.32rem;color:var(--mute);text-transform:uppercase;letter-spacing:.4px;font-weight:600;margin-bottom:2px}
+    .ts-kpi-val{font-family:'JetBrains Mono',monospace;font-size:.62rem;font-weight:700;line-height:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .ts-col .ptbl{font-size:.42rem}
+    .ts-col .ptbl th{font-size:.32rem;padding:4px 6px}
+    .ts-col .ptbl td{padding:4px 6px}
+    .ts-col .sec-title{font-size:.48rem}
+    /* Tax & Simulation tables can scroll horizontally if too wide */
+    .ts-col .cd > table.ptbl{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;white-space:nowrap}
+    .ts-col .cd > table.ptbl thead,
+    .ts-col .cd > table.ptbl tbody{display:table;width:100%;table-layout:fixed}
+    /* Store tables in narrow column — horizontal scroll if needed */
+    .ts-col .st-body{overflow-x:auto;-webkit-overflow-scrolling:touch}
+    .ts-col .st-tbl{min-width:100%;font-size:.42rem}
+    .ts-col .st-tbl th{font-size:.32rem;padding:4px 6px;white-space:nowrap}
+    .ts-col .st-tbl td{padding:4px 6px}
+    .ts-col .st-tbl .name{font-size:.44rem}
+    .ts-col .st-tier-grid{grid-template-columns:repeat(5,1fr);gap:3px;padding:6px 8px}
+    .ts-col .st-tier{padding:4px 2px}
+    .ts-col .st-tier-mult{font-size:.44rem}
+    .ts-col .st-tier-cap,.ts-col .st-tier-lbl{font-size:.3rem}
+    .ts-col .st-cat-hd{padding:8px 10px;gap:6px}
+    .ts-col .st-cat-name{font-size:.52rem}
+    .ts-col .st-cat-tag{display:none}
+    .ts-col .st-cat-sub{font-size:.36rem}
+    .ts-col .st-cat-count{font-size:.32rem;padding:1px 5px}
+    .ts-col .st-search{min-width:100px;max-width:none;flex:1;font-size:.52rem;padding:5px 10px}
+    .ts-col .st-btn{font-size:.4rem;padding:4px 10px}
+    .ts-col .st-legend{font-size:.38rem;padding:6px 10px;line-height:1.5}
+    /* Dalam grid kanan/kiri desktop, hide tier tengah untuk hemat space */
+    .ts-col .st-tbl .tier-mid{display:none}
+    .ts-col .st-tbl .per-unit-col{display:none}
+    /* Mobile stacked (1-col): tampilkan semua data karena ada ruang penuh */
+    @media(max-width:700px){
+      .ts-col .st-tbl .tier-mid{display:table-cell}
+      .ts-col .st-tbl .per-unit-col{display:table-cell}
+      .ts-col .st-tbl{width:max-content;min-width:100%}
+      .ts-col .cd>table.ptbl thead,.ts-col .cd>table.ptbl tbody{table-layout:auto}
+    }
+    .st-hdr{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:10px;padding:10px 12px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-sm)}
+    .st-search{flex:1;min-width:180px;max-width:300px;font-family:'Inter',sans-serif;font-size:.6rem;padding:6px 12px;background:var(--surface2);border:1px solid var(--border);border-radius:6px;color:var(--text);outline:none;transition:border-color .2s}
+    .st-search:focus{border-color:var(--ac)}
+    .st-search::placeholder{color:var(--mute)}
+    .st-cat{margin-bottom:8px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-sm);overflow:hidden}
+    .st-cat-hd{display:flex;align-items:center;gap:10px;padding:10px 14px;cursor:pointer;user-select:none;transition:background .15s;border-left:3px solid transparent}
+    .st-cat-hd:hover{background:rgba(255,255,255,.02)}
+    .st-cat-hd .arr{font-family:'JetBrains Mono',monospace;font-size:.48rem;color:var(--mute);transition:transform .2s;width:10px;display:inline-block}
+    .st-cat.open .st-cat-hd .arr{transform:rotate(90deg)}
+    .st-cat-name{font-weight:700;font-size:.64rem;letter-spacing:.3px}
+    .st-cat-sub{font-family:'JetBrains Mono',monospace;font-size:.4rem;color:var(--mute);margin-left:auto;white-space:nowrap}
+    .st-cat-tag{color:var(--dim);font-size:.44rem;font-family:'Inter',sans-serif}
+    .st-body{display:none;padding:0 8px 10px}
+    .st-cat.open .st-body{display:block}
+    .st-tbl{width:100%;border-collapse:collapse;font-family:'JetBrains Mono',monospace;font-size:.5rem;margin-top:4px}
+    .st-tbl th{text-align:left;color:var(--mute);font-weight:600;padding:6px 10px;border-bottom:1px solid var(--border);font-size:.38rem;text-transform:uppercase;letter-spacing:.5px;background:rgba(0,0,0,.15)}
+    .st-tbl th.num{text-align:center}
+    .st-tbl td{padding:5px 10px;border-bottom:1px solid rgba(255,255,255,.03);color:var(--text);vertical-align:middle}
+    .st-tbl tr:hover td{background:rgba(255,255,255,.015)}
+    .st-tbl td.num{text-align:center;font-family:'JetBrains Mono',monospace}
+    .st-tbl .name{color:var(--text);font-family:'Inter',sans-serif;font-size:.52rem;font-weight:500}
+    .st-tbl .qty{color:var(--mute);font-size:.42rem}
+    .st-tbl .price-1x{color:var(--green);font-weight:700}
+    .st-tbl .price-tier{color:var(--dim);font-size:.44rem}
+    .st-tbl .per-unit{color:var(--mute);font-size:.42rem}
+    .st-tbl tr.hidden{display:none}
+    .st-tier-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:10px 14px;background:rgba(255,255,255,.015);border-bottom:1px solid var(--border);font-family:'JetBrains Mono',monospace;font-size:.4rem}
+    .st-tier{text-align:center;padding:5px 4px;border-radius:4px;border:1px solid rgba(255,255,255,.04);background:rgba(0,0,0,.15)}
+    .st-tier-mult{font-weight:700;font-size:.52rem;margin-bottom:2px}
+    .st-tier-cap{color:var(--mute);font-size:.36rem}
+    .st-tier-lbl{color:var(--dim);font-size:.36rem;text-transform:uppercase;letter-spacing:.3px;margin-top:1px}
+    .st-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px}
+    .st-stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-sm);padding:8px 10px;text-align:center}
+    .st-stat-lbl{font-size:.36rem;color:var(--mute);letter-spacing:.6px;margin-bottom:3px;text-transform:uppercase;font-weight:600}
+    .st-stat-val{font-family:'JetBrains Mono',monospace;font-size:.8rem;font-weight:700;line-height:1}
+    .st-stat-sub{font-size:.36rem;color:var(--dim);margin-top:2px}
+    .st-legend{font-family:'JetBrains Mono',monospace;font-size:.4rem;color:var(--dim);padding:8px 14px;background:rgba(255,255,255,.01);border-left:2px solid var(--ac);margin-bottom:10px;border-radius:4px;line-height:1.6}
+    .st-legend b{color:var(--text)}
+    .st-legend .rule{margin-right:10px;white-space:nowrap}
+    .st-empty{text-align:center;padding:2rem;color:var(--mute);font-size:.6rem;font-family:'JetBrains Mono',monospace}
+    .st-cat-count{display:inline-block;min-width:18px;padding:1px 6px;font-size:.36rem;color:var(--mute);background:rgba(255,255,255,.04);border-radius:8px;font-weight:600;margin-left:4px}
+    .st-btn{font-family:'JetBrains Mono',monospace;font-size:.44rem;padding:5px 12px;background:var(--surface2);border:1px solid var(--border);border-radius:4px;color:var(--text);cursor:pointer;font-weight:600;letter-spacing:.3px;transition:all .15s}
+    .st-btn:hover{border-color:var(--border2);background:rgba(255,255,255,.04)}
+    .st-btn.active{background:rgba(168,85,247,.1);border-color:var(--ac);color:var(--ac)}
+    @media(max-width:700px){
+      .st-tier-grid{gap:3px;padding:8px}
+      .st-tier{padding:3px 2px}
+      .st-tier-mult{font-size:.42rem}
+      .st-tier-cap,.st-tier-lbl{font-size:.3rem}
+      .st-stats{grid-template-columns:repeat(2,1fr)}
+      .st-tbl{font-size:.42rem}
+      .st-tbl th{font-size:.32rem;padding:5px 6px}
+      .st-tbl td{padding:4px 6px}
+      .st-tbl .name{font-size:.46rem}
+      .st-search{min-width:140px}
+    }
+    @media(max-width:480px){
+      .st-stat-val{font-size:.64rem}
+      .st-body{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+      .st-body::-webkit-scrollbar{display:none}
+      .st-tbl{width:max-content;min-width:100%}
+    }
+
+    /* ═══ MARKET ANALYTICS v2 — Advanced ═══ */
+    .mkt-toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+    .mkt-search{flex:1;min-width:150px;max-width:260px;font-family:'Inter',sans-serif;font-size:.52rem;padding:8px 16px;background:var(--surface2);border:1px solid var(--border);border-radius:20px;color:var(--text);outline:none;transition:all .2s;box-shadow:inset 0 1px 3px rgba(0,0,0,0.15)}
+    .mkt-search:focus{border-color:var(--ac);box-shadow:0 0 0 2px rgba(168,85,247,0.15), inset 0 1px 3px rgba(0,0,0,0.1)}
+    .mkt-search::placeholder{color:var(--mute)}
+    .mkt-btn{font-family:'JetBrains Mono',monospace;font-size:.4rem;font-weight:600;padding:6px 14px;border-radius:14px;border:1px solid var(--border);background:var(--surface);color:var(--dim);cursor:pointer;transition:all .2s;letter-spacing:.3px;white-space:nowrap}
+    .mkt-btn:hover{border-color:rgba(168,85,247,0.3);background:rgba(168,85,247,.08);color:var(--text);transform:translateY(-1px)}
+    .mkt-btn.act{background:rgba(168,85,247,.12);border-color:var(--ac);color:var(--ac);box-shadow:0 2px 8px rgba(168,85,247,0.15)}
+    .mkt-btn svg{width:12px;height:12px;vertical-align:middle;margin-right:3px}
+    .mkt-cats{display:flex;gap:4px;flex-wrap:wrap}
+    .mkt-kpi-row{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:10px}
+    .mkt-kpi{text-align:center;padding:10px 6px;border-radius:10px;background:linear-gradient(135deg,rgba(255,255,255,0.02),rgba(255,255,255,0.005));border:1px solid var(--border);position:relative;overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,0.02)}
+    .mkt-kpi::before{content:'';position:absolute;top:0;left:20%;right:20%;height:1px;background:linear-gradient(90deg,transparent,rgba(168,85,247,0.4),transparent);opacity:0.8}
+    .mkt-kpi-lbl{font-family:'JetBrains Mono',monospace;font-size:.3rem;color:var(--mute);text-transform:uppercase;letter-spacing:.4px;margin-bottom:3px;font-weight:600}
+    .mkt-kpi-val{font-family:'JetBrains Mono',monospace;font-size:.6rem;font-weight:700;line-height:1}
+    .mkt-kpi-sub{font-size:.3rem;color:var(--dim);margin-top:2px}
+    #tbl-top-items th.srt{cursor:pointer;user-select:none;transition:color .15s;white-space:nowrap}
+    #tbl-top-items th.srt:hover{color:var(--ac)}
+    #tbl-top-items th.srt .sa{font-size:.3rem;margin-left:2px;opacity:.3;display:inline-block;transition:opacity .15s}
+    #tbl-top-items th.srt.asc .sa,#tbl-top-items th.srt.desc .sa{opacity:1;color:var(--ac)}
+    .mkt-id{font-family:'JetBrains Mono',monospace;font-size:.32rem;color:var(--dim);display:block;margin-top:1px;opacity:.7}
+    .mkt-cat{font-family:'JetBrains Mono',monospace;font-size:.3rem;padding:1px 5px;border-radius:3px;display:inline-block;font-weight:600;letter-spacing:.2px;border:1px solid}
+    .mkt-cat-tool{color:#60a5fa;border-color:rgba(96,165,250,.2);background:rgba(96,165,250,.06)}
+    .mkt-cat-armor{color:#a78bfa;border-color:rgba(167,139,250,.2);background:rgba(167,139,250,.06)}
+    .mkt-cat-mat{color:#34d399;border-color:rgba(52,211,153,.2);background:rgba(52,211,153,.06)}
+    .mkt-cat-block{color:#fbbf24;border-color:rgba(251,191,36,.2);background:rgba(251,191,36,.06)}
+    .mkt-cat-food{color:#fb923c;border-color:rgba(251,146,60,.2);background:rgba(251,146,60,.06)}
+    .mkt-cat-special{color:#f472b6;border-color:rgba(244,114,182,.2);background:rgba(244,114,182,.06)}
+    .mkt-cat-misc{color:#94a3b8;border-color:rgba(148,163,184,.2);background:rgba(148,163,184,.06)}
+    .mkt-vol{color:var(--gold);font-weight:600}
+    .mkt-spread{font-family:'JetBrains Mono',monospace;font-size:.32rem;color:var(--dim);margin-top:1px;display:block}
+    @media(max-width:700px){
+      .mkt-kpi-row{display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none;padding-bottom:4px}
+      .mkt-kpi-row::-webkit-scrollbar{display:none}
+      .mkt-kpi{min-width:100px;flex:0 0 auto}
+      .mkt-kpi-val{font-size:.48rem}
+      .mkt-kpi-lbl{font-size:.26rem}
+      #tbl-top-items{width:max-content;min-width:100%}
+      #tbl-top-items th,#tbl-top-items td{white-space:nowrap;padding:5px 6px;font-size:.36rem}
+      #tbl-top-items th{font-size:.3rem}
+      .mkt-toolbar{gap:6px}
+      .mkt-search{min-width:120px;font-size:.46rem;padding:6px 12px}
+      .mkt-btn{font-size:.36rem;padding:5px 10px}
+      .mkt-cats{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;flex-wrap:nowrap;padding-bottom:2px}
+      .mkt-cats::-webkit-scrollbar{display:none}
+    }
+    @media(max-width:480px){
+      .mkt-kpi{min-width:90px}
+      #tbl-top-items th,#tbl-top-items td{font-size:.32rem;padding:4px 5px}
+      #tbl-top-items th{font-size:.28rem}
+    }
+    /* Wealth classes styling */
+    .wealth-classes-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:15px 0}
+    .wealth-class-card{background:rgba(255,255,255,0.015);border:1px solid rgba(255,255,255,0.04);border-radius:8px;padding:12px;text-align:left;position:relative;transition:transform 0.2s,border-color 0.2s}
+    .wealth-class-card:hover{transform:translateY(-2px);border-color:rgba(168,85,247,0.15);background:rgba(255,255,255,0.02)}
+    .wealth-class-badge{font-size:0.32rem;font-weight:700;text-transform:uppercase;padding:2px 6px;border-radius:4px;display:inline-block;margin-bottom:6px;letter-spacing:0.5px;color:#fff}
+    .wealth-class-val{font-family:'JetBrains Mono',monospace;font-size:0.62rem;font-weight:700;color:var(--text);margin-bottom:2px}
+    .wealth-class-range{font-family:'JetBrains Mono',monospace;font-size:0.36rem;color:var(--mute);margin-bottom:6px}
+    .wealth-class-supply{display:flex;align-items:center;gap:6px;font-size:0.38rem;color:var(--dim)}
+    .wealth-class-supply-bar{flex:1;height:4px;background:rgba(255,255,255,0.05);border-radius:2px;overflow:hidden}
+    .wealth-class-supply-fill{height:100%;border-radius:2px}
+    @media(max-width:900px){.wealth-classes-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:550px){.wealth-classes-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+
+<body>
+<div class="w">
+
+<header class="hd">
+  <a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>KEMBALI KE BERANDA</a>
+  <div class="logo">LAUGHTALE <b>SMP</b></div>
+  <div class="sub"><span class="live-dot"></span>Economy Analytics
+    <span style="font-family:'JetBrains Mono',monospace;font-size:.5rem;color:var(--mute);margin-left:6px" id="eco-sync">Memuat...</span>
+  </div>
+</header>
+
+<div class="dv"><div class="dvl"></div><span class="dvt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>ECONOMY DASHBOARD</span><div class="dvl"></div></div>
+
+<div class="mod-tabs">
+  <button class="mod-tab active" data-mod="analytics">ANALYTICS</button>
+  <button class="mod-tab" data-mod="logs">ACTIVITY LOGS</button>
+  <button class="mod-tab" data-mod="tax-store">TAX &amp; STORE</button>
+  <button class="mod-tab" data-mod="panduan">PANDUAN</button>
+</div>
+
+      <!-- ════════ MODULE: ANALYTICS ════════ -->
+      <div class="mod active" id="mod-analytics">
+
+        <div class="eco-grid" id="kpi-grid">
+          <div class="eco-card">
+            <div class="eco-lbl">Total Pemain</div>
+            <div class="eco-val" style="color:var(--cyan)" id="kpi-n">—</div>
+            <div class="eco-sub" id="kpi-n-sub"></div>
+          </div>
+          <div class="eco-card">
+            <div class="eco-lbl">Total Coin</div>
+            <div class="eco-val" style="color:var(--gold)" id="kpi-coin">—</div>
+            <div class="eco-sub" id="kpi-coin-sub"></div>
+          </div>
+          <div class="eco-card">
+            <div class="eco-lbl">Total Gem</div>
+            <div class="eco-val" style="color:#a855f7" id="kpi-gem">—</div>
+            <div class="eco-sub" id="kpi-gem-sub"></div>
+          </div>
+          <div class="eco-card">
+            <div class="eco-lbl">Median Coin</div>
+            <div class="eco-val" style="color:var(--green)" id="kpi-median">—</div>
+            <div class="eco-sub" id="kpi-median-sub"></div>
+          </div>
+        </div>
+
+<div class="dv"><div class="dvl"></div><span class="dvt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>ANALISIS</span><div class="dvl"></div></div>
+
+        <div class="cd" id="wealth-card">
+          <div class="sec-hd"><span class="sec-title">DISTRIBUSI KEKAYAAN</span><span class="pill"
+              id="gini-pill">—</span></div>
+          <div class="wb" id="wealth-bar"></div>
+          <div id="wealth-legend" style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:6px"></div>
+          <div class="wealth-classes-grid" id="wealth-classes-grid"></div>
+          <div id="wealth-detail" style="font-family:'JetBrains Mono',monospace;font-size:.42rem;color:var(--dim);margin-top:10px">
+          </div>
+        </div>
+
+        <div class="cd" id="inflation-card">
+          <div class="sec-hd"><span class="sec-title">INDIKATOR INFLASI</span><span class="pill" id="inf-pill">—</span></div>
+          <div id="inf-grid"></div>
+          <div id="inf-flows" style="margin-top:6px"></div>
+        </div>
+
+        <div class="cd" id="tx-card">
+          <div class="sec-hd"><span class="sec-title">VOLUME TRANSAKSI</span></div>
+          <div id="tx-grid"></div>
+        </div>
+
+        <div class="cd">
+          <div class="sec-hd"><span class="sec-title">TOP HOLDERS</span></div>
+          <div class="holder-grid">
+            <div>
+              <div class="holder-label">TOP COIN</div>
+              <table class="ptbl" id="tbl-coin">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Player</th>
+                    <th style="text-align:right">Coin</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+            <div>
+              <div class="holder-label">TOP GEM</div>
+              <table class="ptbl" id="tbl-gem">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Player</th>
+                    <th style="text-align:right">Gem</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="cd" id="pricing-card">
+          <div class="sec-hd"><span class="sec-title">PRICING INTELLIGENCE</span><span class="pill g">INCOME-BASED</span>
+          </div>
+          <div id="pricing-basis" style="font-family:'JetBrains Mono',monospace;font-size:.38rem;color:var(--dim);margin-bottom:8px"></div>
+          <div class="ptbl-wrap">
+          <table class="ptbl" id="tbl-price">
+            <thead>
+              <tr>
+                <th>Item</th>
+                <th>Kategori</th>
+                <th style="text-align:right">Min</th>
+                <th style="text-align:right">Ideal</th>
+                <th style="text-align:right">Max</th>
+                <th>Catatan</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+          </div>
+          <div style="margin-top:12px;display:flex;align-items:flex-start;gap:8px;font-family:'JetBrains Mono',monospace;font-size:.34rem;color:var(--mute);">
+            <svg style="width:14px;height:14px;color:var(--ac);opacity:0.8;margin-top:1px;flex-shrink:0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+            <div style="flex:1;line-height:1.5">
+              <span style="color:var(--dim);font-weight:600;margin-right:4px">MACRO TREND</span>
+              Persentase ▲/▼ mengukur pergeseran ekuilibrium harga terhadap awal periode. Nilai <span style="color:var(--text)">0.0%</span> menandakan inflasi/deflasi stabil.
+            </div>
+          </div>
+        </div>
+
+        <div class="cd">
+          <div class="sec-hd"><span class="sec-title">GACHA ECONOMY</span></div>
+          <div class="eco-grid" id="gacha-grid"></div>
+        </div>
+
+<div class="dv"><div class="dvl"></div><span class="dvt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4v16h16"/><path d="M4 14l4-4 4 2 4-6 4 4"/></svg>TREND & INSIGHT</span><div class="dvl"></div></div>
+
+        <div class="cd" id="trend-card" style="padding-bottom:1rem">
+          <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:16px">
+            <div class="sec-hd" style="margin-bottom:0;border:none;display:flex;justify-content:space-between;align-items:center">
+              <span class="sec-title" style="display:flex;align-items:center;gap:8px">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--ac)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>ECONOMY TREND
+              </span>
+            </div>
+            
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%">
+              <div id="metric-tabs" style="display:flex;background:rgba(0,0,0,0.2);border:1px solid rgba(255,255,255,0.06);border-radius:8px;padding:3px;gap:2px;flex:1">
+                <style>
+                  #metric-tabs .tab{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;font-family:'Inter',sans-serif;font-size:10px;font-weight:600;padding:6px 0;border-radius:6px;letter-spacing:0.5px;border:1px solid transparent;background:transparent;color:var(--mute);cursor:pointer;transition:all 0.2s cubic-bezier(0.4, 0, 0.2, 1)}
+                  #metric-tabs .tab:hover{color:var(--text);background:rgba(255,255,255,0.02)}
+                  #metric-tabs .tab.a{color:#fff;background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.12);box-shadow:0 2px 8px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.05)}
+                  #metric-tabs .tab svg{opacity:0.6;transition:opacity 0.2s}
+                  #metric-tabs .tab.a svg{opacity:1;color:var(--ac)}
+                </style>
+                <button class="tab a" data-metric="coin_total">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v12M9 9.5h6M9 14.5h6"/></svg>
+                  KOIN
+                </button>
+                <button class="tab" data-metric="gem_rate">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 13L2 9Z"/><path d="M11 3 8 9l4 13"/><path d="M12 3v19"/></svg>
+                  GEM
+                </button>
+              </div>
+
+              <div class="tabs" id="trend-tabs" style="margin:0;border:1px solid rgba(255,255,255,0.06);padding:3px;gap:2px;background:rgba(0,0,0,0.2);border-radius:8px">
+                <button class="tab a" data-range="day" style="border-radius:6px">24j</button>
+                <button class="tab" data-range="week" style="border-radius:6px">7h</button>
+                <button class="tab" data-range="month" style="border-radius:6px">30h</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="trend-hdr" class="trend-ohlc-bar"></div>
+          <div id="trend-info" class="trend-info-line"></div>
+          <div class="trend-canvas-wrap">
+            <div id="trend-scroll">
+              <canvas id="trend-chart"></canvas>
+            </div>
+            <div class="trend-minimap" id="trend-minimap"><div class="trend-minimap-thumb" id="trend-minimap-thumb"></div></div>
+          </div>
+
+          <style>
+            .trend-btm-panel { display: inline-flex; align-items: center; gap: 14px; padding: 6px 16px; background: rgba(0,0,0,0.25); border: 1px solid rgba(255,255,255,0.06); border-radius: 99px; box-shadow: 0 4px 16px rgba(0,0,0,0.4); }
+            .trend-btm-divider { width: 1px; height: 12px; background: rgba(255,255,255,0.1); }
+            @media(max-width: 900px) {
+              .trend-btm-panel { flex-direction: column; border-radius: 12px; padding: 12px; width: 100%; box-sizing: border-box; }
+              .trend-btm-divider { display: none; }
+            }
+          </style>
+          <div style="display:flex;justify-content:center;margin-top:20px;margin-bottom:8px">
+            <div class="trend-btm-panel">
+              
+              <!-- Countdown Sync Status -->
+              <div id="candle-countdown" style="display:flex;align-items:center;gap:6px;font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--dim);text-transform:uppercase;letter-spacing:0.5px">
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <span id="candle-cd-label">NEXT: —</span>
+                <div style="width:40px;height:3px;border-radius:2px;background:rgba(255,255,255,0.06);overflow:hidden;margin-left:2px">
+                  <div id="candle-cd-bar" style="height:100%;border-radius:2px;width:0%;background:var(--ac);transition:width 1s linear;box-shadow:0 0 4px rgba(168,85,247,0.4)"></div>
+                </div>
+              </div>
+
+              <div class="trend-btm-divider"></div>
+
+              <!-- Legend Centered -->
+              <div style="display:flex;justify-content:center;align-items:center;gap:12px;font-family:'Inter',sans-serif;font-size:9px;font-weight:600;color:var(--mute);letter-spacing:0.5px">
+                <div onclick="openEcoDict('up')" style="display:flex;align-items:center;gap:4px;cursor:pointer;transition:color .2s" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='var(--mute)'"><span style="width:6px;height:6px;border-radius:50%;background:#26a69a"></span> NAIK</div>
+                <div onclick="openEcoDict('down')" style="display:flex;align-items:center;gap:4px;cursor:pointer;transition:color .2s" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='var(--mute)'"><span style="width:6px;height:6px;border-radius:50%;background:#ef5350"></span> TURUN</div>
+                <div onclick="openEcoDict('sma')" style="display:flex;align-items:center;gap:4px;cursor:pointer;transition:color .2s" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='var(--mute)'"><span style="width:12px;height:2px;background:#a855f7"></span> SMA</div>
+                <div onclick="openEcoDict('bb')" style="display:flex;align-items:center;gap:4px;cursor:pointer;transition:color .2s" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='var(--mute)'"><span style="width:12px;height:6px;background:rgba(168,85,247,0.2);border-top:1px dashed rgba(168,85,247,0.5)"></span> VOLATILITAS</div>
+              </div>
+
+              <div class="trend-btm-divider"></div>
+
+              <!-- Tools Zoom & Reset -->
+              <div style="display:flex;align-items:center;gap:6px">
+                <div class="trend-zoom" style="margin:0;padding:2px;border-radius:99px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.05)">
+                  <button id="trend-zoom-out" title="Zoom Out" style="padding:4px 8px;font-size:12px;line-height:1;border-radius:99px">−</button>
+                  <span id="trend-zoom-label" style="font-size:9px;min-width:32px;padding:0 4px">100%</span>
+                  <button id="trend-zoom-in" title="Zoom In" style="padding:4px 8px;font-size:12px;line-height:1;border-radius:99px">+</button>
+                  <div style="width:1px;height:12px;background:rgba(255,255,255,0.06);margin:0 2px"></div>
+                  <button id="trend-zoom-fit" title="Fit to View" style="padding:4px 8px;font-size:9px;border-radius:99px">FIT</button>
+                  <button id="trend-zoom-reset" title="Reset" style="padding:4px 8px;font-size:9px;border-radius:99px">1:1</button>
+                </div>
+                
+                <button id="trend-reset-btn" style="display:flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:rgba(239,83,80,0.05);border:1px solid rgba(239,83,80,0.1);color:#ef5350;cursor:pointer;transition:all .2s" title="Hapus Cache Data" onmouseover="this.style.background='rgba(239,83,80,0.15)'" onmouseout="this.style.background='rgba(239,83,80,0.05)'">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+                </button>
+              </div>
+              
+            </div>
+          </div>
+          <div class="eco-grid" id="trend-vitals" style="margin-top:10px;grid-template-columns:repeat(4,1fr)"></div>
+        </div>
+
+        <div class="cd" id="health-card">
+          <div class="sec-hd"><span class="sec-title">SARAN EKONOMI</span><span class="pill" id="health-pill">—</span></div>
+          <div id="health-content"></div>
+        </div>
+
+      </div>
+
+      <!-- ════════ MODULE: LOGS ════════ -->
+      <div class="mod" id="mod-logs">
+
+        <div class="sg sg-4">
+          <div class="st clickable" onclick="document.querySelector('[data-cat=bank]').click()"><span class="sv bk sk"
+              id="st-bank">—</span>
+            <div class="stl">Transfer</div>
+          </div>
+          <div class="st clickable" onclick="document.querySelector('[data-cat=auction]').click()"><span
+              class="sv ac sk" id="st-auction">—</span>
+            <div class="stl">Auction</div>
+          </div>
+          <div class="st clickable" onclick="document.querySelector('[data-cat=gacha]').click()"><span class="sv gc sk"
+              id="st-gacha">—</span>
+            <div class="stl">Gacha</div>
+          </div>
+          <div class="st clickable" onclick="document.querySelector('[data-cat=topup]').click()"><span class="sv tp sk"
+              id="st-topup">—</span>
+            <div class="stl">Topup</div>
+          </div>
+        </div>
+
+        <div id="disc-content">
+          <div class="dc-empty">Memuat...</div>
+        </div>
+
+        <!-- ════════ MARKET ANALYTICS v2 ════════ -->
+        <div class="cd" id="top-items-card">
+          <div class="sec-hd">
+            <span class="sec-title">STATISTIK HARGA PASAR</span>
+            <span class="pill" id="top-items-pill">ALL TIME</span>
+          </div>
+
+          <div class="mkt-kpi-row" id="mkt-kpis"></div>
+
+          <div class="mkt-toolbar">
+            <input type="text" class="mkt-search" id="mkt-search" placeholder="Cari item atau ID..." autocomplete="off">
+            <div class="mkt-cats" id="mkt-cats"></div>
+          </div>
+
+          <div class="ptbl-wrap" style="max-height:520px;overflow-y:auto">
+            <table class="ptbl" id="tbl-top-items">
+              <thead>
+                <tr>
+                  <th style="width:28px">#</th>
+                  <th class="srt" data-col="name">Item</th>
+                  <th class="srt mkt-col-cat" data-col="cat">Kategori</th>
+                  <th class="srt" data-col="count" style="text-align:right">Terjual</th>
+                  <th class="srt" data-col="avg" style="text-align:right">Avg/Unit</th>
+                  <th class="srt" data-col="min" style="text-align:right">Min</th>
+                  <th class="srt" data-col="max" style="text-align:right">Max</th>
+                  <th class="srt mkt-col-vol" data-col="vol" style="text-align:right">Volume</th>
+                  <th class="srt" data-col="trend" style="text-align:right">Tren</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td colspan="9" style="text-align:center;padding:1rem;color:var(--mute)">Memuat...</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div id="mkt-footer" style="font-family:'JetBrains Mono',monospace;font-size:.34rem;color:var(--dim);padding:6px 0 0;text-align:right"></div>
+        </div>
+
+        <div class="tabs" id="log-tabs">
+          <button class="tab a" data-cat="bank">Transfer</button>
+          <button class="tab" data-cat="auction">Auction</button>
+          <button class="tab" data-cat="gacha">Gacha</button>
+          <button class="tab" data-cat="topup">Topup</button>
+          <button class="tab" data-cat="land">Land</button>
+        </div>
+        <div class="cd">
+          <div id="log-content">
+            <div class="emp">Memuat...</div>
+          </div>
+        </div>
+        <div style="text-align:right;margin-bottom:.25rem"><span class="up" id="log-meta"></span></div>
+
+      </div>
+
+      <!-- ════════ MODULE: TAX & STORE (2-column grid) ════════ -->
+      <div class="mod" id="mod-tax-store">
+
+        <div class="ts-grid">
+
+          <!-- ════════ LEFT: WEALTH TAX ════════ -->
+          <div class="ts-col">
+            <div class="cd ts-head">
+              <div class="sec-hd"><span class="sec-title" style="color:#f472b6">WEALTH TAX</span><span class="pill">HARIAN</span></div>
+              <div class="ts-kpi-row">
+                <div class="ts-kpi">
+                  <div class="ts-kpi-lbl">Treasury</div>
+                  <div class="ts-kpi-val" style="color:#f472b6" id="tax-treasury">—</div>
+                </div>
+                <div class="ts-kpi">
+                  <div class="ts-kpi-lbl">Kandidat</div>
+                  <div class="ts-kpi-val" style="color:var(--gold)" id="tax-candidates">—</div>
+                </div>
+                <div class="ts-kpi">
+                  <div class="ts-kpi-lbl">Est/Hari</div>
+                  <div class="ts-kpi-val" style="color:var(--red)" id="tax-estimate">—</div>
+                </div>
+                <div class="ts-kpi">
+                  <div class="ts-kpi-lbl">Subsidi</div>
+                  <div class="ts-kpi-val" style="color:var(--green)" id="tax-subsidy">—</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="cd">
+              <div class="sec-hd"><span class="sec-title">TIER PAJAK</span></div>
+              <table class="ptbl" id="tbl-tax-tiers">
+                <thead><tr><th>Tier</th><th>Saldo Min</th><th style="text-align:right">Rate</th><th style="text-align:right">Player</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+
+            <div class="cd">
+              <div class="sec-hd"><span class="sec-title">SIMULASI</span></div>
+              <table class="ptbl" id="tbl-tax-sim">
+                <thead><tr><th>Saldo</th><th>Rate</th><th style="text-align:right">/hari</th><th style="text-align:right">/minggu</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+
+            <div class="cd">
+              <div class="sec-hd"><span class="sec-title">SUBSIDI PLAYER AKTIF</span></div>
+              <div id="tax-subsidy-detail" style="font-family:'JetBrains Mono',monospace;font-size:.42rem;color:var(--dim);line-height:1.7"></div>
+            </div>
+
+            <div class="cd">
+              <div class="sec-hd"><span class="sec-title" style="color:var(--green)">UBI PEMAIN BARU</span><span class="pill g">7 HARI</span></div>
+              <div id="ubi-detail" style="font-family:'JetBrains Mono',monospace;font-size:.42rem;color:var(--dim);line-height:1.7">—</div>
+            </div>
+
+            <div class="cd">
+              <div class="sec-hd"><span class="sec-title" style="color:#c084fc">DEMURRAGE</span><span class="pill">ANTI-HOARD</span></div>
+              <div id="demurrage-detail" style="font-family:'JetBrains Mono',monospace;font-size:.42rem;color:var(--dim);line-height:1.7">—</div>
+            </div>
+          </div>
+
+          <!-- ════════ RIGHT: STORE ════════ -->
+          <div class="ts-col">
+            <div class="cd ts-head">
+              <div class="sec-hd"><span class="sec-title" style="color:var(--gold)">STORE (BAHAN BUILD)</span><span class="pill g" id="st-basis-pill">—</span></div>
+              <div class="ts-kpi-row">
+                <div class="ts-kpi">
+                  <div class="ts-kpi-lbl">Basis</div>
+                  <div class="ts-kpi-val" style="color:var(--gold)" id="st-basis">—</div>
+                </div>
+                <div class="ts-kpi">
+                  <div class="ts-kpi-lbl">Total</div>
+                  <div class="ts-kpi-val" style="color:var(--cyan)" id="st-total">—</div>
+                </div>
+                <div class="ts-kpi">
+                  <div class="ts-kpi-lbl">Kuota</div>
+                  <div class="ts-kpi-val" style="color:var(--green)" id="st-quota">—</div>
+                </div>
+                <div class="ts-kpi">
+                  <div class="ts-kpi-lbl">Reset</div>
+                  <div class="ts-kpi-val" style="color:var(--ac);font-size:.6rem" id="st-reset">20:00</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="cd" style="padding:10px 12px">
+              <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+                <input type="text" class="st-search" id="st-search" placeholder="Cari item..." autocomplete="off">
+                <button class="st-btn" id="st-expand">Buka</button>
+                <button class="st-btn" id="st-collapse">Tutup</button>
+              </div>
+              <div class="st-legend" style="margin-top:8px;margin-bottom:0">
+                Harga = <b style="color:var(--green)">baseW × basis × qty</b> | Tier 1-5 progresif | Beli di <code style="color:var(--ac)">/store</code>
+              </div>
+            </div>
+
+            <div id="st-catalog"></div>
+          </div>
+
+        </div><!-- .ts-grid -->
+
+      </div>
+
+      <!-- ════════ MODULE: PANDUAN ════════ -->
+      <div class="mod" id="mod-panduan">
+
+        <a href="rumus_ekonomi.html" style="display:block;text-decoration:none;margin-bottom:.75rem">
+          <div class="cd" style="border-color:rgba(168,85,247,.2);background:linear-gradient(135deg,rgba(168,85,247,.06),rgba(34,211,238,.03));cursor:pointer;transition:all .25s" onmouseover="this.style.borderColor='rgba(168,85,247,.4)';this.style.transform='translateY(-2px)'" onmouseout="this.style.borderColor='rgba(168,85,247,.2)';this.style.transform='none'">
+            <div style="display:flex;align-items:center;gap:12px">
+              <div style="width:40px;height:40px;border-radius:10px;background:rgba(168,85,247,.1);border:1px solid rgba(168,85,247,.2);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="2" stroke-linecap="round"><path d="M4 4v16h16"/><path d="M4 14l4-4 4 2 4-6 4 4"/></svg>
+              </div>
+              <div style="flex:1;min-width:0">
+                <div style="font-family:'JetBrains Mono',monospace;font-size:.6rem;font-weight:700;color:#fff;letter-spacing:.5px">CETAK BIRU MATEMATIKA EKONOMI</div>
+                <div style="font-size:.52rem;color:var(--dim);margin-top:2px">Seluruh rumus, formula, dan algoritma moneter server dalam simbol matematika asli</div>
+              </div>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--mute)" stroke-width="2" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>
+            </div>
+          </div>
+        </a>
+
+        <div class="cd" style="font-family:'JetBrains Mono',monospace;font-size:.44rem;color:var(--dim);line-height:1.8">
+
+          <div class="sec-hd"><span class="sec-title">CARA MEMBACA DASHBOARD INI</span><span class="pill g">PANDUAN</span></div>
+          <p style="margin-bottom:12px;color:var(--text)">Dashboard ini menampilkan kondisi ekonomi server secara real-time. Data diperbarui otomatis setiap 5 menit dari server dan setiap 2 menit di halaman ini.</p>
+
+          <div style="margin-bottom:18px">
+            <div style="color:var(--ac);font-weight:700;font-size:.48rem;margin-bottom:6px;border-bottom:1px solid rgba(255,255,255,0.06);padding-bottom:4px">KPI (Angka Utama)</div>
+            <table style="width:100%;border-collapse:collapse;font-size:.4rem">
+              <tr style="border-bottom:1px solid rgba(255,255,255,0.04)"><td style="color:var(--gold);padding:5px 8px;white-space:nowrap;font-weight:600;width:100px">Jumlah Player</td><td style="padding:5px 8px">Total player yang terdaftar di server.</td></tr>
+              <tr style="border-bottom:1px solid rgba(255,255,255,0.04)"><td style="color:var(--gold);padding:5px 8px;font-weight:600">Total Coin</td><td style="padding:5px 8px">Jumlah seluruh koin yang beredar. Kalau naik terus tanpa batas = <span style="color:var(--red)">inflasi</span>.</td></tr>
+              <tr style="border-bottom:1px solid rgba(255,255,255,0.04)"><td style="color:var(--gold);padding:5px 8px;font-weight:600">Total Gem</td><td style="padding:5px 8px">Jumlah seluruh gem (mata uang premium) yang beredar.</td></tr>
+              <tr><td style="color:var(--gold);padding:5px 8px;font-weight:600">Median Coin</td><td style="padding:5px 8px">Koin yang dimiliki player "tengah". Dari 100 player diurutkan miskin ke kaya, ini koin player ke-50. <span style="color:var(--green)">Lebih akurat dari rata-rata</span> karena tidak terpengaruh 1-2 player super kaya.</td></tr>
+            </table>
+          </div>
+
+          <div style="margin-bottom:18px">
+            <div style="color:var(--ac);font-weight:700;font-size:.48rem;margin-bottom:6px;border-bottom:1px solid rgba(255,255,255,0.06);padding-bottom:4px">Distribusi Kekayaan</div>
+            <table style="width:100%;border-collapse:collapse;font-size:.4rem">
+              <tr style="border-bottom:1px solid rgba(255,255,255,0.04)"><td style="color:var(--gold);padding:5px 8px;font-weight:600;width:100px">Gini Index</td><td style="padding:5px 8px">Mengukur ketimpangan. <span style="color:var(--green)">0 = semua player sama rata</span>. <span style="color:var(--red)">1 = 1 player pegang semua</span>. Di bawah 0.3 = bagus. 0.3-0.5 = wajar. Di atas 0.5 = timpang.</td></tr>
+              <tr style="border-bottom:1px solid rgba(255,255,255,0.04)"><td style="color:var(--gold);padding:5px 8px;font-weight:600">P25 / P75</td><td style="padding:5px 8px">P25 = koin player 25% terbawah. P75 = koin player 75%. Makin jauh jaraknya, makin besar ketimpangan.</td></tr>
+              <tr><td style="color:var(--gold);padding:5px 8px;font-weight:600">Bar Warna</td><td style="padding:5px 8px">Proporsi kekayaan tiap kelompok. Kalau <span style="color:#f87171">merah (Top 25%)</span> dominan = kekayaan terpusat ke atas.</td></tr>
+            </table>
+          </div>
+
+          <div style="margin-bottom:18px">
+            <div style="color:var(--ac);font-weight:700;font-size:.48rem;margin-bottom:6px;border-bottom:1px solid rgba(255,255,255,0.06);padding-bottom:4px">Aliran Koin</div>
+            <p style="margin-bottom:6px">Darimana koin masuk dan kemana keluar dalam 5 menit terakhir.</p>
+            <table style="width:100%;border-collapse:collapse;font-size:.4rem">
+              <tr style="border-bottom:1px solid rgba(255,255,255,0.04)"><td style="color:var(--green);padding:5px 8px;font-weight:600;width:100px">Sumber (+)</td><td style="padding:5px 8px"><b>Mob Kill</b> = bunuh mob (2 koin/kill). <b>Gacha Refund</b> = pengembalian. <b>Weekly LB</b> = hadiah mingguan. <b>1st Sale</b> = bonus penjualan pertama. <b>Land Refund</b> = refund hapus land. <b>Tax Distrib</b> = distribusi treasury ke player. <b style="color:#86efac">UBI</b> = bonus player baru 7 hari.</td></tr>
+              <tr><td style="color:var(--red);padding:5px 8px;font-weight:600">Pengeluaran (-)</td><td style="padding:5px 8px"><b>Gacha Cost</b> = biaya gacha. <b>Bank Tax</b> = pajak transfer <b style="color:#86efac">flat 2%</b>. <b>Anti-Stack</b> = penalti farm berlebihan. <b>Auction Fee</b> = biaya listing. <b>Wealth Tax</b> = pajak kekayaan harian. <b style="color:#c084fc">Demurrage</b> = biaya hoarding saldo &gt;50K tak aktif &gt;7 hari (1-2%/hari). <b>Land Buy</b> = beli land (koin). <b>Land PPN</b> = pajak land. <b>Store Buy</b> = pembelian bahan build di /store.</td></tr>
+            </table>
+            <p style="margin-top:6px"><span style="color:var(--green)">Sumber > Pengeluaran</span> = inflasi. <span style="color:var(--red)">Pengeluaran > Sumber</span> = deflasi. Idealnya <span style="color:var(--cyan)">seimbang</span>.</p>
+          </div>
+
+          <div style="margin-bottom:18px">
+            <div style="color:var(--ac);font-weight:700;font-size:.48rem;margin-bottom:6px;border-bottom:1px solid rgba(255,255,255,0.06);padding-bottom:4px">Pricing Intelligence</div>
+            <p style="margin-bottom:6px">Menghitung <span style="color:var(--green)">harga wajar</span> untuk item berdasarkan penghasilan nyata player.</p>
+            <table style="width:100%;border-collapse:collapse;font-size:.4rem">
+              <tr style="border-bottom:1px solid rgba(255,255,255,0.04)"><td style="color:var(--gold);padding:5px 8px;font-weight:600;width:100px">Low</td><td style="padding:5px 8px">Harga minimum wajar. Di bawah ini = terlalu murah.</td></tr>
+              <tr style="border-bottom:1px solid rgba(255,255,255,0.04)"><td style="color:var(--green);padding:5px 8px;font-weight:700">Mid</td><td style="padding:5px 8px;color:var(--green)"><b>Harga ideal.</b> Player perlu usaha cukup, tapi tidak terlalu sulit.</td></tr>
+              <tr style="border-bottom:1px solid rgba(255,255,255,0.04)"><td style="color:var(--gold);padding:5px 8px;font-weight:600">High</td><td style="padding:5px 8px">Harga maksimum. Di atas ini = terlalu mahal untuk player biasa.</td></tr>
+              <tr><td style="color:var(--gold);padding:5px 8px;font-weight:600">Basis</td><td style="padding:5px 8px">Waktu farming dibutuhkan. Contoh: "4-8j farming" = player perlu farming 4-8 jam.</td></tr>
+            </table>
+          </div>
+
+          <div style="margin-bottom:18px">
+            <div style="color:var(--ac);font-weight:700;font-size:.48rem;margin-bottom:6px;border-bottom:1px solid rgba(255,255,255,0.06);padding-bottom:4px">Economy Trend (Grafik Candlestick)</div>
+            <p style="margin-bottom:6px">Grafik lilin menampilkan perubahan nilai ekonomi dari waktu ke waktu.</p>
+            <div style="margin-bottom:8px;padding:8px 10px;border-radius:6px;background:rgba(255,255,255,0.02)">
+              <div style="font-weight:700;margin-bottom:4px;color:var(--text)">Cara Membaca Candle:</div>
+              <div style="display:flex;gap:16px;flex-wrap:wrap">
+                <div><span style="color:#26a69a;font-weight:700">Hijau</span> = nilai <b>naik</b> (buka &lt; tutup)</div>
+                <div><span style="color:#ef5350;font-weight:700">Merah</span> = nilai <b>turun</b> (buka &gt; tutup)</div>
+              </div>
+              <div style="margin-top:4px"><b>Badan tebal</b> = jarak buka-tutup. <b>Garis tipis</b> = nilai tertinggi &amp; terendah.</div>
+              <div style="margin-top:4px"><b>Hover</b> mouse untuk lihat detail: O (Open), H (High), L (Low), C (Close).</div>
+            </div>
+            <div style="font-weight:700;margin-bottom:4px;margin-top:10px;color:var(--text)">Periode:</div>
+            <table style="width:100%;border-collapse:collapse;font-size:.4rem">
+              <tr style="border-bottom:1px solid rgba(255,255,255,0.04)"><td style="color:var(--cyan);padding:4px 8px;font-weight:600;width:60px">24j</td><td style="padding:4px 8px">1 candle = 15 menit. Pantau pergerakan harian.</td></tr>
+              <tr style="border-bottom:1px solid rgba(255,255,255,0.04)"><td style="color:var(--cyan);padding:4px 8px;font-weight:600">7h</td><td style="padding:4px 8px">1 candle = 2 jam. Lihat tren mingguan.</td></tr>
+              <tr><td style="color:var(--cyan);padding:4px 8px;font-weight:600">30h</td><td style="padding:4px 8px">1 candle = 12 jam. Evaluasi bulanan.</td></tr>
+            </table>
+          </div>
+
+          <div style="margin-bottom:18px">
+            <div style="color:var(--ac);font-weight:700;font-size:.48rem;margin-bottom:6px;border-bottom:1px solid rgba(255,255,255,0.06);padding-bottom:4px">Tab Metrik</div>
+            <table style="width:100%;border-collapse:collapse;font-size:.4rem">
+              <tr style="border-bottom:1px solid rgba(255,255,255,0.04)"><td style="color:var(--gold);padding:5px 8px;font-weight:600;width:110px">Supply</td><td style="padding:5px 8px">Total koin di server. Naik terus = inflasi. Turun = deflasi.</td></tr>
+              <tr style="border-bottom:1px solid rgba(255,255,255,0.04)"><td style="color:var(--gold);padding:5px 8px;font-weight:600">Median</td><td style="padding:5px 8px">Koin player "tengah". Menunjukkan kondisi player biasa.</td></tr>
+              <tr style="border-bottom:1px solid rgba(255,255,255,0.04)"><td style="color:var(--gold);padding:5px 8px;font-weight:600">Pemain</td><td style="padding:5px 8px">Jumlah player terdaftar.</td></tr>
+              <tr style="border-bottom:1px solid rgba(255,255,255,0.04)"><td style="color:var(--gold);padding:5px 8px;font-weight:600">Income/jam</td><td style="padding:5px 8px">Rata-rata koin yang dihasilkan 1 player per jam dari farming.</td></tr>
+              <tr style="border-bottom:1px solid rgba(255,255,255,0.04)"><td style="color:var(--gold);padding:5px 8px;font-weight:600">Velocity</td><td style="padding:5px 8px">Kecepatan uang berputar. <span style="color:var(--green)">Tinggi = banyak jual beli</span>. <span style="color:var(--red)">Rendah = menimbun</span>.</td></tr>
+              <tr style="border-bottom:1px solid rgba(255,255,255,0.04)"><td style="color:var(--gold);padding:5px 8px;font-weight:600">Net Flow</td><td style="padding:5px 8px">Selisih koin masuk vs keluar. <span style="color:var(--green)">+ = bertambah</span>. <span style="color:var(--red)">- = berkurang</span>.</td></tr>
+              <tr style="border-bottom:1px solid rgba(255,255,255,0.04)"><td style="color:var(--gold);padding:5px 8px;font-weight:600">Gini</td><td style="padding:5px 8px">Tren ketimpangan. Naik = yang kaya makin kaya.</td></tr>
+              <tr style="border-bottom:1px solid rgba(255,255,255,0.04)"><td style="color:var(--gold);padding:5px 8px;font-weight:600">Inflasi %/jam</td><td style="padding:5px 8px">% pertambahan uang per jam. &gt;1% = <span style="color:var(--red)">terlalu cepat</span>. 0-0.1% = <span style="color:var(--green)">ideal</span>.</td></tr>
+              <tr><td style="color:var(--gold);padding:5px 8px;font-weight:600">Purchasing Power</td><td style="padding:5px 8px">% ekonomi yang dimiliki player median. Turun = kekayaan makin terpusat.</td></tr>
+            </table>
+          </div>
+
+          <div style="margin-bottom:18px">
+            <div style="color:var(--ac);font-weight:700;font-size:.48rem;margin-bottom:6px;border-bottom:1px solid rgba(255,255,255,0.06);padding-bottom:4px">Skor Kesehatan Ekonomi</div>
+            <table style="width:100%;border-collapse:collapse;font-size:.4rem">
+              <tr style="border-bottom:1px solid rgba(255,255,255,0.04)"><td style="color:var(--green);padding:5px 8px;font-weight:600;width:100px">80-100</td><td style="padding:5px 8px">SEHAT — Ekonomi berjalan baik. Tidak perlu tindakan.</td></tr>
+              <tr style="border-bottom:1px solid rgba(255,255,255,0.04)"><td style="color:var(--gold);padding:5px 8px;font-weight:600">50-79</td><td style="padding:5px 8px">PERLU PERHATIAN — Ada masalah yang perlu dipantau.</td></tr>
+              <tr><td style="color:var(--red);padding:5px 8px;font-weight:600">0-49</td><td style="padding:5px 8px">KRITIS — Perlu tindakan segera untuk selamatkan ekonomi.</td></tr>
+            </table>
+          </div>
+
+          <div style="margin-bottom:18px">
+            <div style="color:var(--ac);font-weight:700;font-size:.48rem;margin-bottom:6px;border-bottom:1px solid rgba(255,255,255,0.06);padding-bottom:4px">Treasury & Wealth Tax</div>
+            <p style="margin-bottom:6px">Sistem pajak kekayaan otomatis untuk menjaga keseimbangan ekonomi server.</p>
+            <table style="width:100%;border-collapse:collapse;font-size:.4rem">
+              <tr style="border-bottom:1px solid rgba(255,255,255,0.04)"><td style="color:var(--gold);padding:5px 8px;font-weight:600;width:120px">Treasury Saat Ini</td><td style="padding:5px 8px">Total koin dari pajak kekayaan harian + demurrage. Koin ini didistribusikan <b>secara gradual</b> ke player aktif.</td></tr>
+              <tr style="border-bottom:1px solid rgba(255,255,255,0.04)"><td style="color:var(--gold);padding:5px 8px;font-weight:600">Terkumpul</td><td style="padding:5px 8px">Jumlah koin yang dipotong dari player dalam periode yang dipilih (24j/7h/30h).</td></tr>
+              <tr style="border-bottom:1px solid rgba(255,255,255,0.04)"><td style="color:var(--gold);padding:5px 8px;font-weight:600">Didistribusi</td><td style="padding:5px 8px">Jumlah koin yang sudah dibagikan kembali ke player dari treasury via subsidi aktivitas.</td></tr>
+              <tr style="border-bottom:1px solid rgba(255,255,255,0.04)"><td style="color:var(--gold);padding:5px 8px;font-weight:600">Tier Pajak</td><td style="padding:5px 8px">Saldo <b>&gt;5.000</b> = 1.0%/hari. Saldo <b>&gt;20.000</b> = 3.0%/hari. Saldo <b>&gt;50.000</b> = 6.0%/hari.</td></tr>
+            </table>
+            <div style="margin-top:8px;padding:8px 10px;border-radius:6px;background:rgba(255,255,255,0.02);line-height:2">
+              <div style="font-weight:700;margin-bottom:4px;color:var(--text)">Alur Kerja:</div>
+              <div>1. Pajak dipotong <b style="color:var(--gold)">otomatis 1x/hari</b> jam 20:00 WIB dari scoreboard.</div>
+              <div>2. Berlaku untuk <b>semua player</b> (online & offline) yang saldo di atas threshold.</div>
+              <div>3. Koin terpotong masuk ke <b style="color:#f472b6">Treasury</b>.</div>
+              <div>4. Setelah pajak, <b style="color:var(--green)">auto-distribusi</b> otomatis berjalan ke player saldo rendah.</div>
+              <div>5. Treasury juga didistribusi gradual via <b>Subsidi Aktivitas</b>:</div>
+              <div style="padding-left:16px">
+                <div>- Kill mob: <b style="color:var(--green)">+1 koin bonus</b> per kill dari treasury</div>
+                <div>- Selesaikan quest/achievement: <b style="color:var(--green)">+20% bonus</b> dari treasury</div>
+              </div>
+              <div>6. <b>Syarat subsidi:</b> saldo kamu harus <b style="color:var(--cyan)">&lt; 5.000 koin</b>.</div>
+              <div>7. Semakin aktif bermain, semakin banyak subsidi yang kamu dapat.</div>
+            </div>
+          </div>
+
+          <div style="margin-bottom:18px">
+            <div style="color:var(--green);font-weight:700;font-size:.48rem;margin-bottom:6px;border-bottom:1px solid rgba(255,255,255,0.06);padding-bottom:4px">UBI — Bantuan Pemain Baru</div>
+            <p style="margin-bottom:6px"><b style="color:var(--text)">Universal Basic Income</b> untuk player yang baru terdaftar. Berdasarkan riset Banerjee–Duflo (Nobel Ekonomi 2019): player baru yang masuk ke ekonomi tanpa modal awal akan cepat bosan dan keluar.</p>
+            <table style="width:100%;border-collapse:collapse;font-size:.4rem">
+              <tr style="border-bottom:1px solid rgba(255,255,255,0.04)"><td style="color:var(--green);padding:5px 8px;font-weight:600;width:120px">Jumlah</td><td style="padding:5px 8px"><b>+100 koin</b> otomatis tiap login, di luar reward daily biasa.</td></tr>
+              <tr style="border-bottom:1px solid rgba(255,255,255,0.04)"><td style="color:var(--green);padding:5px 8px;font-weight:600">Durasi</td><td style="padding:5px 8px"><b>7 hari</b> sejak login pertama. Setelah itu berhenti otomatis.</td></tr>
+              <tr style="border-bottom:1px solid rgba(255,255,255,0.04)"><td style="color:var(--green);padding:5px 8px;font-weight:600">Syarat</td><td style="padding:5px 8px">Tidak ada. Otomatis untuk semua player baru. Anti-abuse: 1x/hari (sinkron dengan period daily login).</td></tr>
+              <tr><td style="color:var(--green);padding:5px 8px;font-weight:600">Total Max</td><td style="padding:5px 8px"><b>700 koin</b> selama 7 hari — cukup untuk 1 gacha 10x pull atau beli land kecil.</td></tr>
+            </table>
+          </div>
+
+          <div style="margin-bottom:18px">
+            <div style="color:#c084fc;font-weight:700;font-size:.48rem;margin-bottom:6px;border-bottom:1px solid rgba(255,255,255,0.06);padding-bottom:4px">Demurrage — Biaya Menimbun</div>
+            <p style="margin-bottom:6px">Berdasarkan teori <b style="color:var(--text)">Silvio Gesell</b> (1916), dipuji Keynes dalam <i>General Theory</i>. Koin yang hanya ditimbun tanpa digunakan kehilangan nilai bertahap. Ini <b>memaksa velocity naik</b> tanpa menghukum kesuksesan.</p>
+            <table style="width:100%;border-collapse:collapse;font-size:.4rem">
+              <tr style="border-bottom:1px solid rgba(255,255,255,0.04)"><td style="color:#c084fc;padding:5px 8px;font-weight:600;width:120px">Siapa yang kena?</td><td style="padding:5px 8px">Hanya saldo <b>&gt; 50.000 koin</b> yang tidak bertransaksi &gt; 7 hari.</td></tr>
+              <tr style="border-bottom:1px solid rgba(255,255,255,0.04)"><td style="color:#c084fc;padding:5px 8px;font-weight:600">Tarif</td><td style="padding:5px 8px">Hari 8-14 tidak aktif = <b>1%/hari</b>. Hari 15+ = <b>2%/hari</b>.</td></tr>
+              <tr style="border-bottom:1px solid rgba(255,255,255,0.04)"><td style="color:#c084fc;padding:5px 8px;font-weight:600">Cara reset</td><td style="padding:5px 8px">Lakukan transaksi: transfer bank, beli/jual auction, gacha pull, beli land, atau beli di /store. Activity timestamp akan ter-update otomatis.</td></tr>
+              <tr style="border-bottom:1px solid rgba(255,255,255,0.04)"><td style="color:#c084fc;padding:5px 8px;font-weight:600">Grace 7 hari</td><td style="padding:5px 8px">Satu minggu pertama tidak ada potongan, biar tidak perlu khawatir kalau kamu lagi sibuk.</td></tr>
+              <tr><td style="color:#c084fc;padding:5px 8px;font-weight:600">Hasil masuk</td><td style="padding:5px 8px">Treasury — sama seperti wealth tax, ikut redistribusi ke player saldo rendah.</td></tr>
+            </table>
+            <div style="margin-top:8px;padding:8px 10px;border-radius:6px;background:rgba(192,132,252,0.05);line-height:2">
+              <div style="color:#c084fc;font-weight:700;margin-bottom:4px">Cek status kamu:</div>
+              <div>Ketik <code style="color:var(--ac)">/lt:demurrage</code> di chat untuk preview status aktivitas dan potongan berikutnya.</div>
+            </div>
+          </div>
+
+          <div>
+            <div style="color:var(--ac);font-weight:700;font-size:.48rem;margin-bottom:6px;border-bottom:1px solid rgba(255,255,255,0.06);padding-bottom:4px">Tips Umum</div>
+            <div style="padding:8px 10px;border-radius:6px;background:rgba(255,255,255,0.02);line-height:2">
+              <div>1. Pantau <b style="color:var(--green)">Gini</b> rutin. Ketimpangan tinggi bikin player baru cepat bosan.</div>
+              <div>2. Jaga <b style="color:var(--cyan)">Inflasi</b> tetap rendah. Uang kebanyakan = harga barang naik.</div>
+              <div>3. Dorong <b style="color:var(--gold)">Velocity</b>. Ekonomi sehat = uang bergerak, bukan ditimbun.</div>
+              <div>4. Cek <b style="color:#c084fc">Purchasing Power</b> untuk tahu apakah player biasa bisa ikut berpartisipasi.</div>
+              <div>5. Pakai <b style="color:var(--ac)">Pricing Intelligence</b> sebagai panduan harga item baru.</div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="cd" style="font-family:'JetBrains Mono',monospace;font-size:.44rem;color:var(--dim);line-height:1.8">
+          <div class="sec-hd"><span class="sec-title">PANDUAN FITUR & HARGA</span><span class="pill" id="guide-price-pill">LIVE</span></div>
+          <p style="margin-bottom:12px;color:var(--text)">Harga di bawah ini dihitung otomatis berdasarkan kondisi ekonomi server saat ini. Semua harga bersifat <b style="color:var(--green)">dinamis</b> dan berubah sesuai income rata-rata player.</p>
+          <div id="feature-guide"><div class="dc-empty">Memuat data harga...</div></div>
+        </div>
+
+      </div>
+
+<!-- Footer -->
+<div class="ft" style="margin-top:1.25rem">
+  <span class="up" id="eco-countdown-wrap">Refresh: <span id="eco-countdown">120s</span></span>
+</div>
+
+</div>
+<div class="dc-toast" id="dc-toast">Kode disalin!</div>
+<script src="js/config.js"></script>
+<script src="js/economy-page.js?v=20260613b"></script>
+<script src="js/store-page.js" defer></script>
+<script src="js/page-nav.js"></script>
+<script src="js/auto-refresh.js"></script>
+<div id="eco-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);backdrop-filter:blur(8px);z-index:9999;align-items:center;justify-content:center;padding:20px;opacity:0;transition:opacity 0.2s">
+  <div style="background:rgba(15,15,15,0.85);backdrop-filter:blur(24px);border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:24px;max-width:380px;width:100%;box-shadow:0 24px 48px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.1);transform:translateY(20px);transition:transform 0.2s" id="eco-modal-box">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px">
+      <svg style="width:18px;height:18px;color:rgba(255,255,255,0.6)" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+      <div id="eco-modal-title" style="font-family:'Inter',sans-serif;font-size:14px;font-weight:700;color:#fff;letter-spacing:0.5px">INFO</div>
+    </div>
+    <div id="eco-modal-body" style="font-family:'Inter',sans-serif;font-size:13px;color:rgba(255,255,255,0.7);line-height:1.6;margin-bottom:24px"></div>
+    <div style="text-align:right">
+      <button onclick="hideEcoModal()" style="font-family:'Inter',sans-serif;font-size:12px;font-weight:600;padding:8px 16px;background:rgba(255,255,255,0.05);color:#fff;border:1px solid rgba(255,255,255,0.1);border-radius:8px;cursor:pointer;transition:all 0.2s" onmouseover="this.style.background='#fff';this.style.color='#000'" onmouseout="this.style.background='rgba(255,255,255,0.05)';this.style.color='#fff'">Mengerti</button>
+    </div>
+  </div>
+</div>
+<script>
+function showEcoModal(title, bodyHtml) {
+  document.getElementById('eco-modal-title').textContent = title;
+  document.getElementById('eco-modal-body').innerHTML = bodyHtml;
+  var m = document.getElementById('eco-modal');
+  m.style.display = 'flex';
+  m.offsetHeight; // trigger reflow
+  m.style.opacity = '1';
+  document.getElementById('eco-modal-box').style.transform = 'translateY(0)';
+}
+function hideEcoModal() {
+  var m = document.getElementById('eco-modal');
+  m.style.opacity = '0';
+  document.getElementById('eco-modal-box').style.transform = 'translateY(20px)';
+  setTimeout(function(){ m.style.display = 'none'; }, 200);
+}
+
+const ECO_DICT = {
+  'up': {
+    title: 'Candle Hijau (Harga Mahal)',
+    body: '<div style="margin-bottom:16px"><span style="display:inline-block;padding:3px 8px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:6px;font-size:10px;font-weight:700;letter-spacing:1px;margin-bottom:8px;color:rgba(255,255,255,0.6)">APA ARTINYA?</span><div style="line-height:1.6">Uang pemain di server sedang banyak (Inflasi). Otomatis, harga Lahan & Gacha di <b style="color:rgba(255,255,255,0.9)">Server Store ikut NAIK (Mahal).</b></div></div><div><span style="display:inline-block;padding:3px 8px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);border-radius:6px;font-size:10px;font-weight:700;letter-spacing:1px;margin-bottom:8px;color:#fff">HARUS NGAPAIN?</span><div style="line-height:1.6"><b style="color:#26a69a">✓ JUAL BARANG!</b> Pemain lain sedang kaya. Pasang harga mahal di <i>Auction</i>, pasti laku!<br><b style="color:#ef5350">✗ JANGAN BELI</b> dari Server Store karena harganya sedang sangat mahal.</div></div>'
+  },
+  'down': {
+    title: 'Candle Merah (Harga Murah)',
+    body: '<div style="margin-bottom:16px"><span style="display:inline-block;padding:3px 8px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:6px;font-size:10px;font-weight:700;letter-spacing:1px;margin-bottom:8px;color:rgba(255,255,255,0.6)">APA ARTINYA?</span><div style="line-height:1.6">Uang pemain di server sedang menipis (Deflasi). Otomatis, harga Lahan & Gacha di <b style="color:rgba(255,255,255,0.9)">Server Store ikut TURUN (Murah).</b></div></div><div><span style="display:inline-block;padding:3px 8px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);border-radius:6px;font-size:10px;font-weight:700;letter-spacing:1px;margin-bottom:8px;color:#fff">HARUS NGAPAIN?</span><div style="line-height:1.6"><b style="color:#26a69a">✓ BORONG STORE!</b> Beli Lahan dan Gacha sekarang karena lagi DISKON!<br><b style="color:#ef5350">✗ JANGAN JUALAN</b> di <i>Auction</i> karena pemain lain lagi miskin.</div></div>'
+  },
+  'sma': {
+    title: 'Garis Rata-rata (SMA)',
+    body: '<div style="margin-bottom:16px"><span style="display:inline-block;padding:3px 8px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:6px;font-size:10px;font-weight:700;letter-spacing:1px;margin-bottom:8px;color:rgba(255,255,255,0.6)">APA ARTINYA?</span><div style="line-height:1.6">Garis ungu ini melacak rata-rata pergerakan jangka panjang. Anggap garis ini sebagai patokan <b style="color:rgba(255,255,255,0.9)">"Harga Wajar"</b>.</div></div><div><span style="display:inline-block;padding:3px 8px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);border-radius:6px;font-size:10px;font-weight:700;letter-spacing:1px;margin-bottom:8px;color:#fff">HARUS NGAPAIN?</span><div style="line-height:1.6"><b style="color:#26a69a">✓ JUAL DI PUNCAK:</b> Jika grafik melesat jauh <b>DI ATAS</b> garis ungu, harga sedang <i>overheat</i>. Segera JUAL barangmu sebelum tren turun!<br><b style="color:#ef5350">✗ JANGAN PANIK JUAL:</b> Jika grafik jatuh <b>DI BAWAH</b> garis ungu, jangan jual barang (rugi bandar). Waktunya memborong!</div></div>'
+  },
+  'bb': {
+    title: 'Pita Volatilitas',
+    body: '<div style="margin-bottom:16px"><span style="display:inline-block;padding:3px 8px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:6px;font-size:10px;font-weight:700;letter-spacing:1px;margin-bottom:8px;color:rgba(255,255,255,0.6)">APA ARTINYA?</span><div style="line-height:1.6">Awan bayangan ungu ini mengukur seberapa <b style="color:rgba(255,255,255,0.9)">kacau atau stabilnya</b> ekonomi server saat ini.</div></div><div><span style="display:inline-block;padding:3px 8px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);border-radius:6px;font-size:10px;font-weight:700;letter-spacing:1px;margin-bottom:8px;color:#fff">HARUS NGAPAIN?</span><div style="line-height:1.6">Jika pitanya <b>SANGAT LEBAR</b>, waspada! Harga bisa berubah drastis dalam sekejap.<br>Jika pitanya <b>SEMPIT</b>, artinya harga sangat stabil dan aman untuk berbelanja santai.</div></div>'
+  },
+  'gem_up': {
+    title: 'Nilai Gem Naik',
+    body: '<div style="margin-bottom:16px"><span style="display:inline-block;padding:3px 8px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:6px;font-size:10px;font-weight:700;letter-spacing:1px;margin-bottom:8px;color:rgba(255,255,255,0.6)">APA ARTINYA?</span><div style="line-height:1.6">Nilai Gem sedang <b style="color:rgba(255,255,255,0.9)">NAIK</b> dibandingkan Koin. Gem sedang langka atau Koin sedang melimpah (inflasi).</div></div><div><span style="display:inline-block;padding:3px 8px;background:rgba(59,130,246,0.15);border:1px solid rgba(59,130,246,0.3);border-radius:6px;font-size:10px;font-weight:700;letter-spacing:1px;margin-bottom:8px;color:#60a5fa">HARUS NGAPAIN?</span><div style="line-height:1.6"><b style="color:#60a5fa">✓ PAKAI GEM DI MIMI LAND!</b> Karena nilai Gem sedang tinggi, lebih untung pakai Gem sebagai pengganti Koin untuk bayar fitur-fitur di Mimi Land.<br><b style="color:#f97316">✗ SIMPAN KOIN-MU!</b> Daya beli Koin sedang lemah, gunakan Gem-mu selagi berharga mahal.</div></div>'
+  },
+  'gem_down': {
+    title: 'Nilai Gem Turun',
+    body: '<div style="margin-bottom:16px"><span style="display:inline-block;padding:3px 8px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:6px;font-size:10px;font-weight:700;letter-spacing:1px;margin-bottom:8px;color:rgba(255,255,255,0.6)">APA ARTINYA?</span><div style="line-height:1.6">Nilai Gem sedang <b style="color:rgba(255,255,255,0.9)">TURUN</b> dibandingkan Koin. Gem sedang melimpah di server atau Koin sedang sangat langka.</div></div><div><span style="display:inline-block;padding:3px 8px;background:rgba(249,115,22,0.15);border:1px solid rgba(249,115,22,0.3);border-radius:6px;font-size:10px;font-weight:700;letter-spacing:1px;margin-bottom:8px;color:#fb923c">HARUS NGAPAIN?</span><div style="line-height:1.6"><b style="color:#60a5fa">✓ PAKAI KOIN DI MIMI LAND!</b> Koin sedang sangat berharga, jadi lebih untung pakai Koin untuk transaksi di Mimi Land.<br><b style="color:#f97316">✗ JANGAN PAKAI GEM!</b> Simpan Gem-mu sekarang, jangan digunakan untuk membayar di Mimi Land sampai nilainya kembali naik.</div></div>'
+  },
+  'gem_sma': {
+    title: 'Garis Rata-rata Nilai Gem',
+    body: '<div style="margin-bottom:16px"><span style="display:inline-block;padding:3px 8px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:6px;font-size:10px;font-weight:700;letter-spacing:1px;margin-bottom:8px;color:rgba(255,255,255,0.6)">APA ARTINYA?</span><div style="line-height:1.6">Garis ungu ini adalah patokan <b style="color:rgba(255,255,255,0.9)">"Nilai Wajar" Gem</b> terhadap Koin dalam jangka panjang.</div></div><div><span style="display:inline-block;padding:3px 8px;background:rgba(168,85,247,0.15);border:1px solid rgba(168,85,247,0.3);border-radius:6px;font-size:10px;font-weight:700;letter-spacing:1px;margin-bottom:8px;color:#c084fc">HARUS NGAPAIN?</span><div style="line-height:1.6"><b style="color:#60a5fa">✓ PAKAI GEM SAAT DI PUNCAK:</b> Jika grafik jauh <b>DI ATAS</b> garis ungu, belanjakan Gem-mu di Mimi Land!<br><b style="color:#f97316">✓ PAKAI KOIN SAAT DI LEMBAH:</b> Jika grafik jatuh <b>DI BAWAH</b> garis ungu, simpan Gem-mu dan gunakan Koin saja.</div></div>'
+  },
+  'gem_bb': {
+    title: 'Volatilitas Nilai Gem',
+    body: '<div style="margin-bottom:16px"><span style="display:inline-block;padding:3px 8px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:6px;font-size:10px;font-weight:700;letter-spacing:1px;margin-bottom:8px;color:rgba(255,255,255,0.6)">APA ARTINYA?</span><div style="line-height:1.6">Awan bayangan ungu mengukur seberapa <b style="color:rgba(255,255,255,0.9)">tidak stabil</b> perbandingan nilai Gem dan Koin saat ini.</div></div><div><span style="display:inline-block;padding:3px 8px;background:rgba(168,85,247,0.15);border:1px solid rgba(168,85,247,0.3);border-radius:6px;font-size:10px;font-weight:700;letter-spacing:1px;margin-bottom:8px;color:#c084fc">HARUS NGAPAIN?</span><div style="line-height:1.6">Pita <b>LEBAR</b> = Rasio Gem/Koin sangat labil, berhati-hatilah saat memutuskan metode pembayaran di Mimi Land.<br>Pita <b>SEMPIT</b> = Nilai stabil, aman untuk bertransaksi dalam jumlah besar.</div></div>'
+  }
+};
+function openEcoDict(key) {
+  // Resolve to GEM-specific entry if GEM metric is active — §5.4 transparent conversion
+  var activeMetric = (document.querySelector('#metric-tabs .tab.a') || {}).dataset && document.querySelector('#metric-tabs .tab.a').dataset.metric;
+  var resolvedKey = (activeMetric === 'gem_rate' && ECO_DICT['gem_' + key]) ? 'gem_' + key : key;
+  var entry = ECO_DICT[resolvedKey];
+  if (entry) showEcoModal(entry.title, entry.body);
+}
+</script>
+</body>
+
+</html>
