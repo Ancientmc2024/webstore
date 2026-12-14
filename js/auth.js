@@ -38,12 +38,12 @@ async function handleLogin(e) {
 
   if (error) {
     const msg = error.message.includes('Invalid login')
-      ? 'Email atau password salah.'
-      : 'Terjadi kesalahan, coba lagi.';
+      ? 'Incorrect email or password.'
+      : 'An error occurred, please try again.';
     if (typeof showAlert === 'function') showAlert(msg, 'error');
     setLoading('btn-login', false);
   } else {
-    if (typeof showAlert === 'function') showAlert('Login berhasil! Mengalihkan…', 'success');
+    if (typeof showAlert === 'function') showAlert('Login successful! Redirecting…', 'success');
     setTimeout(() => { window.location.href = './'; }, 1000);
   }
 }
@@ -58,11 +58,11 @@ async function handleRegister(e) {
   const confirm  = document.getElementById('reg-confirm').value;
 
   if (password !== confirm) {
-    if (typeof showAlert === 'function') showAlert('Password tidak cocok!', 'error');
+    if (typeof showAlert === 'function') showAlert('Passwords do not match!', 'error');
     return;
   }
   if (password.length < 8) {
-    if (typeof showAlert === 'function') showAlert('Password minimal 8 karakter.', 'error');
+    if (typeof showAlert === 'function') showAlert('Password must be at least 8 characters.', 'error');
     return;
   }
 
@@ -71,13 +71,13 @@ async function handleRegister(e) {
   const { error } = await sb.auth.signUp({ email, password });
 
   if (error) {
-    let msg = 'Gagal mendaftar, coba lagi.';
-    if (error.message.includes('already registered')) msg = 'Email sudah terdaftar.';
-    if (error.message.includes('weak password'))      msg = 'Password terlalu lemah.';
+    let msg = 'Registration failed, please try again.';
+    if (error.message.includes('already registered')) msg = 'Email is already registered.';
+    if (error.message.includes('weak password'))      msg = 'Password is too weak.';
     if (typeof showAlert === 'function') showAlert(msg, 'error');
     setLoading('btn-register', false);
   } else {
-    if (typeof showAlert === 'function') showAlert('Akun dibuat! Cek email untuk konfirmasi, lalu login.', 'success');
+    if (typeof showAlert === 'function') showAlert('Account created! Check your email to confirm, then log in.', 'success');
     setLoading('btn-register', false);
     document.getElementById('form-register').reset();
     // Kembali ke tab login setelah 2 detik

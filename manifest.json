@@ -1,13 +1,13 @@
 {
   "name": "Laughtale SMP",
   "short_name": "Laughtale",
-  "description": "Server Minecraft Bedrock Indonesia Season XII — 14+ fitur eksklusif, economy system, event mingguan.",
+  "description": "Laughtale SMP Minecraft Bedrock Server Season XII — 14+ exclusive features, economy system, weekly events.",
   "start_url": "/",
   "display": "standalone",
   "orientation": "portrait-primary",
   "background_color": "#0d1117",
   "theme_color": "#a855f7",
-  "lang": "id",
+  "lang": "en",
   "icons": [
     {
       "src": "assets/logo.jpeg",

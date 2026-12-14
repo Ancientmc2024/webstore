@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="id">
+<html lang="en">
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-        <title>Dokumentasi — Laughtale SMP</title>
+        <title>Documentation — Laughtale SMP</title>
         <style>
             *,
             *::before,
@@ -1006,7 +1006,7 @@
             <div class="nav-i">
                 <a class="logo" href="index.html">
                     <img src="assets/logo.jpeg" alt="Logo" onerror="this.style.display = 'none'" />
-                    <div class="logo-t"><span>LAUGHTALE SMP</span><em>DOKUMENTASI</em></div>
+                    <div class="logo-t"><span>LAUGHTALE SMP</span><em>DOCUMENTATION</em></div>
                 </a>
                 <a class="back-btn" href="index.html">
                     <svg
@@ -1021,7 +1021,7 @@
                     >
                         <polyline points="15 18 9 12 15 6" />
                     </svg>
-                    KEMBALI
+                    BACK
                 </a>
             </div>
         </nav>
@@ -1044,11 +1044,11 @@
                         <circle cx="8.5" cy="8.5" r="1.5" />
                         <polyline points="21 15 16 10 5 21" />
                     </svg>
-                    DOKUMENTASI SERVER
+                    SERVER DOCUMENTATION
                 </div>
-                <h1>Galeri <span>Dokumentasi</span></h1>
+                <h1><span>Documentation</span> Gallery</h1>
                 <p class="hero-desc">
-                    Koleksi dokumentasi aktivitas, event, dan momen seru. Hover untuk pause — klik untuk buka penuh.
+                    A collection of server activities, events, and memorable moments. Hover to pause — click to view full size.
                 </p>
             </div>
         </section>
@@ -1072,7 +1072,7 @@
                         <circle cx="8.5" cy="8.5" r="1.5" />
                         <polyline points="21 15 16 10 5 21" />
                     </svg>
-                    <div><span class="sv" id="st-total">—</span><span class="sl">Total Foto</span></div>
+                    <div><span class="sv" id="st-total">—</span><span class="sl">Total Photos</span></div>
                 </div>
                 <div class="stat">
                     <svg
@@ -1088,7 +1088,7 @@
                     >
                         <path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z" />
                     </svg>
-                    <div><span class="sv">4</span><span class="sl">Folder</span></div>
+                    <div><span class="sv">4</span><span class="sl">Folders</span></div>
                 </div>
                 <div class="stat">
                     <svg
@@ -1123,7 +1123,7 @@
                         <circle cx="12" cy="12" r="10" />
                         <polyline points="12 6 12 12 16 14" />
                     </svg>
-                    <div><span class="sv" id="st-time">—</span><span class="sl">Dimuat Pukul</span></div>
+                    <div><span class="sv" id="st-time">—</span><span class="sl">Loaded At</span></div>
                 </div>
             </div>
         </div>
@@ -1147,7 +1147,7 @@
                         <rect x="14" y="14" width="7" height="7" />
                         <rect x="3" y="14" width="7" height="7" />
                     </svg>
-                    Semua <span class="tc" id="tc-all">0</span>
+                    All <span class="tc" id="tc-all">0</span>
                 </button>
             </div>
         </div>
@@ -1156,8 +1156,8 @@
         <div class="gallery" id="gallery">
             <div class="loading" id="loading">
                 <div class="spin"></div>
-                <div class="load-lbl">MEMUAT FOTO</div>
-                <div class="load-sub">Mengambil dari Google Drive…</div>
+                <div class="load-lbl">LOADING PHOTOS</div>
+                <div class="load-sub">Fetching from Google Drive…</div>
             </div>
             <div class="err" id="errbox">
                 <div class="err-ico">
@@ -1175,8 +1175,8 @@
                         <line x1="12" y1="16" x2="12.01" y2="16" />
                     </svg>
                 </div>
-                <div class="err-lbl">GAGAL MEMUAT</div>
-                <div class="err-msg" id="err-msg">Terjadi kesalahan.</div>
+                <div class="err-lbl">FAILED TO LOAD</div>
+                <div class="err-msg" id="err-msg">An error occurred.</div>
             </div>
             <div class="row-wrap" id="rw1" style="display: none"><div class="roll" id="r1"></div></div>
             <div class="row-wrap" id="rw2" style="display: none"><div class="roll r" id="r2"></div></div>
@@ -1289,19 +1289,19 @@
                     const res = await Promise.all(FOLDERS.map(fetchF));
                     res.forEach(a => all.push(...a));
                     if (!all.length) {
-                        showErr("Tidak ada gambar. Pastikan folder di-share publik.");
+                        showErr("No images found. Make sure the folder is publicly shared.");
                         return;
                     }
                     buildTabs(res);
                     setTab(document.querySelector('[data-f="all"]'), "all");
                     animateCount("st-total", all.length);
-                    document.getElementById("st-time").textContent = new Date().toLocaleTimeString("id-ID", {
+                    document.getElementById("st-time").textContent = new Date().toLocaleTimeString("en-US", {
                         hour: "2-digit",
                         minute: "2-digit",
                     });
                     document.getElementById("loading").style.display = "none";
                 } catch (e) {
-                    let m = "Gagal memuat foto dari Google Drive.";
+                    let m = "Failed to load photos from Google Drive.";
                     try {
                         const p = JSON.parse(e.message);
                         if (p.error) m = p.error.message;

@@ -40,8 +40,8 @@ var _currentIdx=0;
  * 4=Bulan Baru, 5=Sabit Muda, 6=Perempat Awal, 7=Cembung Naik.
  * Hanya dipakai untuk visual saat malam — di-set via applyBDSMetrics.world_day. */
 var _moonPhase=0,_moonDay=0;
-var _MOON_NAMES_ID=['Purnama','Cembung Surut','Perempat Akhir','Sabit Surut',
-                    'Bulan Baru','Sabit Muda','Perempat Awal','Cembung Naik'];
+var _MOON_NAMES_ID=['Full Moon','Waning Gibbous','Third Quarter','Waning Crescent',
+                    'New Moon','Waxing Crescent','First Quarter','Waxing Gibbous'];
 function _moonPhaseFromDay(day){
   var d=Math.floor(Number(day)||0);
   return ((d%8)+8)%8;
@@ -91,7 +91,7 @@ window.forceUpdateAssets = function() {
           '<path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l.73-.73" />',
         '</svg>',
         '<h3 style="margin:0 0 8px 0; font-size:16px; font-weight:700; letter-spacing:0.5px; color:#c084fc;">MEMPERBARUI ASET</h3>',
-        '<p style="margin:0; font-size:12px; color:rgba(255,255,255,0.65); line-height:1.6; font-weight:500;">Menghapus cache lawas dan menyinkronkan aset dasbor versi terbaru...</p>',
+        '<p style="margin:0; font-size:12px; color:rgba(255,255,255,0.65); line-height:1.6; font-weight:500;">Clearing old cache and syncing the latest dashboard assets...</p>',
       '</div>'
     ].join('');
     document.body.appendChild(ov);
@@ -287,7 +287,7 @@ function _checkAssetVersion(remoteVersion) {
       dot.style.border = '1.5px solid #09090f';
       btn.appendChild(dot);
       
-      btn.title = 'Versi baru (' + remoteVersion + ') tersedia! Klik untuk memperbarui aset.';
+      btn.title = 'New version (' + remoteVersion + ') available! Click to update assets.';
     }
   }
 }
@@ -368,7 +368,7 @@ function _switchServer(idx){
   window._zbDebugLogged=false; // reset zone border debug flag
   _hideErrBanner();
   // Reset UI to loading state
-  _origSafeSet('s-label','MEMUAT...');safeClass('s-label','sl ld');
+  _origSafeSet('s-label','LOADING...');safeClass('s-label','sl ld');
   safeClass('s-orb','orb ld');
   _origSafeSet('m-tps','—');_origSafeSet('m-latency','—');_origSafeSet('m-players','—');
   _origSafeSet('m-version','—');_origSafeSet('m-status','—');_origSafeSet('s-addr','—');
@@ -390,7 +390,7 @@ async function fetchBDSData(){
     var spEl=$('sync-players');if(spEl)spEl.textContent=players.length;
     var list=$('player-grid');
     if(list){
-      list.innerHTML=players.length?players.map(function(n){return'<span class="ptg"><span class="pd"></span>'+esc(n)+'</span>';}).join(''):'<div class="emp" style="padding:.75rem;font-size:.7rem">Tidak ada pemain online</div>';
+      list.innerHTML=players.length?players.map(function(n){return'<span class="ptg"><span class="pd"></span>'+esc(n)+'</span>';}).join(''):'<div class="emp" style="padding:.75rem;font-size:.7rem">No players online</div>';
     }
     var pc=$('player-card');if(pc)pc.style.display='block';
     if(row.server_metrics){
@@ -420,8 +420,8 @@ function applyBDSMetrics(m){
   var mobLevel=$('mob-level');
   if(mobLevel){
     if(totalMob<150){mobLevel.textContent='Normal';mobLevel.className='pill g';}
-    else if(totalMob<300){mobLevel.textContent='Sedang';mobLevel.className='pill y';}
-    else{mobLevel.textContent='Tinggi!';mobLevel.className='pill r';}
+    else if(totalMob<300){mobLevel.textContent='Medium';mobLevel.className='pill y';}
+    else{mobLevel.textContent='High!';mobLevel.className='pill r';}
   }
   safeSet('sum-entities',fmtN(m.entities?m.entities.total:0));
   safeSet('sum-mobs',fmtN(m.mobs?m.mobs.total:0));
@@ -458,7 +458,7 @@ function applyBDSMetrics(m){
   // Status pill
   var pill=$('dp-pill');
   if(pill){
-    pill.textContent=dpPct<50?'AMAN':dpPct<80?'SEDANG':'PENUH';
+    pill.textContent=dpPct<50?'SAFE':dpPct<80?'MODERATE':'FULL';
     pill.className='pill '+(dpPct<50?'g':dpPct<80?'y':'r');
   }
   // DP breakdown per fitur — use current data, fallback to last cached
@@ -508,10 +508,10 @@ function applyBDSMetrics(m){
     gridHtml+='</div>';
     dpbd.innerHTML=stackHtml+gridHtml;
   }
-  var wt=m.world_time||0,td=wt%24000,tod='';
-  if(td<6000)tod='Pagi';else if(td<12000)tod='Siang';else if(td<18000)tod='Sore';else tod='Malam';
+  var wt=m.world_time||0,td=wt%24000,tod='',phase='';
+  if(td<6000){tod='Morning';phase='pagi';}else if(td<12000){tod='Afternoon';phase='siang';}else if(td<18000){tod='Evening';phase='sore';}else{tod='Night';phase='malam';}
   safeSet('world-time',tod+' ('+wt+')');
-  if(m.world_day!==undefined)safeSet('world-day','Hari ke-'+m.world_day);
+  if(m.world_day!==undefined)safeSet('world-day','Day '+m.world_day);
   // Moon phase — sinkron dengan vanilla MC (day % 8)
   if(m.world_day!==undefined){
     _moonDay=Math.floor(Number(m.world_day)||0);
@@ -524,7 +524,6 @@ function applyBDSMetrics(m){
   try{
     var atmoCard=$('atmo-card');
     if(atmoCard){
-      var phase=tod.toLowerCase(); // pagi/siang/sore/malam
       var weather=String(m.weather||'clear').toLowerCase();
       // Reset semua phase/weather class lalu set yang aktual
       atmoCard.classList.remove('phase-pagi','phase-siang','phase-sore','phase-malam','wx-clear','wx-rain','wx-thunder','has-fog');
@@ -545,7 +544,7 @@ function applyBDSMetrics(m){
       // Badge text — kombinasi phase + weather + moon phase (saat malam clear)
       var badge=$('atmo-badge');
       if(badge){
-        var wxLbl=weather==='thunder'?' · BADAI':weather==='rain'?' · HUJAN':'';
+        var wxLbl=weather==='thunder'?' · STORM':weather==='rain'?' · RAIN':'';
         var moonLbl='';
         if(phase==='malam'&&weather==='clear'){
           moonLbl=' · '+_MOON_NAMES_ID[_moonPhase].toUpperCase();
@@ -554,7 +553,7 @@ function applyBDSMetrics(m){
       }
       var weatherEl=$('world-weather');
       if(weatherEl){
-        var wxText=weather==='thunder'?'Petir':weather==='rain'?'Hujan':'Cerah';
+        var wxText=weather==='thunder'?'Thunder':weather==='rain'?'Rain':'Clear';
         weatherEl.textContent=wxText;
       }
 
@@ -626,7 +625,7 @@ function _renderLagContrib(m){
   var curFilterVal = rft ? rft.value : '';
   
   // Source 1: Entity breakdown (from full sync)
-  var _hmTypesHTML = '<div class="cs-opt ' + (curFilterVal===''?'active':'') + '" data-val="">-- Semua Tipe --</div>';
+  var _hmTypesHTML = '<div class="cs-opt ' + (curFilterVal===''?'active':'') + '" data-val="">-- All Types --</div>';
   for(var i=0;i<bd.length;i++){
     var e=bd[i],cnt=e.count||0;
     if(cnt>0) {
@@ -671,7 +670,7 @@ function _renderLagContrib(m){
   // Health label for pill
   var hi=Math.min(100,Math.round(Math.max(0,20-tps)*5+Math.min(30,hostile/5)+Math.min(20,items/10)+Math.min(10,Math.max(0,totalEnt-200)/30)));
   var displayScore=100-hi;
-  var hLabel=displayScore>=60?'SEHAT':displayScore>=30?'WASPADA':'KRITIS';
+  var hLabel=displayScore>=60?'HEALTHY':displayScore>=30?'CAUTION':'CRITICAL';
   var pill=$('lag-health-pill');
   if(pill){pill.textContent=hLabel;pill.className='pill '+(displayScore>=60?'g':displayScore>=30?'y':'r');}
   // Render contributor list
@@ -700,7 +699,7 @@ function _renderLagContrib(m){
       html+='<span style="font-family:\'JetBrains Mono\',monospace;font-size:.4rem;color:var(--mute);flex-shrink:0;width:28px;text-align:right">×'+c.weight+'</span>';
       html+='</div></div></div>';
     }
-    if(!topN.length)html='<div style="text-align:center;color:var(--mute);font-size:.6rem;padding:.75rem">Tidak ada kontributor lag signifikan</div>';
+    if(!topN.length)html='<div style="text-align:center;color:var(--mute);font-size:.6rem;padding:.75rem">No significant lag contributors</div>';
     listEl.innerHTML=html;
   }
   // Category summary
@@ -724,19 +723,19 @@ function _renderLagContrib(m){
 }
 function updateDiag(m){
   var diags=[],tps=m.tps||0,totalMob=m.mobs?m.mobs.total:0,totalItem=m.items?m.items.total:0,dpPct=m.dp_pct!==undefined?m.dp_pct:(_lastDP?_lastDP.pct:0);
-  if(tps<10)diags.push({t:'TPS sangat rendah ('+tps.toFixed(1)+'/20). Server sangat lag.',l:'bad'});
-  else if(tps<15)diags.push({t:'TPS di bawah normal ('+tps.toFixed(1)+'/20). Ada tekanan pada server.',l:'warn'});
-  else if(tps<18)diags.push({t:'TPS sedikit turun ('+tps.toFixed(1)+'/20). Masih playable.',l:'warn'});
-  else diags.push({t:'TPS normal ('+tps.toFixed(1)+'/20). Server berjalan lancar.',l:'good'});
-  if(totalMob>300)diags.push({t:'Total mob sangat tinggi ('+fmtN(totalMob)+').',l:'bad'});
-  else if(totalMob>150)diags.push({t:'Total mob cukup tinggi ('+fmtN(totalMob)+').',l:'warn'});
+  if(tps<10)diags.push({t:'TPS very low ('+tps.toFixed(1)+'/20). Server is lagging heavily.',l:'bad'});
+  else if(tps<15)diags.push({t:'TPS below normal ('+tps.toFixed(1)+'/20). Server is under load.',l:'warn'});
+  else if(tps<18)diags.push({t:'TPS slightly dipped ('+tps.toFixed(1)+'/20). Still playable.',l:'warn'});
+  else diags.push({t:'TPS normal ('+tps.toFixed(1)+'/20). Server running smoothly.',l:'good'});
+  if(totalMob>300)diags.push({t:'Total mobs very high ('+fmtN(totalMob)+').',l:'bad'});
+  else if(totalMob>150)diags.push({t:'Total mobs fairly high ('+fmtN(totalMob)+').',l:'warn'});
   if(totalItem>100)diags.push({t:'Item drops: '+fmtN(totalItem)+'. Bersihkan area farm.',l:'warn'});
-  if(dpPct>80)diags.push({t:'DP usage tinggi ('+dpPct+'%).',l:'bad'});
-  else if(dpPct>50)diags.push({t:'DP usage sedang ('+dpPct+'%).',l:'warn'});
+  if(dpPct>80)diags.push({t:'DP usage high ('+dpPct+'%).',l:'bad'});
+  else if(dpPct>50)diags.push({t:'DP usage moderate ('+dpPct+'%).',l:'warn'});
   var ow=m.mobs?m.mobs.overworld:0,ne=m.mobs?m.mobs.nether:0;
   if(ow>200)diags.push({t:'Overworld: '+fmtN(ow)+' mob aktif.',l:'warn'});
   if(ne>100)diags.push({t:'Nether: '+fmtN(ne)+' mob aktif.',l:'warn'});
-  if(diags.every(function(d){return d.l==='good';}))diags.push({t:'Semua metrik normal. Server dalam kondisi optimal.',l:'good'});
+  if(diags.every(function(d){return d.l==='good';}))diags.push({t:'All metrics normal. Server is in optimal condition.',l:'good'});
   var ic={good:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>',warn:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',bad:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>'};
   var diagEl=$('diagnostics');
   if(diagEl)diagEl.innerHTML=diags.map(function(d){return'<div class="diag-item '+d.l+'"><span class="diag-icon">'+(ic[d.l]||ic.good)+'</span><span>'+d.t+'</span></div>';}).join('');
@@ -746,18 +745,18 @@ function updateBasicDiag(online,latency,players,maxP){
   var diags=[];
   var ic={good:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>',warn:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',bad:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>'};
   if(!online){
-    diags.push({t:'Server sedang offline atau tidak dapat dijangkau.',l:'bad'});
+    diags.push({t:'Server is offline or unreachable.',l:'bad'});
   }else{
-    if(latency<100)diags.push({t:'Latency sangat rendah ('+latency+'ms). Koneksi ideal.',l:'good'});
+    if(latency<100)diags.push({t:'Latency very low ('+latency+'ms). Ideal connection.',l:'good'});
     else if(latency<200)diags.push({t:'Latency baik ('+latency+'ms). Koneksi stabil.',l:'good'});
-    else if(latency<400)diags.push({t:'Latency sedang ('+latency+'ms). Mungkin ada sedikit delay.',l:'warn'});
-    else diags.push({t:'Latency tinggi ('+latency+'ms). Koneksi lambat, cek internet.',l:'bad'});
+    else if(latency<400)diags.push({t:'Latency moderate ('+latency+'ms). Minor delay possible.',l:'warn'});
+    else diags.push({t:'Latency high ('+latency+'ms). Slow connection, check your internet.',l:'bad'});
     var pct=maxP>0?Math.round(players/maxP*100):0;
-    if(pct>=90)diags.push({t:'Server hampir penuh ('+players+'/'+maxP+'). Performa bisa turun.',l:'warn'});
-    else if(pct>=70)diags.push({t:'Beban pemain cukup tinggi ('+players+'/'+maxP+').',l:'warn'});
-    else if(players>0)diags.push({t:players+' pemain online. Beban server normal.',l:'good'});
-    else diags.push({t:'Tidak ada pemain online saat ini.',l:'good'});
-    if(diags.every(function(d){return d.l==='good';}))diags.push({t:'Semua indikator normal. Server berjalan optimal.',l:'good'});
+    if(pct>=90)diags.push({t:'Server nearly full ('+players+'/'+maxP+'). Performance may drop.',l:'warn'});
+    else if(pct>=70)diags.push({t:'Player load fairly high ('+players+'/'+maxP+').',l:'warn'});
+    else if(players>0)diags.push({t:players+' players online. Normal server load.',l:'good'});
+    else diags.push({t:'No players online right now.',l:'good'});
+    if(diags.every(function(d){return d.l==='good';}))diags.push({t:'All indicators normal. Server running optimally.',l:'good'});
   }
   var diagEl=$('diagnostics');
   if(diagEl)diagEl.innerHTML=diags.map(function(d){return'<div class="diag-item '+d.l+'"><span class="diag-icon">'+(ic[d.l]||ic.good)+'</span><span>'+d.t+'</span></div>';}).join('');
@@ -769,7 +768,7 @@ async function fetchStatus(_retryN){
   _fetchLock=true;
   _retryN=_retryN||0;
   var btn=$('refresh-btn');
-  if(btn){btn.disabled=true;btn.textContent='\u27f3 MEMUAT...';}
+  if(btn){btn.disabled=true;btn.textContent='\u27f3 LOADING...';}
   // §7.2 Circuit breaker: skip mcsrvstat saat di-pause, lompat langsung ke BDS+fallback
   if(Date.now()<_cb.until){
     _fetchLock=false;
@@ -788,7 +787,7 @@ async function fetchStatus(_retryN){
   }
   // Set loading state
   safeClass('s-orb','orb ld');
-  safeSet('s-label','MEMUAT...');safeClass('s-label','sl ld');
+  safeSet('s-label','LOADING...');safeClass('s-label','sl ld');
   var host=serverIP.split(':')[0]||'laughtale.my.id';
   var port=serverIP.split(':')[1]||'19214';
   var t0=Date.now();
@@ -867,7 +866,7 @@ async function fetchStatus(_retryN){
       if(latHistory.length>MAX_HIST)latHistory.shift();
       drawChart();
     }catch(chartErr){console.warn('[Chart]',chartErr);}
-    safeSet('last-update','Terakhir: '+new Date().toLocaleTimeString('id-ID')+' WIB');
+    safeSet('last-update','Last: '+new Date().toLocaleTimeString('en-US'));
   }catch(e){
     console.warn('[fetchStatus] transport fail:',e.message||e.name);
     _fetchFails++;_cb.fails++;
@@ -897,15 +896,15 @@ async function fetchStatus(_retryN){
         safeSet('m-latency','—');
         safeSet('m-players',_lastMaxP>0?(pdLenF+'/'+_lastMaxP):String(pdLenF));
         var li=$('lat-indicator');
-        if(li){li.textContent='Mode Cached ('+Math.round(sbAge/1000)+'s lalu)';li.className='lat-ind warn';}
+        if(li){li.textContent='Cached Mode ('+Math.round(sbAge/1000)+'s ago)';li.className='lat-ind warn';}
         _trackUptime(true);
         return; // jangan trigger banner — bukan outage
       }
       // Truly offline — both transports stale
       safeClass('s-orb','orb off');
       safeSet('s-label','OFFLINE');safeClass('s-label','sl off');
-      safeSet('s-addr','Tidak dapat terhubung');
-      _showErrBanner('Gagal terhubung ke server. Cek koneksi internet Anda.',e.name==='AbortError'?'Timeout':'Error');
+      safeSet('s-addr','Unable to connect');
+      _showErrBanner('Failed to connect to server. Check your internet connection.',e.name==='AbortError'?'Timeout':'Error');
     }
   }finally{
     _fetchLock=false;
@@ -955,7 +954,7 @@ function drawChart(){
 function esc(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML;}
 function fmtN(n){return(n||0).toLocaleString('id-ID');}
 function fmtBytes(b){if(b<1024)return b+'B';if(b<1048576)return(b/1024).toFixed(1)+'KB';return(b/1048576).toFixed(2)+'MB';}
-function timeAgo(ts){var s=Math.floor((Date.now()-new Date(ts).getTime())/1000);if(s<60)return s+'s lalu';if(s<3600)return Math.floor(s/60)+'m lalu';if(s<86400)return Math.floor(s/3600)+'j lalu';return Math.floor(s/86400)+'h lalu';}
+function timeAgo(ts){var s=Math.floor((Date.now()-new Date(ts).getTime())/1000);if(s<60)return s+'s ago';if(s<3600)return Math.floor(s/60)+'m ago';if(s<86400)return Math.floor(s/3600)+'h ago';return Math.floor(s/86400)+'d ago';}
 
 window.addEventListener('DOMContentLoaded',function(){
   chartCanvas=$('latency-chart');
@@ -1014,7 +1013,7 @@ async function _fastPollPositions(){
       if(gauge){var arc=97.4,off=arc-(m.dp_pct/100*arc);gauge.setAttribute('stroke-dashoffset',off.toFixed(1));gauge.setAttribute('stroke',m.dp_pct<50?'var(--green)':m.dp_pct<80?'var(--gold)':'var(--red)');}
       (_origSafeSet||safeSet)('dp-pct-num',m.dp_pct+'%');
       var pill=$('dp-pill');
-      if(pill){pill.textContent=m.dp_pct<50?'AMAN':m.dp_pct<80?'SEDANG':'PENUH';pill.className='pill '+(m.dp_pct<50?'g':m.dp_pct<80?'y':'r');}
+      if(pill){pill.textContent=m.dp_pct<50?'SAFE':m.dp_pct<80?'MODERATE':'FULL';pill.className='pill '+(m.dp_pct<50?'g':m.dp_pct<80?'y':'r');}
     }
     // Update TPS display (lightweight, no full re-render)
     if(m.tps!==undefined){
@@ -1055,11 +1054,11 @@ async function fetchMH(){
       mhData=d;
       drawMHChart();
       var info=$('mh-info');
-      if(info)info.textContent=d.length>0?d.length+' data points':'Belum ada data histori. Data akan muncul setelah BDS sync berjalan.';
+      if(info)info.textContent=d.length>0?d.length+' data points':'No history data yet. Data will appear after BDS sync runs.';
     }
   }catch(e){
     var info=$('mh-info');
-    if(info)info.textContent='Gagal memuat data histori.';
+    if(info)info.textContent='Failed to load history data.';
   }
 }
 
@@ -2243,7 +2242,7 @@ function drawRadar(){
 
   ctx.fillStyle='rgba(255,255,255,0.2)';ctx.font='600 10px Inter,sans-serif';ctx.textAlign='center';
   ctx.fillText('N',W/2,13);ctx.fillText('S',W/2,H-5);ctx.fillText('W',9,H/2+4);ctx.fillText('E',W-9,H/2+4);
-  safeSet('radar-count',ap.length+' pemain'+(_lTot?' \u00b7 '+_lVis+'/'+_lTot+' land':''));safeSet('radar-zoom-label','Zoom: '+radarZoom+' blok');
+  safeSet('radar-count',ap.length+' players'+(_lTot?' \u00b7 '+_lVis+'/'+_lTot+' lands':''));safeSet('radar-zoom-label','Zoom: '+radarZoom+' blocks');
   // Update dimension badges based on current time point
   var _dcOw=0,_dcNe=0,_dcEn=0;
   if(isLive){
@@ -2287,7 +2286,7 @@ function _rInfo(ap){
   h+='<div style="font-size:.55rem;color:var(--cyan);margin-top:2px">X: '+Math.round(p.x)+' &nbsp; Z: '+Math.round(p.z)+'</div>';
   h+='<div style="font-size:.48rem;color:var(--mute);margin-top:1px">'+radarDim.replace('_',' ')+'</div>';
   if(p.pvp)h+='<div style="font-size:.52rem;color:#f87171;font-weight:700;margin-top:1px">\u2694 PVP ON</div>';
-  h+='<div style="font-size:.45rem;color:var(--mute);margin-top:3px">Klik map kosong untuk deselect</div>';
+  h+='<div style="font-size:.45rem;color:var(--mute);margin-top:3px">Click empty map to deselect</div>';
   ct.innerHTML=h;
 }
 
@@ -2352,7 +2351,7 @@ function _selectPlayer(name){
 }
 
 var _radarRangeHours=12; // current range (hours)
-var _RANGE_LABELS={2:'2j lalu',12:'12j lalu',24:'1 hari lalu',168:'7 hari lalu'};
+var _RANGE_LABELS={2:'2h ago',12:'12h ago',24:'1 day ago',168:'7 days ago'};
 async function fetchRadarHistory(hours){
   if(hours!==undefined)_radarRangeHours=hours;
   // [SRE] Circuit breaker: 3 fail berturut - freeze 5 menit.
@@ -2393,14 +2392,14 @@ async function fetchRadarHistory(hours){
       radarTimeIdx=-1; // force Live mode
       _stopAnim();
       // Update left label
-      var rl=$('radar-range-label');if(rl)rl.textContent=_RANGE_LABELS[_radarRangeHours]||_radarRangeHours+'j lalu';
+      var rl=$('radar-range-label');if(rl)rl.textContent=_RANGE_LABELS[_radarRangeHours]||_radarRangeHours+'h ago';
       _computeExp();_hmDirty=true;
       drawRadar();
     }
   }catch(e){
     _radarHistFails++;
-    if(_radarHistFails>=3){_radarHistFreeze=Date.now()+300000;_setRadarHistError('Data peta tidak tersedia, retry 5 menit lagi.');}
-    else _setRadarHistError('Data peta gagal dimuat, mencoba ulang...');
+    if(_radarHistFails>=3){_radarHistFreeze=Date.now()+300000;_setRadarHistError('Map data unavailable, retrying in 5 minutes.');}
+    else _setRadarHistError('Failed to load map data, retrying...');
   }
 }
 var _radarHistFails=0,_radarHistFreeze=0;
@@ -2493,7 +2492,7 @@ function _setRadarHistError(msg){
       
       var val = opt.getAttribute('data-val') || '';
       var html = opt.innerHTML;
-      if(val==='') html = '-- Semua Tipe --';
+      if(val==='') html = '-- All Types --';
       else html = html.split('<span')[0]; // strip count
       
       rft.value = val;
@@ -2821,7 +2820,7 @@ function _updateNotifUI(){
 }
 function _renderNotifList(){
   var list=$('notif-list');if(!list)return;
-  if(!_notifHist.length){list.innerHTML='<div style="padding:12px;text-align:center;color:var(--mute);font-size:.55rem">Belum ada notifikasi</div>';return;}
+  if(!_notifHist.length){list.innerHTML='<div style="padding:12px;text-align:center;color:var(--mute);font-size:.55rem">No notifications yet</div>';return;}
   list.innerHTML=_notifHist.map(function(n){
     return'<div class="notif-item"><span class="notif-ico">'+n.ico+'</span><div><div class="notif-msg">'+esc(n.msg)+'</div><div class="notif-ts">'+timeAgo(new Date(n.ts).toISOString())+'</div></div></div>';
   }).join('');
@@ -2838,10 +2837,10 @@ function _sendNotif(cat,ico,msg){
   }
 }
 function _checkAlerts(d){
-  if(d.online===false)_sendNotif('offline','\u25cf','Server sedang offline!');
-  if(d.tps!==undefined&&d.tps<15)_sendNotif('tps','\u25b2','TPS rendah: '+d.tps.toFixed(1)+'/20');
-  if(d.latency!==undefined&&d.latency>500)_sendNotif('latency','\u25c8','Latency tinggi: '+d.latency+'ms');
-  if(d.dpPct!==undefined&&d.dpPct>80)_sendNotif('dp','\u25a0','DP usage tinggi: '+d.dpPct+'%');
+  if(d.online===false)_sendNotif('offline','\u25cf','Server is offline!');
+  if(d.tps!==undefined&&d.tps<15)_sendNotif('tps','\u25b2','Low TPS: '+d.tps.toFixed(1)+'/20');
+  if(d.latency!==undefined&&d.latency>500)_sendNotif('latency','\u25c8','High latency: '+d.latency+'ms');
+  if(d.dpPct!==undefined&&d.dpPct>80)_sendNotif('dp','\u25a0','High DP usage: '+d.dpPct+'%');
 }
 
 /* ═══ Feature 2: Uptime Tracker ═══ */
@@ -2945,9 +2944,9 @@ function _renderEntBudget(m){
       var dp=Math.round((m.mobs[dims[i]]||0)/_ENT_BUDGET[dims[i]]*100);
       if(dp>maxDimPct)maxDimPct=dp;
     }
-    if(maxDimPct>=90){pill.textContent='KRITIS';pill.className='pill r';}
-    else if(maxDimPct>=70){pill.textContent='WASPADA';pill.className='pill y';}
-    else{pill.textContent='AMAN';pill.className='pill g';}
+    if(maxDimPct>=90){pill.textContent='CRITICAL';pill.className='pill r';}
+    else if(maxDimPct>=70){pill.textContent='CAUTION';pill.className='pill y';}
+    else{pill.textContent='SAFE';pill.className='pill g';}
   }
 
   var html='';
@@ -2971,8 +2970,8 @@ function _renderEntBudget(m){
       if(dp2>worstPct){worstPct=dp2;worst=dims[i];}
     }
     if(worstPct>=90)tipEl.textContent=_ENT_BUDGET_LABELS[worst]+' mob '+worstPct+'% kapasitas! Jalankan Mob Cleaner segera.';
-    else if(worstPct>=70)tipEl.textContent=_ENT_BUDGET_LABELS[worst]+' mendekati batas ('+worstPct+'%). Pantau lebih ketat.';
-    else tipEl.textContent='Semua dimensi dalam batas aman. Budget total: '+overallPct+'%.';
+    else if(worstPct>=70)tipEl.textContent=_ENT_BUDGET_LABELS[worst]+' approaching limit ('+worstPct+'%). Monitor closely.';
+    else tipEl.textContent='All dimensions within safe limits. Total budget: '+overallPct+'%.';
   }
 }
 
@@ -3039,7 +3038,7 @@ function _updateLagPrediction(m){
   el.className='lag-predict level-'+(isCrit?'crit':'warn');
 
   var title=$('lag-predict-title');
-  if(title)title.textContent=isCrit?'\u26a0 LAG INCOMING':'\u26a0 PREDIKSI LAG';
+  if(title)title.textContent=isCrit?'\u26a0 LAG INCOMING':'\u26a0 LAG PREDICTION';
 
   // Build description with specific causes
   var causes=[];
@@ -3047,10 +3046,10 @@ function _updateLagPrediction(m){
   if(entGrowth>10)causes.push('Entity naik '+Math.round(entGrowth)+'%');
   if(mobGrowth>10)causes.push('Mob naik '+Math.round(mobGrowth)+'%');
   if(itemLast>80)causes.push('Item drops: '+fmtN(itemLast));
-  if(currentTps<15)causes.push('TPS saat ini: '+currentTps.toFixed(1));
+  if(currentTps<15)causes.push('Current TPS: '+currentTps.toFixed(1));
 
   var desc=$('lag-predict-desc');
-  if(desc)desc.textContent=causes.length?causes.join(' \u00b7 '):'Entity dan mob trending naik, TPS cenderung turun.';
+  if(desc)desc.textContent=causes.length?causes.join(' \u00b7 '):'Entities and mobs trending up, TPS may drop.';
 
   var fill=$('lag-predict-fill');
   if(fill)fill.style.width=risk+'%';
@@ -3061,9 +3060,9 @@ function _updateLagPrediction(m){
     var recs=[];
     if(mobGrowth>10||mobLast>200)recs.push('\u2022 Jalankan <b>Mob Cleaner</b> (in-game stick menu)');
     if(itemLast>80)recs.push('\u2022 Bersihkan <b>item drops</b> di area farm');
-    if(entGrowth>15)recs.push('\u2022 Cek <b>entity hotspot</b> di heatmap');
-    if(currentTps<15)recs.push('\u2022 Pertimbangkan <b>restart server</b> jika berlanjut');
-    if(!recs.length)recs.push('\u2022 Pantau metrik lebih sering');
+    if(entGrowth>15)recs.push('\u2022 Check <b>entity hotspots</b> on heatmap');
+    if(currentTps<15)recs.push('\u2022 Consider <b>restarting server</b> if this continues');
+    if(!recs.length)recs.push('\u2022 Monitor metrics more frequently');
     acts.innerHTML=recs.join('<br>');
   }
 }
@@ -3321,7 +3320,7 @@ function _renderLagLog(){
   if(countEl)countEl.textContent=log.length;
 
   if(!log.length){
-    list.innerHTML='<div class="lag-log-empty">\u2714 Tidak ada lag event dalam 24 jam terakhir.</div>';
+    list.innerHTML='<div class="lag-log-empty">\u2714 No lag events in the last 24 hours.</div>';
     return;
   }
 
@@ -3332,7 +3331,7 @@ function _renderLagLog(){
     var durSec=Math.round(ev.dur/1000);
     var durStr=durSec>=60?Math.round(durSec/60)+' mnt '+durSec%60+'s':durSec+'s';
     var sev=ev.minTps<10?'crit':ev.minTps<13?'warn':'ok';
-    var sevLabel=sev==='crit'?'LAG BERAT':sev==='warn'?'LAG':'TPS Rendah';
+    var sevLabel=sev==='crit'?'SEVERE LAG':sev==='warn'?'LAG':'Low TPS';
     var d=new Date(ev.start);
     var timeStr=d.getHours()+':'+String(d.getMinutes()).padStart(2,'0');
 
@@ -3462,7 +3461,7 @@ function _showHotspotReco(cv,worldX,worldZ,px,pz){
   avgCount=hs.length?Math.round(avgCount/hs.length):0;
   var severity=closest.c>=avgCount*2?'high':closest.c>=avgCount?'medium':'low';
   var sevColor=severity==='high'?'#f87171':severity==='medium'?'#fbbf24':'#34d399';
-  var sevText=severity==='high'?'BAHAYA TINGGI':severity==='medium'?'WASPADA':'NORMAL';
+  var sevText=severity==='high'?'HIGH RISK':severity==='medium'?'CAUTION':'NORMAL';
 
   var html='<div class="hs-reco-title"><span style="color:'+sevColor+'">\u25cf</span> Chunk ('+closest.x+', '+closest.z+')</div>';
   html+='<div style="font-size:.42rem;color:var(--mute)">Entity: <b style="color:'+sevColor+'">'+closest.c+'</b> (rata-rata: '+avgCount+')</div>';
@@ -3494,7 +3493,7 @@ function _showHotspotReco(cv,worldX,worldZ,px,pz){
     }
     html+='</div>';
   }else{
-    html+='<div style="font-size:.42rem;color:var(--mute);margin:4px 0">Detail tipe entity belum tersedia (update BDS diperlukan).</div>';
+    html+='<div style="font-size:.42rem;color:var(--mute);margin:4px 0">Entity type details unavailable (BDS update required).</div>';
   }
 
   // Recommendations
@@ -3507,7 +3506,7 @@ function _showHotspotReco(cv,worldX,worldZ,px,pz){
     if(_HOSTILE_TYPES.has(topType)&&topCount>=5){
       var r = closest.isCluster ? Math.round(clickRad) : 32;
       var cmd='/kill @e[type='+topType+',x='+closest.cmdX+',z='+closest.cmdZ+',r='+r+']';
-      html+='<div class="hs-reco-cmd" data-cmd="'+cmd.replace(/"/g,'&quot;')+'" title="Klik untuk copy">\u2022 '+cmd+'</div>';
+      html+='<div class="hs-reco-cmd" data-cmd="'+cmd.replace(/"/g,'&quot;')+'" title="Click to copy">\u2022 '+cmd+'</div>';
     }
     if(closest.c>=20){
       html+='<div style="font-size:.42rem;color:var(--mute)">\u2022 Aktifkan Mob Cleaner (stick menu in-game)</div>';
@@ -3515,12 +3514,12 @@ function _showHotspotReco(cv,worldX,worldZ,px,pz){
     // Check for items
     for(var i=0;i<closest.top.length;i++){
       if(closest.top[i].startsWith('item:')){
-        html+='<div class="hs-reco-cmd" data-cmd="/kill @e[type=item,x='+closest.x+',z='+closest.z+',r=32]" title="Klik untuk copy">\u2022 /kill @e[type=item,...,r=32]</div>';
+        html+='<div class="hs-reco-cmd" data-cmd="/kill @e[type=item,x='+closest.x+',z='+closest.z+',r=32]" title="Click to copy">\u2022 /kill @e[type=item,...,r=32]</div>';
         break;
       }
     }
   }else{
-    if(closest.c>=15)html+='<div style="font-size:.42rem;color:var(--mute)">\u2022 Cek area ini in-game (/tp '+closest.x+' ~ '+closest.z+')</div>';
+    if(closest.c>=15)html+='<div style="font-size:.42rem;color:var(--mute)">\u2022 Check this area in-game (/tp '+closest.x+' ~ '+closest.z+')</div>';
     if(closest.c>=25)html+='<div style="font-size:.42rem;color:var(--mute)">\u2022 Kemungkinan farm/spawner — pertimbangkan throttle</div>';
   }
 
@@ -3773,9 +3772,9 @@ function _drawPeakHours(){
   if(!grid||!labels)return;
   // Empty data state
   if(!mhData||!mhData.length){
-    grid.innerHTML='<div style="text-align:center;padding:16px 8px;font-size:.55rem;color:var(--mute);width:100%">Belum ada data histori. Peak hours akan muncul setelah BDS sync berjalan.</div>';
+    grid.innerHTML='<div style="text-align:center;padding:16px 8px;font-size:.55rem;color:var(--mute);width:100%">No history data yet. Peak hours will appear after BDS sync runs.</div>';
     labels.innerHTML='';if(statsEl)statsEl.innerHTML='';if(legendEl)legendEl.innerHTML='';
-    if(descEl)descEl.textContent='Menunggu data dari server...';
+    if(descEl)descEl.textContent='Waiting for server data...';
     return;
   }
   var hours=new Array(24),counts=new Array(24);
@@ -3800,9 +3799,9 @@ function _drawPeakHours(){
     if(counts[i]>0&&avgs[i]<lowV){lowV=avgs[i];lowH=i;}
   }
   if(!hasData){
-    grid.innerHTML='<div style="text-align:center;padding:16px 8px;font-size:.55rem;color:var(--mute);width:100%">Data pemain belum cukup untuk menampilkan peak hours.</div>';
+    grid.innerHTML='<div style="text-align:center;padding:16px 8px;font-size:.55rem;color:var(--mute);width:100%">Not enough player data to display peak hours.</div>';
     labels.innerHTML='';if(statsEl)statsEl.innerHTML='';if(legendEl)legendEl.innerHTML='';
-    if(descEl)descEl.textContent='Data belum tersedia.';
+    if(descEl)descEl.textContent='Data not available yet.';
     return;
   }
   if(mx<1)mx=1;
@@ -3811,8 +3810,8 @@ function _drawPeakHours(){
 
   // Description
   if(descEl){
-    var rangeLabel=mhRange==='week'?'7 hari':mhRange==='month'?'30 hari':'24 jam';
-    descEl.textContent='Rata-rata jumlah pemain online per jam dalam '+rangeLabel+' terakhir ('+totalSamples+' sampel data). Hover bar untuk detail.';
+    var rangeLabel=mhRange==='week'?'7 days':mhRange==='month'?'30 days':'24 hours';
+    descEl.textContent='Average online players per hour over the last '+rangeLabel+' ('+totalSamples+' samples). Hover a bar for details.';
   }
 
   // Store bar data for tooltip
@@ -3849,13 +3848,13 @@ function _drawPeakHours(){
         var lines=[];
         lines.push('<b style="color:var(--text)">'+idx+':00 — '+endH+':00</b>');
         if(bd.cnt>0){
-          lines.push('<span style="color:var(--dim)">Avg pemain: <b style="color:var(--text)">'+bd.avg.toFixed(1)+'</b></span>');
-          lines.push('<span style="color:var(--mute)">'+bd.cnt+' sampel data</span>');
+          lines.push('<span style="color:var(--dim)">Avg players: <b style="color:var(--text)">'+bd.avg.toFixed(1)+'</b></span>');
+          lines.push('<span style="color:var(--mute)">'+bd.cnt+' data samples</span>');
         }else{
-          lines.push('<span style="color:var(--mute)">Tidak ada data</span>');
+          lines.push('<span style="color:var(--mute)">No data</span>');
         }
-        if(bd.isPeak)lines.push('<span style="color:var(--gold);font-weight:600">Jam tersibuk</span>');
-        if(bd.isNow)lines.push('<span style="color:var(--ac);font-weight:600">Jam sekarang</span>');
+        if(bd.isPeak)lines.push('<span style="color:var(--gold);font-weight:600">Peak hour</span>');
+        if(bd.isNow)lines.push('<span style="color:var(--ac);font-weight:600">Current hour</span>');
         tipEl.innerHTML=lines.join('<br>');
         tipEl.style.display='block';
         // Position above the bar
@@ -3884,23 +3883,23 @@ function _drawPeakHours(){
   if(legendEl){
     legendEl.innerHTML=
       '<div class="peak-legend-item"><span class="peak-legend-dot" style="background:var(--gold)"></span>Tersibuk</div>'
-      +'<div class="peak-legend-item"><span class="peak-legend-dot" style="background:var(--ac)"></span>Jam ini</div>'
-      +'<div class="peak-legend-item"><span class="peak-legend-dot" style="background:var(--green)"></span>Ramai</div>'
+      +'<div class="peak-legend-item"><span class="peak-legend-dot" style="background:var(--ac)"></span>This hour</div>'
+      +'<div class="peak-legend-item"><span class="peak-legend-dot" style="background:var(--green)"></span>Busy</div>'
       +'<div class="peak-legend-item"><span class="peak-legend-dot" style="background:var(--cyan)"></span>Normal</div>'
-      +'<div class="peak-legend-item"><span class="peak-legend-dot" style="background:var(--mute)"></span>Sepi</div>';
+      +'<div class="peak-legend-item"><span class="peak-legend-dot" style="background:var(--mute)"></span>Quiet</div>';
   }
 
   // Stat cards — structured, no emojis
   if(statsEl){
     var peakTime=peakH>=0?peakH+':00'+(peakH<23?' \u2014 '+(peakH+1)+':00':' \u2014 0:00'):'\u2014';
     var peakVal=peakH>=0?avgs[peakH].toFixed(1)+' avg':'\u2014';
-    var nowVal=counts[now]>0?avgs[now].toFixed(1)+' avg':'belum ada data';
+    var nowVal=counts[now]>0?avgs[now].toFixed(1)+' avg':'no data yet';
     var quietTime=lowH>=0?lowH+':00'+(lowH<23?' \u2014 '+(lowH+1)+':00':' \u2014 0:00'):'\u2014';
     var quietVal=lowH>=0?avgs[lowH].toFixed(1)+' avg':'\u2014';
     statsEl.innerHTML=
-      '<div class="peak-stat"><div class="peak-stat-label">Jam Tersibuk</div><div class="peak-stat-val" style="color:var(--gold)">'+peakTime+'</div><div style="font-size:.4rem;color:var(--mute);margin-top:2px">'+peakVal+'</div></div>'
-      +'<div class="peak-stat"><div class="peak-stat-label">Sekarang ('+now+':00)</div><div class="peak-stat-val" style="color:var(--ac)">'+nowVal+'</div><div style="font-size:.4rem;color:var(--mute);margin-top:2px">'+(counts[now]>0?counts[now]+' sampel':'')+'</div></div>'
-      +'<div class="peak-stat"><div class="peak-stat-label">Jam Tersepi</div><div class="peak-stat-val" style="color:var(--green)">'+quietTime+'</div><div style="font-size:.4rem;color:var(--mute);margin-top:2px">'+quietVal+'</div></div>';
+      '<div class="peak-stat"><div class="peak-stat-label">Peak Hour</div><div class="peak-stat-val" style="color:var(--gold)">'+peakTime+'</div><div style="font-size:.4rem;color:var(--mute);margin-top:2px">'+peakVal+'</div></div>'
+      +'<div class="peak-stat"><div class="peak-stat-label">Now ('+now+':00)</div><div class="peak-stat-val" style="color:var(--ac)">'+nowVal+'</div><div style="font-size:.4rem;color:var(--mute);margin-top:2px">'+(counts[now]>0?counts[now]+' samples':'')+'</div></div>'
+      +'<div class="peak-stat"><div class="peak-stat-label">Quietest Hour</div><div class="peak-stat-val" style="color:var(--green)">'+quietTime+'</div><div style="font-size:.4rem;color:var(--mute);margin-top:2px">'+quietVal+'</div></div>';
   }
 }
 
@@ -4034,7 +4033,7 @@ function _measureClick(worldX,worldZ){
   if(_measurePts.length===2){
     var dx=_measurePts[1].x-_measurePts[0].x,dz=_measurePts[1].z-_measurePts[0].z;
     var dist=Math.sqrt(dx*dx+dz*dz);
-    safeSet('measure-info',Math.round(dist)+' blok ('+Math.round(dx)+', '+Math.round(dz)+')');
+    safeSet('measure-info',Math.round(dist)+' blocks ('+Math.round(dx)+', '+Math.round(dz)+')');
   }else{
     safeSet('measure-info','Klik titik kedua...');
   }
@@ -4057,7 +4056,7 @@ function _drawMeasure(ctx,cX,cY,sc){
     var dist=Math.round(Math.sqrt(dx*dx+dz*dz));
     var mx=(x1+x2)/2,mz=(z1+z2)/2;
     ctx.font='bold 10px JetBrains Mono,monospace';ctx.fillStyle='#f5c842';ctx.textAlign='center';
-    ctx.fillText(dist+' blok',mx,mz-6);
+    ctx.fillText(dist+' blocks',mx,mz-6);
   }
 }
 
@@ -4286,8 +4285,8 @@ document.addEventListener('keydown',function(e){
     _measureOn=false;_measurePts=[];var mb=$('measure-toggle');if(mb)mb.classList.remove('active');
     safeSet('measure-info','');drawRadar();
   }
-  else if(k==='='||k==='+'){e.preventDefault();radarZoom=Math.max(50,radarZoom-100);drawRadar();var zl=$('radar-zoom-label');if(zl)zl.textContent='Zoom: '+radarZoom+' blok';}
-  else if(k==='-'){e.preventDefault();radarZoom=Math.min(10000,radarZoom+100);drawRadar();var zl=$('radar-zoom-label');if(zl)zl.textContent='Zoom: '+radarZoom+' blok';}
+  else if(k==='='||k==='+'){e.preventDefault();radarZoom=Math.max(50,radarZoom-100);drawRadar();var zl=$('radar-zoom-label');if(zl)zl.textContent='Zoom: '+radarZoom+' blocks';}
+  else if(k==='-'){e.preventDefault();radarZoom=Math.min(10000,radarZoom+100);drawRadar();var zl=$('radar-zoom-label');if(zl)zl.textContent='Zoom: '+radarZoom+' blocks';}
 });
 function _switchDim(dim){
   radarDim=dim;
@@ -4509,9 +4508,9 @@ function _atmoTickForecastLive(){
   var nx=_atmoNextWx(st.wx,trans);
   var totalN=(stats.clear.n||0)+(stats.rain.n||0)+(stats.thunder.n||0);
   var conf=Math.min(0.95,0.35+totalN*0.05);
-  txEl.innerHTML='<span class="atmo-forecast-live"></span><b>'+_atmoLabel(st.wx)+'</b> · sudah '+_atmoFmtDur(elapsed)
+  txEl.innerHTML='<span class="atmo-forecast-live"></span><b>'+_atmoLabel(st.wx)+'</b> · for '+_atmoFmtDur(elapsed)
     +' <span style="opacity:.6">→ '+_atmoLabel(nx).toLowerCase()+'</span>'
-    +'<span class="atmo-forecast-conf" title="Akurasi prediksi: naik dengan sample (n='+totalN+')">'+Math.round(conf*100)+'%</span>';
+    +'<span class="atmo-forecast-conf" title="Prediction accuracy: improves with samples (n='+totalN+')">'+Math.round(conf*100)+'%</span>';
   etaEl.textContent=remaining<=0?'segera':'~'+_atmoFmtDur(remaining);
 }
 
@@ -4547,7 +4546,7 @@ function _atmoRenderFrame(tickAbs){
       card.setAttribute('data-moon-name',_MOON_NAMES_ID[_moonPhase]);
     }
     var celEl=card.querySelector('.atmo-celest');
-    if(celEl){celEl.title='Bulan: '+_MOON_NAMES_ID[_moonPhase]+' (hari ke-'+_moonDay+')';}
+    if(celEl){celEl.title='Moon: '+_MOON_NAMES_ID[_moonPhase]+' (day '+_moonDay+')';}
   }else if(card.hasAttribute('data-moon')){
     card.removeAttribute('data-moon');
     card.removeAttribute('data-moon-name');
@@ -4643,9 +4642,9 @@ function _atmoUpdateForecast(weather,serverTs){
   var nextLabel=_atmoLabel(nextWx).toLowerCase();
   var elapsedTxt=_atmoFmtDur(elapsed);
   var etaTxt=remaining<=0?'segera':'~'+_atmoFmtDur(remaining);
-  txEl.innerHTML='<span class="atmo-forecast-live"></span><b>'+curLabel+'</b> · sudah '+elapsedTxt
+  txEl.innerHTML='<span class="atmo-forecast-live"></span><b>'+curLabel+'</b> · for '+elapsedTxt
     +' <span style="opacity:.6">→ '+nextLabel+'</span>'
-    +'<span class="atmo-forecast-conf" title="Akurasi prediksi: naik dengan sample (n='+totalN+')">'+Math.round(conf*100)+'%</span>';
+    +'<span class="atmo-forecast-conf" title="Prediction accuracy: improves with samples (n='+totalN+')">'+Math.round(conf*100)+'%</span>';
   etaEl.textContent=etaTxt;
   if(tlEl)_atmoRenderTimeline(tlEl,weather,nowMs,remaining,timeline);
 }
@@ -4794,7 +4793,7 @@ function _atmoRenderTimeline(el,curWx,nowMs,curRemaining,timeline){
     var label=_atmoLabel(s.wx);
     var atFromNow=Math.round((s.startMs-nowMs)/60000);
     var dur=Math.round((s.endMs-s.startMs)/60000);
-    var probLbl=s.isCur?' (sekarang)':(' '+Math.round((s.transP||0)*100)+'%');
+    var probLbl=s.isCur?' (now)':(' '+Math.round((s.transP||0)*100)+'%');
     var title=label+probLbl+' · +'+atFromNow+'m, durasi ~'+dur+'m';
     html+='<span class="atmo-tl-seg" style="width:'+w.toFixed(1)+'%;background:'+c+';opacity:'+(s.isCur?1:0.55+(s.prob||0.5)*0.4)+'" title="'+title+'"></span>';
   }
@@ -4804,10 +4803,10 @@ function _atmoRenderTimeline(el,curWx,nowMs,curRemaining,timeline){
     var pct=m/60*100;
     ticks+='<span class="atmo-tl-tick" style="left:'+pct+'%" data-m="'+m+'m"></span>';
   });
-  el.innerHTML='<div class="atmo-tl-bar">'+html+'</div><div class="atmo-tl-ticks">'+ticks+'</div><div class="atmo-tl-scale"><span>sekarang</span><span>+15m</span><span>+30m</span><span>+45m</span><span>+60m</span></div>';
+  el.innerHTML='<div class="atmo-tl-bar">'+html+'</div><div class="atmo-tl-ticks">'+ticks+'</div><div class="atmo-tl-scale"><span>now</span><span>+15m</span><span>+30m</span><span>+45m</span><span>+60m</span></div>';
 }
 
-function _atmoLabel(wx){return wx==='thunder'?'Petir':wx==='rain'?'Hujan':'Cerah';}
+function _atmoLabel(wx){return wx==='thunder'?'Thunder':wx==='rain'?'Rain':'Clear';}
 
 function _atmoFmtDur(ms){
   if(ms<60000)return Math.max(1,Math.round(ms/1000))+'s';
@@ -4842,8 +4841,8 @@ function _updateRadarA11y(){
   var lc=0;
   if(radarLands)for(var i=0;i<radarLands.length;i++){var l=radarLands[i];if(l&&l.x1!=null&&(DIM_SHORT[l.d]||'overworld')===radarDim)lc++;}
   var dimLbl=radarDim==='the_end'?'The End':radarDim.charAt(0).toUpperCase()+radarDim.slice(1);
-  var msg=dimLbl+': '+n+' pemain'+(lc?', '+lc+' land claim':'')+'. Zoom '+radarZoom+' blok';
-  if(rSel)msg+='. Pemain terpilih: '+rSel;
+  var msg=dimLbl+': '+n+' players'+(lc?', '+lc+' land claims':'')+'. Zoom '+radarZoom+' blocks';
+  if(rSel)msg+='. Selected player: '+rSel;
   el.textContent=msg;
 }
 /* Invalidate head cache when selection changes */
@@ -4881,7 +4880,7 @@ fetchBDSData=async function(){
     var spEl=$('sync-players');if(spEl)spEl.textContent=players.length;
     var list=$('player-grid');
     if(list){
-      list.innerHTML=players.length?players.map(function(n){return'<span class="ptg"><span class="pd"></span>'+esc(n)+'</span>';}).join(''):'<div class="emp" style="padding:.75rem;font-size:.7rem">Tidak ada pemain online</div>';
+      list.innerHTML=players.length?players.map(function(n){return'<span class="ptg"><span class="pd"></span>'+esc(n)+'</span>';}).join(''):'<div class="emp" style="padding:.75rem;font-size:.7rem">No players online</div>';
     }
     var pc=$('player-card');if(pc)pc.style.display='block';
     if(row.server_metrics){
@@ -4901,7 +4900,7 @@ function _showErrBanner(msg,type){
   banner.id='err-banner';
   banner.style.cssText='position:fixed;top:0;left:0;right:0;z-index:999;display:flex;align-items:center;gap:8px;padding:8px 16px;font-family:"JetBrains Mono",monospace;font-size:.6rem;color:#fff;background:linear-gradient(90deg,rgba(248,113,113,.95),rgba(220,38,38,.95));backdrop-filter:blur(8px);animation:errSlide .3s ease';
   banner.innerHTML='<span style="font-size:.7rem;flex-shrink:0"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span>'
-    +'<span style="flex:1"><b>'+(type||'Error')+'</b> \u2014 '+esc(msg)+(_fetchFails>1?' <span style="opacity:.7">('+_fetchFails+'x gagal)</span>':'')+'</span>'
+    +'<span style="flex:1"><b>'+(type||'Error')+'</b> \u2014 '+esc(msg)+(_fetchFails>1?' <span style="opacity:.7">('+_fetchFails+'x failed)</span>':'')+'</span>'
     +'<button id="err-retry" style="font-family:inherit;font-size:.5rem;font-weight:700;padding:4px 12px;border-radius:4px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.15);color:#fff;cursor:pointer;transition:background .2s">\u27f3 RETRY</button>'
     +'<button id="err-dismiss" style="font-family:inherit;font-size:.7rem;background:none;border:none;color:rgba(255,255,255,.6);cursor:pointer;padding:4px 8px">\u2715</button>';
   document.body.prepend(banner);

@@ -272,9 +272,9 @@ function computeConfidence(stats){
 function fmtDur(ms){
   if(ms<60000)return Math.max(1,Math.round(ms/1000))+'s';
   var m=Math.round(ms/60000); if(m<60)return m+'m';
-  var h=Math.floor(m/60),mm=m%60; return h+'j'+(mm?' '+mm+'m':'');
+  var h=Math.floor(m/60),mm=m%60; return h+'h'+(mm?' '+mm+'m':'');
 }
-function label(wx){ return wx==='thunder'?'Petir':wx==='rain'?'Hujan':'Cerah'; }
+function label(wx){ return wx==='thunder'?'Thunder':wx==='rain'?'Rain':'Clear'; }
 function colorFor(wx){ return wx==='thunder'?'#ef4444':wx==='rain'?'#3b82f6':'#facc15'; }
 
 // ───────────── Main entry: update() ─────────────
@@ -333,12 +333,12 @@ function render(weather, st, elapsed, rem, conf, dist, stats, curTod){
   var tlEl = document.getElementById('atmo-forecast-timeline');
 
   var totalN = stats.totalN || 0;
-  var todName = ['pagi','siang','sore','malam'][curTod] || '';
+  var todName = ['morning','afternoon','evening','night'][curTod] || '';
   var label1 = label(weather);
 
   // ETA range string. p50=median, p25..p75=likely range, p90=upper safety.
   var etaTxt;
-  if (rem.p50 <= 0) etaTxt = 'segera';
+  if (rem.p50 <= 0) etaTxt = 'soon';
   else if (rem.p25 <= 0) etaTxt = '<' + fmtDur(rem.p75);
   else                   etaTxt = fmtDur(rem.p25) + '–' + fmtDur(rem.p75);
 
@@ -361,13 +361,13 @@ function render(weather, st, elapsed, rem, conf, dist, stats, curTod){
   }
 
   txEl.innerHTML = '<span class="atmo-forecast-live"></span>'
-    + '<span class="atmo-forecast-prefix">Cuaca:</span> '
+    + '<span class="atmo-forecast-prefix">Weather:</span> '
     + '<b>' + label1 + '</b>'
-    + '<span class="atmo-forecast-elapsed">sudah ' + fmtDur(elapsed) + '</span>'
+    + '<span class="atmo-forecast-elapsed">for ' + fmtDur(elapsed) + '</span>'
     + '<span class="atmo-forecast-arrow" aria-hidden="true">→</span>'
     + '<span class="atmo-forecast-next">' + label(nextWx) + '</span>'
-    + '<span class="atmo-forecast-conf" title="Akurasi prediksi: ' + Math.round(conf * 100)
-    + '% (sample n=' + totalN + ', fase=' + todName + '). Naik seiring data terkumpul.">'
+    + '<span class="atmo-forecast-conf" title="Prediction accuracy: ' + Math.round(conf * 100)
+    + '% (samples n=' + totalN + ', phase=' + todName + '). Improves as data grows.">'
     + Math.round(conf * 100) + '%</span>';
 
   etaEl.textContent = '~' + etaTxt;
@@ -401,7 +401,7 @@ function renderTimeline(el, curWx, dist, totalN){
     var probs = WX_KEYS.slice().sort(function(a, c){ return b[c] - b[a]; })
       .filter(function(k){ return b[k] > 0.02; })
       .map(function(k){ return Math.round(b[k] * 100) + '% ' + label(k); }).join(', ');
-    var title = (atMin === 0 ? 'Sekarang' : 'Dalam ' + atMin + ' menit') + ': ' + probs;
+    var title = (atMin === 0 ? 'Now' : 'In ' + atMin + ' min') + ': ' + probs;
     var op = 0.55 + domP * 0.4;
     segs += '<span class="atmo-tl-seg" style="width:' + w.toFixed(2) + '%;background:' + bg + ';opacity:' + op.toFixed(2) + '" title="' + title + '"></span>';
   }
@@ -412,37 +412,37 @@ function renderTimeline(el, curWx, dist, totalN){
   });
   // Header eksplisit + help popup collapsible
   var helpItems = [
-    'Bar dibagi 12 segmen, masing-masing mewakili interval 5 menit ke depan.',
-    'Warna segmen menunjukkan cuaca paling mungkin di interval itu (lihat legend).',
-    'Warna pekat = prediksi yakin. Pudar / gradient = ada beberapa kemungkinan.',
-    'Hover (atau tap di mobile) tiap segmen untuk lihat probabilitas tepat.',
+    'Bar is divided into 12 segments, each representing a 5-minute interval ahead.',
+    'Segment color shows the most likely weather in that interval (see legend).',
+    'Solid color = confident prediction. Faded / gradient = multiple possibilities.',
+    'Hover (or tap on mobile) each segment to see exact probabilities.',
   ].map(function(t){ return '<li>' + t + '</li>'; }).join('');
   var hdr = '<div class="atmo-tl-hdr">'
     + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">'
     + '<path d="M3 12h2M5 12a7 7 0 0 1 14 0M19 12h2M12 3v2M5.6 5.6l1.4 1.4M18.4 5.6l-1.4 1.4"/></svg>'
-    + '<span class="atmo-tl-hdr-title">Prediksi cuaca 60 menit ke depan</span>'
-    + '<button type="button" class="atmo-tl-hdr-hint" id="atmo-tl-hint-btn" aria-expanded="false" aria-controls="atmo-tl-help" aria-label="Penjelasan prediksi cuaca">?</button>'
+    + '<span class="atmo-tl-hdr-title">60-minute weather forecast</span>'
+    + '<button type="button" class="atmo-tl-hdr-hint" id="atmo-tl-hint-btn" aria-expanded="false" aria-controls="atmo-tl-help" aria-label="Weather forecast explanation">?</button>'
     + '</div>'
     + '<div class="atmo-tl-help" id="atmo-tl-help" hidden>'
-    +   '<p><b>Cara membaca</b></p><ul>' + helpItems + '</ul>'
-    +   '<p><b>Akurasi (%)</b> = tingkat keyakinan model. Naik seiring data sample bertambah.</p>'
-    +   '<p style="opacity:.7;font-size:.40rem">Model: Markov chain + Bayesian smoothing + Monte Carlo (200 simulasi).</p>'
+    +   '<p><b>How to read</b></p><ul>' + helpItems + '</ul>'
+    +   '<p><b>Accuracy (%)</b> = model confidence level. Increases as more samples are collected.</p>'
+    +   '<p style="opacity:.7;font-size:.40rem">Model: Markov chain + Bayesian smoothing + Monte Carlo (200 simulations).</p>'
     + '</div>';
   var legend = '<div class="atmo-tl-legend">'
-    + '<span class="atmo-tl-lg"><i style="background:#facc15"></i>Cerah</span>'
-    + '<span class="atmo-tl-lg"><i style="background:#3b82f6"></i>Hujan</span>'
-    + '<span class="atmo-tl-lg"><i style="background:#ef4444"></i>Petir</span>'
+    + '<span class="atmo-tl-lg"><i style="background:#facc15"></i>Clear</span>'
+    + '<span class="atmo-tl-lg"><i style="background:#3b82f6"></i>Rain</span>'
+    + '<span class="atmo-tl-lg"><i style="background:#ef4444"></i>Thunder</span>'
     + '<span class="atmo-tl-lg-spacer"></span>'
-    + '<span class="atmo-tl-lg-note">warna pekat = prediksi lebih yakin</span>'
+    + '<span class="atmo-tl-lg-note">solid color = higher confidence</span>'
     + '</div>';
   // Hint placeholder saat sample minim — beri tahu user kenapa akurasi rendah.
   var n = totalN || 0;
   var hint = '';
   if (n < 20) {
     var msg, status;
-    if (n < 5)       { status = 'Belajar'; msg = 'Model baru mulai mengumpulkan data — akurasi prediksi rendah. Estimasi cuaca server masih kasar.'; }
-    else if (n < 12) { status = 'Belajar'; msg = 'Model masih belajar (' + n + ' transisi cuaca terekam). Akurasi akan naik signifikan setelah ~50 sample.'; }
-    else             { status = 'Berkembang'; msg = 'Akurasi mulai membaik (' + n + ' sample). Tunggu beberapa hari lagi untuk prediksi yang lebih tajam.'; }
+    if (n < 5)       { status = 'Learning'; msg = 'Model just started collecting data — prediction accuracy is low. Server weather estimates are still rough.'; }
+    else if (n < 12) { status = 'Learning'; msg = 'Model is still learning (' + n + ' weather transitions recorded). Accuracy will improve significantly after ~50 samples.'; }
+    else             { status = 'Improving'; msg = 'Accuracy is improving (' + n + ' samples). Wait a few more days for sharper predictions.'; }
     hint = '<div class="atmo-tl-hint" role="note">'
       + '<span class="atmo-tl-hint-tag">' + status + '</span>'
       + '<span class="atmo-tl-hint-msg">' + msg + '</span>'
@@ -452,7 +452,7 @@ function renderTimeline(el, curWx, dist, totalN){
     + hint
     + '<div class="atmo-tl-bar">' + segs + '</div>'
     + '<div class="atmo-tl-ticks">' + ticks + '</div>'
-    + '<div class="atmo-tl-scale"><span>sekarang</span><span>+15m</span><span>+30m</span><span>+45m</span><span>+60m</span></div>'
+    + '<div class="atmo-tl-scale"><span>now</span><span>+15m</span><span>+30m</span><span>+45m</span><span>+60m</span></div>'
     + legend;
 }
 
@@ -463,7 +463,7 @@ function tickLive(){
   if (!txEl) return;
   var elapsed = Math.max(0, Date.now() - st.sinceMs);
   var elapsedSpan = txEl.querySelector('.atmo-forecast-elapsed');
-  if (elapsedSpan) elapsedSpan.textContent = 'sudah ' + fmtDur(elapsed);
+  if (elapsedSpan) elapsedSpan.textContent = 'for ' + fmtDur(elapsed);
 }
 
 // ───────────── Help popup toggle (event delegation) ─────────────

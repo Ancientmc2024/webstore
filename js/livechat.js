@@ -329,12 +329,12 @@
   function _doLogin() {
     // Rate limit
     if (Date.now() < _loginCooldownUntil) {
-      _showErr(loginErr, 'Terlalu banyak percobaan. Tunggu 1 menit.'); return;
+      _showErr(loginErr, 'Too many attempts. Wait 1 minute.'); return;
     }
     var gt = _sanitize(loginGt?.value, 20);
     var pin = (loginPin?.value || '').trim();
     if (!gt) { loginGt?.focus(); return; }
-    if (!/^\d{4}$/.test(pin)) { _showErr(loginErr, 'PIN harus 4 digit angka'); return; }
+    if (!/^\d{4}$/.test(pin)) { _showErr(loginErr, 'PIN must be 4 digits'); return; }
 
     _hideErr(loginErr);
     loginBtn.disabled = true;
@@ -346,7 +346,7 @@
       return fetch(ACCT + '?gamertag=eq.' + encodeURIComponent(gt) + '&select=pin_hash', { headers: _hdr });
     }).then(function (r) { return r.json(); })
       .then(function (rows) {
-        if (!rows || !rows.length) { throw new Error('Akun tidak ditemukan. Daftar dulu.'); }
+        if (!rows || !rows.length) { throw new Error('Account not found. Please register first.'); }
         if (rows[0].pin_hash !== pinHash) {
           _loginAttempts++;
           if (_loginAttempts >= MAX_LOGIN_ATTEMPTS) {
@@ -362,10 +362,10 @@
         _saveSession(gt, token);
         _showAuthed(gt);
       }).catch(function (e) {
-        _showErr(loginErr, e.message || 'Login gagal');
+        _showErr(loginErr, e.message || 'Login failed');
       }).finally(function () {
         loginBtn.disabled = false;
-        loginBtn.textContent = 'MASUK';
+        loginBtn.textContent = 'LOG IN';
       });
   }
 
@@ -387,14 +387,14 @@
     fetch(ACCT + '?gamertag=eq.' + encodeURIComponent(gt) + '&select=id', { headers: _hdr })
       .then(function (r) { return r.json(); })
       .then(function (rows) {
-        if (rows && rows.length) throw new Error('Gamertag "' + _esc(gt) + '" sudah terdaftar. Silakan login.');
+        if (rows && rows.length) throw new Error('Gamertag "' + _esc(gt) + '" is already registered. Please log in.');
         // Generate code
         var code = String(Math.floor(100000 + Math.random() * 900000));
         return fetch(VERIFY, {
           method: 'POST', headers: _jHdr(),
           body: JSON.stringify({ player_name: gt, code: code, verified: false })
         }).then(function (r) { return r.json(); }).then(function (vr) {
-          if (!vr || !vr.length) throw new Error('Gagal buat kode. Coba lagi.');
+          if (!vr || !vr.length) throw new Error('Failed to generate code. Please try again.');
           verifyRowId = vr[0].id;
           _pendingGt = gt;
           try { localStorage.setItem(PENDING_KEY, JSON.stringify({ name: gt, code: code, rowId: vr[0].id, ts: Date.now() })); } catch (e) {}
@@ -404,7 +404,7 @@
         _showErr(regErr, e.message || 'Error');
       }).finally(function () {
         regBtn.disabled = false;
-        regBtn.textContent = 'VERIFIKASI';
+        regBtn.textContent = 'VERIFY';
       });
   }
 
@@ -433,7 +433,7 @@
             // Show PIN setup
             _hideAll();
             if (pinWrap) pinWrap.style.display = '';
-            if (pinBtn) pinBtn.textContent = _isResetMode ? 'SIMPAN PIN BARU' : 'BUAT AKUN';
+            if (pinBtn) pinBtn.textContent = _isResetMode ? 'SAVE NEW PIN' : 'CREATE ACCOUNT';
             if (pinIn1) pinIn1.focus();
           }
         }).catch(function () {});
@@ -459,14 +459,14 @@
     fetch(ACCT + '?gamertag=eq.' + encodeURIComponent(gt) + '&select=id', { headers: _hdr })
       .then(function (r) { return r.json(); })
       .then(function (rows) {
-        if (!rows || !rows.length) throw new Error('Akun "' + _esc(gt) + '" tidak ditemukan.');
+        if (!rows || !rows.length) throw new Error('Account "' + _esc(gt) + '" not found.');
         // Generate verify code (same as register)
         var code = String(Math.floor(100000 + Math.random() * 900000));
         return fetch(VERIFY, {
           method: 'POST', headers: _jHdr(),
           body: JSON.stringify({ player_name: gt, code: code, verified: false })
         }).then(function (r) { return r.json(); }).then(function (vr) {
-          if (!vr || !vr.length) throw new Error('Gagal buat kode. Coba lagi.');
+          if (!vr || !vr.length) throw new Error('Failed to generate code. Please try again.');
           verifyRowId = vr[0].id;
           _pendingGt = gt;
           _isResetMode = true;
@@ -490,9 +490,9 @@
   function _doSetPin() {
     var p1 = (pinIn1?.value || '').trim();
     var p2 = (pinIn2?.value || '').trim();
-    if (!/^\d{4}$/.test(p1)) { _showErr(pinErr, 'PIN harus 4 digit angka'); return; }
-    if (p1 !== p2) { _showErr(pinErr, 'PIN tidak cocok'); return; }
-    if (!_pendingGt) { _showErr(pinErr, 'Error: gamertag hilang. Ulangi.'); return; }
+    if (!/^\d{4}$/.test(p1)) { _showErr(pinErr, 'PIN must be 4 digits'); return; }
+    if (p1 !== p2) { _showErr(pinErr, 'PINs do not match'); return; }
+    if (!_pendingGt) { _showErr(pinErr, 'Error: gamertag missing. Please try again.'); return; }
 
     _hideErr(pinErr);
     pinBtn.disabled = true;
@@ -514,7 +514,7 @@
         });
       }
     }).then(function (r) {
-      if (!r.ok) throw new Error((_isResetMode ? 'Gagal reset PIN' : 'Gagal buat akun') + ' (HTTP ' + r.status + ')');
+      if (!r.ok) throw new Error((_isResetMode ? 'Failed to reset PIN' : 'Failed to create account') + ' (HTTP ' + r.status + ')');
       return r.json();
     }).then(function () {
       verifiedName = _pendingGt;
@@ -523,7 +523,7 @@
       _isResetMode = false;
       _showAuthed(_pendingGt);
     }).catch(function (e) {
-      _showErr(pinErr, e.message || 'Gagal');
+      _showErr(pinErr, e.message || 'Failed');
     }).finally(function () {
       pinBtn.disabled = false;
       pinBtn.textContent = _isResetMode ? 'SIMPAN PIN BARU' : 'BUAT AKUN';
@@ -642,7 +642,7 @@
             _showToast('Notifikasi HP/PC Aktif!', true);
             try {
               new Notification("Mimi - Laughtale SMP", {
-                body: "Notifikasi chat sistem berhasil diaktifkan!",
+                body: "System chat notifications enabled!",
                 icon: "assets/favicon.svg",
                 badge: "assets/favicon.svg",
                 tag: "laughtale-chat",
@@ -650,7 +650,7 @@
               });
             } catch(ex) {}
           } else if (perm === 'denied') {
-            _showToast('Izin ditolak. Silakan aktifkan di pengaturan browser Anda.', false);
+            _showToast('Permission denied. Please enable it in your browser settings.', false);
           }
         });
       }
@@ -667,7 +667,7 @@
     var msg = _sanitize(raw, 200);
     if (!msg) return;
     if (Date.now() - lastSendTs < RATE_MS) {
-      _showToast('Tunggu ' + Math.ceil((RATE_MS - (Date.now() - lastSendTs)) / 1000) + 's lagi...', false);
+      _showToast('Wait ' + Math.ceil((RATE_MS - (Date.now() - lastSendTs)) / 1000) + 's...', false);
       return;
     }
 
@@ -687,7 +687,7 @@
             detail = err.message || err.error || '';
             // Detect the specific pg_net trigger error
             if (err.code === '42883' && detail.indexOf('net.http_post') >= 0) {
-              detail = 'Database trigger error (net.http_post). Hubungi admin untuk disable trigger.';
+              detail = 'Database trigger error (net.http_post). Contact admin to disable trigger.';
             }
           } catch(e) { detail = body; }
           throw new Error(detail || 'HTTP ' + r.status);
@@ -703,7 +703,7 @@
     }).catch(function (e) {
       console.warn('[LiveChat] Send fail:', e);
       msgIn.value = savedMsg; // restore message on failure
-      _showToast('Gagal kirim: ' + (e.message || 'Coba lagi'), false);
+      _showToast('Failed to send: ' + (e.message || 'Try again'), false);
     }).finally(function () {
       setTimeout(function () { sendBtn.disabled = false; }, RATE_MS);
     });
@@ -913,7 +913,7 @@
               body += im.player_name + ': ' + im.message;
               if (n < incomingMsgs.length - 1) body += '\n';
             }
-            if (incomingMsgs.length > 5) body += '\n+' + (incomingMsgs.length - 5) + ' pesan lagi';
+            if (incomingMsgs.length > 5) body += '\n+' + (incomingMsgs.length - 5) + ' more messages';
             try {
               new Notification('Laughtale SMP Chat (' + incomingMsgs.length + ')', {
                 body: body,
@@ -1046,7 +1046,7 @@
   function _renderAll() {
     msgList.innerHTML = '';
     if (!messages.length) {
-      msgList.innerHTML = '<div class="lc-empty"><svg class="lc-empty-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="4" y="4" width="40" height="30" rx="4"/><path d="M12 38l6-8h12l6 8"/><circle cx="16" cy="18" r="2" fill="currentColor" stroke="none" opacity=".3"/><circle cx="24" cy="18" r="2" fill="currentColor" stroke="none" opacity=".3"/><circle cx="32" cy="18" r="2" fill="currentColor" stroke="none" opacity=".3"/></svg><div class="lc-empty-text">Belum ada pesan</div><div class="lc-empty-sub">Pesan dari server game muncul di sini</div></div>';
+      msgList.innerHTML = '<div class="lc-empty"><svg class="lc-empty-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="4" y="4" width="40" height="30" rx="4"/><path d="M12 38l6-8h12l6 8"/><circle cx="16" cy="18" r="2" fill="currentColor" stroke="none" opacity=".3"/><circle cx="24" cy="18" r="2" fill="currentColor" stroke="none" opacity=".3"/><circle cx="32" cy="18" r="2" fill="currentColor" stroke="none" opacity=".3"/></svg><div class="lc-empty-text">No messages yet</div><div class="lc-empty-sub">Messages from the game server appear here</div></div>';
       return;
     }
     var frag = document.createDocumentFragment();

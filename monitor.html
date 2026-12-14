@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1.0">
   <meta name="description"
-    content="Laughtale SMP — Monitor performa server realtime: TPS, entity, mob count, latency, dan diagnostik lag.">
+    content="Laughtale SMP — Realtime server performance monitor: TPS, entities, mob count, latency, and lag diagnostics.">
   <meta name="theme-color" content="#a855f7">
   <title>Server Monitor — Laughtale SMP</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
@@ -73,23 +73,23 @@
       <a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
           stroke-linecap="round">
           <polyline points="15 18 9 12 15 6" />
-        </svg>KEMBALI KE BERANDA</a>
+        </svg>BACK TO HOME</a>
       <div class="logo">LAUGHTALE <b>SMP</b></div>
       <div class="sub"><span class="live-dot"></span>Server Performance Monitor
-        <span class="notif-wrap"><button class="notif-bell" id="notif-bell" title="Toggle notifikasi"><svg width="10"
+        <span class="notif-wrap"><button class="notif-bell" id="notif-bell" title="Toggle notifications"><svg width="10"
               height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
               <path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9" />
               <path d="M13.73 21a2 2 0 01-3.46 0" />
             </svg>ALERT</button><span class="notif-badge" id="notif-badge">0</span>
           <div class="notif-panel" id="notif-panel">
-            <div class="notif-hd"><span>Notifikasi</span><button class="notif-clear" id="notif-clear">Hapus</button>
+            <div class="notif-hd"><span>Notifications</span><button class="notif-clear" id="notif-clear">Clear</button>
             </div>
             <div id="notif-list">
-              <div style="padding:12px;text-align:center;color:var(--mute);font-size:.55rem">Belum ada notifikasi</div>
+              <div style="padding:12px;text-align:center;color:var(--mute);font-size:.55rem">No notifications yet</div>
             </div>
           </div>
         </span>
-        <button class="theme-btn" id="theme-toggle" title="Toggle tema"><svg width="10" height="10" viewBox="0 0 24 24"
+        <button class="theme-btn" id="theme-toggle" title="Toggle theme"><svg width="10" height="10" viewBox="0 0 24 24"
             fill="none" stroke="currentColor" stroke-width="2.5">
             <circle cx="12" cy="12" r="5" />
             <path
@@ -109,15 +109,15 @@
             <div class="orb-ring"></div>
           </div>
           <div class="si">
-            <div class="sl ld" id="s-label">MEMUAT...</div>
+            <div class="sl ld" id="s-label">LOADING...</div>
             <div class="sn"><span id="srv-name">Laughtale SMP</span><select class="srv-select" id="srv-select"
-                style="display:none" title="Pilih server"></select></div>
+                style="display:none" title="Select server"></select></div>
             <div class="sa" id="s-addr">—</div>
           </div>
         </div>
         <div class="health-inline" id="health-wrap">
           <div class="gauge-center"><span class="gauge-score" id="health-score">—</span><span
-              class="gauge-label">HEALTH</span><span class="gauge-sub" id="health-desc">Memuat...</span></div>
+              class="gauge-label">HEALTH</span><span class="gauge-sub" id="health-desc">Loading...</span></div>
           <svg class="gauge-svg" viewBox="0 0 36 36" style="transform:rotate(-90deg)">
             <circle class="gauge-bg" cx="18" cy="18" r="15.9" />
             <circle class="gauge-fill" id="gauge-fill" cx="18" cy="18" r="15.9" stroke="var(--green)"
@@ -129,10 +129,10 @@
 
     <!-- Uptime Tracker -->
     <div class="uptime-wrap">
-      <div class="uptime-hd"><span class="uptime-lbl">UPTIME 24 JAM</span><span class="uptime-pct" id="uptime-pct"
+      <div class="uptime-hd"><span class="uptime-lbl">24H UPTIME</span><span class="uptime-pct" id="uptime-pct"
           style="color:var(--green)">—</span></div>
       <div class="uptime-track" id="uptime-track"></div>
-      <div class="uptime-times"><span>24j lalu</span><span>Sekarang</span></div>
+      <div class="uptime-times"><span>24h ago</span><span>Now</span></div>
     </div>
 
     <!-- Metrics Grid: 5 cards -->
@@ -146,11 +146,11 @@
           class="m-unit">ms</span><canvas class="m-spark" id="ms-lat"></canvas>
       </div>
       <div class="m-card">
-        <div class="m-label">Pemain</div><span class="m-val" id="m-players">—</span><span
-          class="m-unit">slot</span><canvas class="m-spark" id="ms-players"></canvas>
+        <div class="m-label">Players</div><span class="m-val" id="m-players">—</span><span
+          class="m-unit">slots</span><canvas class="m-spark" id="ms-players"></canvas>
       </div>
       <div class="m-card">
-        <div class="m-label">Versi</div><span class="m-val dim" id="m-version" style="font-size:.68rem">—</span><span
+        <div class="m-label">Version</div><span class="m-val dim" id="m-version" style="font-size:.68rem">—</span><span
           class="m-unit">bedrock</span>
       </div>
       <div class="m-card">
@@ -160,8 +160,8 @@
 
     <!-- Latency quality -->
     <div class="lat-strip">
-      <span class="lat-strip-label">KUALITAS KONEKSI</span>
-      <span class="lat-ind" id="lat-indicator">Memuat...</span>
+      <span class="lat-strip-label">CONNECTION QUALITY</span>
+      <span class="lat-ind" id="lat-indicator">Loading...</span>
     </div>
 
 
@@ -178,7 +178,7 @@
       <div class="sec-hd" style="margin-bottom:6px">
         <span class="sec-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
-          </svg>Grafik Latency (auto-refresh 30s)</span>
+          </svg>Latency Chart (auto-refresh 30s)</span>
       </div>
       <canvas id="latency-chart" height="180"></canvas>
       <div class="chart-tip" id="lat-tip"></div>
@@ -194,7 +194,7 @@
             <path d="M23 21v-2a4 4 0 00-3-3.87" />
             <path d="M16 3.13a4 4 0 010 7.75" />
           </svg>PEAK HOURS</span></div>
-      <div class="peak-desc" id="peak-desc">Rata-rata jumlah pemain online per jam. Hover pada bar untuk melihat detail.
+      <div class="peak-desc" id="peak-desc">Average online players per hour. Hover over a bar to see details.
       </div>
       <div class="peak-wrap" id="peak-wrap">
         <div class="peak-grid" id="peak-grid"></div>
@@ -234,9 +234,9 @@
             </svg>PNG</button></div>
       </div>
       <div class="tabs" id="mh-tabs" style="margin-bottom:8px">
-        <button class="tab a" data-range="day">24 Jam</button>
-        <button class="tab" data-range="week">7 Hari</button>
-        <button class="tab" data-range="month">30 Hari</button>
+        <button class="tab a" data-range="day">24 Hours</button>
+        <button class="tab" data-range="week">7 Days</button>
+        <button class="tab" data-range="month">30 Days</button>
       </div>
       <div id="mh-rows">
         <div class="mh-row" style="--mc:#34d399">
@@ -272,7 +272,7 @@
           <div class="mh-row-range"><span id="mhr-items-min">min: —</span><span id="mhr-items-max">max: —</span></div>
         </div>
       </div>
-      <div class="mh-info" id="mh-info">Memuat data histori...</div>
+      <div class="mh-info" id="mh-info">Loading history data...</div>
     </div>
 
     <!-- TPS Drop Correlation Chart -->
@@ -284,7 +284,7 @@
         <span class="pill" id="tps-corr-pill">—</span>
       </div>
       <div style="font-family:'JetBrains Mono',monospace;font-size:.42rem;color:var(--mute);margin-bottom:6px">TPS +
-        Players + Entity overlay — area merah = TPS drop &lt;15</div>
+        Players + Entity overlay — red area = TPS drop &lt;15</div>
       <div style="position:relative">
         <canvas id="tps-corr-canvas" height="140"></canvas>
         <div class="chart-tip" id="tps-corr-tip"></div>
@@ -313,10 +313,10 @@
       <div id="lag-log-body" class="collapsed" style="margin-top:8px">
         <div id="lag-log-list"></div>
         <div style="display:flex;justify-content:space-between;margin-top:6px">
-          <span style="font-family:'JetBrains Mono',monospace;font-size:.4rem;color:var(--mute)">Otomatis tercatat saat
-            TPS &lt; 15. Max 24 jam.</span>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:.4rem;color:var(--mute)">Automatically logged when
+            TPS &lt; 15. Max 24 hours.</span>
           <button id="lag-log-clear"
-            style="font-family:'JetBrains Mono',monospace;font-size:.4rem;color:var(--mute);background:none;border:1px solid var(--border);border-radius:3px;padding:1px 6px;cursor:pointer">Hapus
+            style="font-family:'JetBrains Mono',monospace;font-size:.4rem;color:var(--mute);background:none;border:1px solid var(--border);border-radius:3px;padding:1px 6px;cursor:pointer">Clear
             Log</button>
         </div>
       </div>
@@ -327,7 +327,7 @@
       <div class="dvl"></div><span class="dvt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
           stroke-width="2">
           <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-        </svg>DIAGNOSTIK LAG</span>
+        </svg>LAG DIAGNOSTICS</span>
       <div class="dvl"></div>
     </div>
     <div class="cd">
@@ -336,14 +336,14 @@
             <circle cx="12" cy="12" r="10" />
             <line x1="12" y1="8" x2="12" y2="12" />
             <line x1="12" y1="16" x2="12.01" y2="16" />
-          </svg>ANALISIS OTOMATIS</span>
+          </svg>AUTO ANALYSIS</span>
       </div>
       <div id="diagnostics">
         <div class="diag-item info"><span class="diag-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"
               stroke="currentColor" stroke-width="2">
               <circle cx="12" cy="12" r="10" />
               <polyline points="12 6 12 12 16 14" />
-            </svg></span><span>Mengambil data server untuk analisis...</span></div>
+            </svg></span><span>Fetching server data for analysis...</span></div>
       </div>
     </div>
 
@@ -369,7 +369,7 @@
         </div>
         <span class="lc-header-badge lc-badge-live"><span class="lc-live-dot"></span>LIVE</span>
         <span class="lc-header-badge lc-badge-count" id="lc-count">0</span>
-        <button class="lc-notif-btn" id="lc-notif-btn" title="Aktifkan Notifikasi HP/PC" aria-label="Toggle notifications" style="background:none;border:none;color:var(--mute);cursor:pointer;padding:4px;display:flex;align-items:center;justify-content:center;transition:color .2s, transform .2s, filter .2s;outline:none;margin-right:2px;">
+        <button class="lc-notif-btn" id="lc-notif-btn" title="Enable Mobile/PC Notifications" aria-label="Toggle notifications" style="background:none;border:none;color:var(--mute);cursor:pointer;padding:4px;display:flex;align-items:center;justify-content:center;transition:color .2s, transform .2s, filter .2s;outline:none;margin-right:2px;">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="13" height="13" id="lc-bell-icon">
             <path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0" />
           </svg>
@@ -406,8 +406,8 @@
               <circle cx="24" cy="18" r="2" fill="currentColor" stroke="none" opacity=".3" />
               <circle cx="32" cy="18" r="2" fill="currentColor" stroke="none" opacity=".3" />
             </svg>
-            <div class="lc-empty-text">Klik untuk membuka chat</div>
-            <div class="lc-empty-sub">Pesan dari server game muncul di sini</div>
+            <div class="lc-empty-text">Click to open chat</div>
+            <div class="lc-empty-sub">Messages from the game server appear here</div>
           </div>
         </div>
         <!-- Skeleton loading overlay -->
@@ -420,7 +420,7 @@
         </div>
         <div class="lc-input-wrap" style="position:relative">
           <div class="lc-scroll-wrap" id="lc-scroll-wrap" style="display:none">
-            <button class="lc-scroll-btn" id="lc-scroll-btn" title="Ke pesan terbaru">
+            <button class="lc-scroll-btn" id="lc-scroll-btn" title="Jump to latest">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M12 4v16M19 13l-7 7-7-7"/>
               </svg>
@@ -436,13 +436,13 @@
               </svg>
             </div>
             <div class="lc-auth-info">
-              <div class="lc-auth-title">Login atau daftar untuk chat</div>
-              <div class="lc-auth-sub">Hubungkan gamertag Minecraft kamu</div>
+              <div class="lc-auth-title">Log in or register to chat</div>
+              <div class="lc-auth-sub">Link your Minecraft gamertag</div>
             </div>
           </div>
           <!-- Login Form -->
           <div class="lc-login-form" id="lc-login-form" style="display:none">
-            <button type="button" class="lc-form-close" id="lc-login-close" title="Tutup">
+            <button type="button" class="lc-form-close" id="lc-login-close" title="Close">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
                 width="12" height="12">
                 <line x1="18" y1="6" x2="6" y2="18" />
@@ -469,14 +469,14 @@
               <input type="password" class="lc-login-input" id="lc-login-pin" placeholder="PIN (4 digit)" maxlength="4"
                 inputmode="numeric" pattern="\d{4}" autocomplete="off">
             </div>
-            <button type="button" class="lc-login-btn" id="lc-login-btn">MASUK</button>
+            <button type="button" class="lc-login-btn" id="lc-login-btn">LOG IN</button>
             <div class="lc-login-error" id="lc-login-error" style="display:none"></div>
-            <div class="lc-switch-link">Belum punya akun? <a href="#" id="lc-to-reg">Daftar</a> | <a href="#"
-                id="lc-to-reset">Lupa PIN?</a></div>
+            <div class="lc-switch-link">Don't have an account? <a href="#" id="lc-to-reg">Register</a> | <a href="#"
+                id="lc-to-reset">Forgot PIN?</a></div>
           </div>
           <!-- Reset PIN Form -->
           <div class="lc-login-form" id="lc-reset-form" style="display:none">
-            <button type="button" class="lc-form-close" id="lc-reset-close" title="Tutup">
+            <button type="button" class="lc-form-close" id="lc-reset-close" title="Close">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
                 width="12" height="12">
                 <line x1="18" y1="6" x2="6" y2="18" />
@@ -491,16 +491,16 @@
                 <circle cx="15" cy="11" r=".5" fill="currentColor" />
                 <circle cx="17" cy="13" r=".5" fill="currentColor" />
               </svg>
-              <input type="text" class="lc-login-input" id="lc-reset-gt" placeholder="Gamertag yang terdaftar"
+              <input type="text" class="lc-login-input" id="lc-reset-gt" placeholder="Registered gamertag"
                 maxlength="20" autocomplete="off">
             </div>
             <button type="button" class="lc-login-btn" id="lc-reset-btn">RESET PIN</button>
             <div class="lc-login-error" id="lc-reset-error" style="display:none"></div>
-            <div class="lc-switch-link">Ingat PIN? <a href="#" id="lc-to-login-from-reset">Login</a></div>
+            <div class="lc-switch-link">Remember your PIN? <a href="#" id="lc-to-login-from-reset">Log in</a></div>
           </div>
           <!-- Register Form -->
           <div class="lc-login-form" id="lc-reg-form" style="display:none">
-            <button type="button" class="lc-form-close" id="lc-reg-close" title="Tutup">
+            <button type="button" class="lc-form-close" id="lc-reg-close" title="Close">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
                 width="12" height="12">
                 <line x1="18" y1="6" x2="6" y2="18" />
@@ -515,12 +515,12 @@
                 <circle cx="15" cy="11" r=".5" fill="currentColor" />
                 <circle cx="17" cy="13" r=".5" fill="currentColor" />
               </svg>
-              <input type="text" class="lc-login-input" id="lc-reg-gt" placeholder="Gamertag Minecraft" maxlength="20"
+              <input type="text" class="lc-login-input" id="lc-reg-gt" placeholder="Minecraft Gamertag" maxlength="20"
                 autocomplete="off">
             </div>
-            <button type="button" class="lc-login-btn" id="lc-reg-btn">VERIFIKASI</button>
+            <button type="button" class="lc-login-btn" id="lc-reg-btn">VERIFY</button>
             <div class="lc-login-error" id="lc-reg-error" style="display:none"></div>
-            <div class="lc-switch-link">Sudah punya akun? <a href="#" id="lc-to-login">Login</a></div>
+            <div class="lc-switch-link">Already have an account? <a href="#" id="lc-to-login">Log in</a></div>
           </div>
           <!-- Code Display -->
           <div class="lc-code-wrap" id="lc-code-wrap" style="display:none">
@@ -529,18 +529,18 @@
                 width="14" height="14">
                 <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
               </svg>
-              Kode Verifikasi
+              Verification Code
             </div>
             <div class="lc-code-display" id="lc-code-display">------</div>
-            <div class="lc-code-hint">Buka Minecraft <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            <div class="lc-code-hint">Open Minecraft <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
                 stroke-width="3" stroke-linecap="round" width="8" height="8" style="vertical-align:middle;opacity:.5">
                 <polyline points="9 18 15 12 9 6" />
-              </svg> ketik <b style="color:var(--ac)">/auth</b> <svg viewBox="0 0 24 24" fill="none"
+              </svg> type <b style="color:var(--ac)">/auth</b> <svg viewBox="0 0 24 24" fill="none"
                 stroke="currentColor" stroke-width="3" stroke-linecap="round" width="8" height="8"
                 style="vertical-align:middle;opacity:.5">
                 <polyline points="9 18 15 12 9 6" />
-              </svg> masukkan kode di atas</div>
-            <div class="lc-code-timer">Berlaku 24 jam</div>
+              </svg> enter the code above</div>
+            <div class="lc-code-timer">Valid for 24 hours</div>
           </div>
           <!-- PIN Setup -->
           <div class="lc-login-form" id="lc-pin-wrap" style="display:none">
@@ -550,7 +550,7 @@
                 <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
                 <polyline points="22 4 12 14.01 9 11.01" />
               </svg>
-              Terverifikasi! Buat PIN untuk login:
+              Verified! Create a PIN to log in:
             </div>
             <div class="lc-login-row">
               <svg class="lc-login-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -558,7 +558,7 @@
                 <rect x="3" y="11" width="18" height="11" rx="2" />
                 <path d="M7 11V7a5 5 0 0 1 10 0v4" />
               </svg>
-              <input type="password" class="lc-login-input" id="lc-pin1" placeholder="Buat PIN (4 digit)" maxlength="4"
+              <input type="password" class="lc-login-input" id="lc-pin1" placeholder="Create PIN (4 digits)" maxlength="4"
                 inputmode="numeric" pattern="\d{4}" autocomplete="off">
             </div>
             <div class="lc-login-row">
@@ -567,10 +567,10 @@
                 <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
                 <polyline points="22 4 12 14.01 9 11.01" />
               </svg>
-              <input type="password" class="lc-login-input" id="lc-pin2" placeholder="Ulangi PIN" maxlength="4"
+              <input type="password" class="lc-login-input" id="lc-pin2" placeholder="Confirm PIN" maxlength="4"
                 inputmode="numeric" pattern="\d{4}" autocomplete="off">
             </div>
-            <button type="button" class="lc-login-btn" id="lc-pin-btn">BUAT AKUN</button>
+            <button type="button" class="lc-login-btn" id="lc-pin-btn">CREATE ACCOUNT</button>
             <div class="lc-login-error" id="lc-pin-error" style="display:none"></div>
           </div>
           <!-- Authenticated -->
@@ -584,9 +584,9 @@
               <span id="lc-user-name">-</span>
             </div>
             <div class="lc-msg-wrap">
-              <input type="text" class="lc-msg-input" id="lc-input" placeholder="Ketik pesan..." maxlength="200"
+              <input type="text" class="lc-msg-input" id="lc-input" placeholder="Type a message..." maxlength="200"
                 autocomplete="off">
-              <button type="button" class="lc-send-btn" id="lc-send" title="Kirim pesan">
+              <button type="button" class="lc-send-btn" id="lc-send" title="Send message">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
                   stroke-linejoin="round">
                   <line x1="22" y1="2" x2="11" y2="13" />
@@ -607,7 +607,7 @@
         <div class="lc-footer">
           <div class="lc-status">
             <span class="lc-status-dot polling" id="lc-status-dot"></span>
-            <span id="lc-status-text">Menunggu...</span>
+            <span id="lc-status-text">Waiting...</span>
           </div>
           <div class="lc-rate-notice">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="8" height="8"
@@ -632,8 +632,8 @@
         </svg>
       </div>
       <div class="lag-predict-body">
-        <div class="lag-predict-title" id="lag-predict-title">PREDIKSI LAG</div>
-        <div class="lag-predict-desc" id="lag-predict-desc">Memuat...</div>
+        <div class="lag-predict-title" id="lag-predict-title">LAG PREDICTION</div>
+        <div class="lag-predict-desc" id="lag-predict-desc">Loading...</div>
         <div class="lag-predict-bar">
           <div class="lag-predict-fill" id="lag-predict-fill"></div>
         </div>
@@ -704,12 +704,12 @@
               stroke-width="2">
               <rect x="3" y="3" width="18" height="18" rx="2" />
               <path d="M3 9h18M9 21V9" />
-            </svg>RINGKASAN ENTITY</span></div>
+            </svg>ENTITY SUMMARY</span></div>
         <div class="chip-strip">
-          <div class="chip">Entity Total<div class="chip-sep"></div><b id="sum-entities">0</b></div>
-          <div class="chip">Mob<div class="chip-sep"></div><b id="sum-mobs">0</b></div>
+          <div class="chip">Total Entities<div class="chip-sep"></div><b id="sum-entities">0</b></div>
+          <div class="chip">Mobs<div class="chip-sep"></div><b id="sum-mobs">0</b></div>
           <div class="chip">Item Drops<div class="chip-sep"></div><b id="sum-items">0</b></div>
-          <div class="chip">Pemain<div class="chip-sep"></div><b id="sum-players">0</b></div>
+          <div class="chip">Players<div class="chip-sep"></div><b id="sum-players">0</b></div>
         </div>
       </div>
 
@@ -789,7 +789,7 @@
             <span class="sec-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <circle cx="12" cy="12" r="10" />
                 <polyline points="12 6 12 12 16 14" />
-              </svg>SUASANA SERVER</span>
+              </svg>SERVER ATMOSPHERE</span>
             <span class="atmo-badge" id="atmo-badge">—</span>
           </div>
           <div class="atmo-celest" id="atmo-celest" aria-hidden="true">
@@ -805,17 +805,17 @@
               <circle cx="12" cy="12" r="10" />
               <polyline points="12 6 12 12 16 14" />
             </svg>
-            <span class="atmo-forecast-text" id="atmo-forecast-text">Memuat perkiraan cuaca...</span>
+            <span class="atmo-forecast-text" id="atmo-forecast-text">Loading weather forecast...</span>
             <span class="atmo-forecast-eta" id="atmo-forecast-eta">—</span>
           </div>
-          <div class="atmo-forecast-timeline" id="atmo-forecast-timeline" aria-label="Prediksi cuaca 60 menit ke depan">
+          <div class="atmo-forecast-timeline" id="atmo-forecast-timeline" aria-label="60-minute weather forecast">
           </div>
           <div class="info-row"><span>TPS</span><b id="world-tps">—</b></div>
-          <div class="info-row"><span>Waktu Dunia</span><b id="world-time">—</b></div>
-          <div class="info-row"><span>Hari Ke</span><b id="world-day">—</b></div>
+          <div class="info-row"><span>World Time</span><b id="world-time">—</b></div>
+          <div class="info-row"><span>Day</span><b id="world-day">—</b></div>
           <div class="info-row"><span>Server Tick</span><b id="world-tick">—</b></div>
-          <div class="info-row"><span>Cuaca</span><b id="world-weather">—</b></div>
-          <div class="info-row"><span>Terakhir Update</span><b id="metrics-time">&mdash;</b></div>
+          <div class="info-row"><span>Weather</span><b id="world-weather">—</b></div>
+          <div class="info-row"><span>Last Updated</span><b id="metrics-time">&mdash;</b></div>
         </div>
       </div>
 
@@ -827,7 +827,7 @@
               <circle cx="12" cy="10" r="3" />
             </svg>PLAYER RADAR</span></div>
         <div class="radar-search">
-          <input type="text" class="rs-name" id="rs-name" placeholder="Cari pemain...">
+          <input type="text" class="rs-name" id="rs-name" placeholder="Search player...">
           <input type="number" class="rs-coord" id="rs-x" placeholder="X">
           <input type="number" class="rs-coord" id="rs-z" placeholder="Z">
           <button class="rs-btn" id="rs-go">JUMP</button>
@@ -941,16 +941,16 @@
           }
         </style>
         <div id="radar-filters" style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;align-items:center;">
-          <label class="rf-pill" title="Sembunyikan pemain yang tidak bergerak >5 menit">
+          <label class="rf-pill" title="Hide players inactive for >5 minutes">
             <input type="checkbox" id="rf-afk"><span class="rf-icon"></span>Hide AFK
           </label>
-          <label class="rf-pill" title="Hanya tampilkan pemain dengan PvP aktif">
+          <label class="rf-pill" title="Only show players with PvP enabled">
             <input type="checkbox" id="rf-pvp"><span class="rf-icon"></span>PvP only
           </label>
-          <label class="rf-pill active" title="Gabungkan marker pemain berdekatan saat zoom out">
+          <label class="rf-pill active" title="Group nearby player markers when zoomed out">
             <input type="checkbox" id="rf-cluster" checked><span class="rf-icon"></span>Smart Cluster
           </label>
-          <label class="rf-pill danger" title="Sembunyikan semua pemain dari radar (berguna saat mencari entitas)">
+          <label class="rf-pill danger" title="Hide all players from radar (useful when searching for entities)">
             <input type="checkbox" id="rf-hide-player"><span class="rf-icon"></span>Hide Players
           </label>
           <div style="width:1px;height:14px;background:rgba(255,255,255,0.1);margin:0 4px;"></div>
@@ -965,41 +965,41 @@
                 <span id="hm-f-close" style="cursor:pointer;color:var(--mute);padding:0 4px;">✕</span>
               </div>
               <div style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:12px;">
-                <label class="rf-pill active" title="Tampilkan Hostile Mobs"><input type="checkbox" id="rf-hm-hostile" checked><span class="rf-icon"></span>Hostile</label>
-                <label class="rf-pill active" title="Tampilkan Passive Mobs"><input type="checkbox" id="rf-hm-passive" checked><span class="rf-icon"></span>Passive</label>
-                <label class="rf-pill active" title="Tampilkan Items"><input type="checkbox" id="rf-hm-item" checked><span class="rf-icon"></span>Items</label>
-                <label class="rf-pill active" title="Lain-lain"><input type="checkbox" id="rf-hm-other" checked><span class="rf-icon"></span>Lainnya</label>
+                <label class="rf-pill active" title="Show Hostile Mobs"><input type="checkbox" id="rf-hm-hostile" checked><span class="rf-icon"></span>Hostile</label>
+                <label class="rf-pill active" title="Show Passive Mobs"><input type="checkbox" id="rf-hm-passive" checked><span class="rf-icon"></span>Passive</label>
+                <label class="rf-pill active" title="Show Items"><input type="checkbox" id="rf-hm-item" checked><span class="rf-icon"></span>Items</label>
+                <label class="rf-pill active" title="Other"><input type="checkbox" id="rf-hm-other" checked><span class="rf-icon"></span>Other</label>
               </div>
-              <div style="font-weight:600;color:var(--text);margin-bottom:6px;border-bottom:1px solid rgba(255,255,255,0.1);padding-bottom:4px;">Filter Spesifik (Tipe)</div>
+              <div style="font-weight:600;color:var(--text);margin-bottom:6px;border-bottom:1px solid rgba(255,255,255,0.1);padding-bottom:4px;">Specific Filter (Type)</div>
               <div class="cs-wrap" id="hm-type-wrap">
                 <div class="cs-value" id="hm-type-val">
                   <div style="display:flex;align-items:center;">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="margin-right:6px;"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-                    <span id="hm-type-text">-- Semua Tipe --</span>
+                    <span id="hm-type-text">-- All Types --</span>
                   </div>
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width:14px;height:14px;"><polyline points="6 9 12 15 18 9"></polyline></svg>
                 </div>
                 <div class="cs-dropdown" id="hm-type-list">
-                  <div class="cs-opt active" data-val="">-- Semua Tipe --</div>
+                  <div class="cs-opt active" data-val="">-- All Types --</div>
                   <!-- Populated by JS -->
                 </div>
                 <input type="hidden" id="rf-hm-type" value="">
               </div>
               <div style="font-size:0.45rem;color:var(--mute);line-height:1.4;margin-top:6px;">
-                *Daftar tipe otomatis diambil dari data live Lag Contributor.
+                *Type list is automatically populated from live Lag Contributor data.
               </div>
             </div>
           </div>
-          <div class="rf-search-wrap" title="Filter pemain berdasarkan nama owner land">
+          <div class="rf-search-wrap" title="Filter players by land owner name">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-            <input type="text" id="rf-owner" class="rf-search" placeholder="Cari Owner...">
+            <input type="text" id="rf-owner" class="rf-search" placeholder="Search Owner...">
           </div>
         </div>
         <div
           style="position:relative;border:1px solid var(--border);border-radius:var(--r-sm);overflow:hidden;background:#080c08"
           id="radar-wrap">
           <canvas id="radar-canvas" height="360" style="cursor:default;display:block" role="img"
-            aria-label="Peta posisi pemain dan land claims" aria-describedby="radar-a11y"></canvas>
+            aria-label="Player positions and land claims map" aria-describedby="radar-a11y"></canvas>
           <div id="radar-a11y" class="sr-only" aria-live="polite" aria-atomic="true"
             style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">
           </div>
@@ -1008,9 +1008,9 @@
             <div id="radar-info-content" style="font-family:'JetBrains Mono',monospace"></div>
             <button id="radar-info-close"
               style="margin-top:4px;background:rgba(255,255,255,.06);border:1px solid var(--border);border-radius:var(--r-xs);color:var(--mute);font-size:.5rem;padding:2px 8px;cursor:pointer;font-family:'JetBrains Mono',monospace">✕
-              Batal Pilih</button>
+              Deselect</button>
           </div>
-          <button id="radar-center" title="Reset ke 0,0"
+          <button id="radar-center" title="Reset to 0,0"
             style="position:absolute;bottom:8px;right:8px;background:rgba(255,255,255,.06);border:1px solid var(--border);border-radius:var(--r-xs);width:26px;height:26px;cursor:pointer;display:flex;align-items:center;justify-content:center"><svg
               width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--mute)" stroke-width="2">
               <circle cx="12" cy="12" r="3" />
@@ -1025,22 +1025,22 @@
           <span
             style="font-family:'JetBrains Mono',monospace;font-size:.4rem;color:var(--mute);flex-shrink:0">Range:</span>
           <div id="radar-range-tabs" style="display:flex;gap:2px">
-            <button class="tab" data-hours="2" style="padding:2px 6px;font-size:.4rem">2j</button>
-            <button class="tab a" data-hours="12" style="padding:2px 6px;font-size:.4rem">12j</button>
-            <button class="tab" data-hours="24" style="padding:2px 6px;font-size:.4rem">1h</button>
-            <button class="tab" data-hours="168" style="padding:2px 6px;font-size:.4rem">7h</button>
+            <button class="tab" data-hours="2" style="padding:2px 6px;font-size:.4rem">2h</button>
+            <button class="tab a" data-hours="12" style="padding:2px 6px;font-size:.4rem">12h</button>
+            <button class="tab" data-hours="24" style="padding:2px 6px;font-size:.4rem">1d</button>
+            <button class="tab" data-hours="168" style="padding:2px 6px;font-size:.4rem">7d</button>
           </div>
         </div>
         <!-- Timeline slider -->
         <div style="display:flex;align-items:center;gap:4px;margin-top:4px">
           <span style="font-family:'JetBrains Mono',monospace;font-size:.45rem;color:var(--mute)"
-            id="radar-range-label">12j lalu</span>
+            id="radar-range-label">12h ago</span>
           <button class="tab" id="radar-step-back" style="width:26px;padding:2px;font-size:.65rem;flex-shrink:0"
-            title="Mundur 1 point">&#x25C0;</button>
+            title="Back 1 point">&#x25C0;</button>
           <input type="range" id="radar-timeline" min="0" max="288" value="288"
             style="flex:1;height:4px;accent-color:var(--ac)">
           <button class="tab" id="radar-step-fwd" style="width:26px;padding:2px;font-size:.65rem;flex-shrink:0"
-            title="Maju 1 point">&#x25B6;</button>
+            title="Forward 1 point">&#x25B6;</button>
           <button class="tab" id="radar-play" style="padding:2px 6px;font-size:.55rem;flex-shrink:0"
             title="Autoplay history">&#x23F8; Off</button>
           <span style="font-family:'JetBrains Mono',monospace;font-size:.45rem;color:var(--mute)">Now</span>
@@ -1055,20 +1055,20 @@
               stroke-width="2.5">
               <path d="M8 3H5a2 2 0 00-2 2v3M21 8V5a2 2 0 00-2-2h-3M3 16v3a2 2 0 002 2h3M16 21h3a2 2 0 002-2v-3" />
             </svg>Fullscreen</button>
-          <button class="measure-btn" id="measure-toggle" title="Ukur jarak"><svg width="10" height="10"
+          <button class="measure-btn" id="measure-toggle" title="Measure distance"><svg width="10" height="10"
               viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
               <path d="M2 12h20M12 2v20" />
-            </svg>UKUR</button>
+            </svg>MEASURE</button>
           <span class="measure-info" id="measure-info"></span>
           <span style="font-family:'JetBrains Mono',monospace;font-size:.5rem;color:var(--mute)"
-            id="radar-zoom-label">Zoom: 500 blok</span>
+            id="radar-zoom-label">Zoom: 500 blocks</span>
           <span style="font-family:'JetBrains Mono',monospace;font-size:.5rem;color:var(--mute)" id="radar-count">0
-            pemain</span>
+            players</span>
         </div>
         <div
           style="display:flex;gap:10px;margin-top:8px;flex-wrap:wrap;align-items:center;font-family:'JetBrains Mono',monospace;font-size:.42rem;letter-spacing:.2px">
           <label class="hm-chk"><input type="checkbox" id="hm-check">Heatmap</label>
-          <label class="hm-chk" style="color:var(--cyan);font-weight:600;"><input type="checkbox" id="perf-mode-check">Mode Ringan</label>
+          <label class="hm-chk" style="color:var(--cyan);font-weight:600;"><input type="checkbox" id="perf-mode-check">Lite Mode</label>
           <span style="display:flex;align-items:center;gap:4px;color:var(--mute)"><span
               style="width:6px;height:6px;border-radius:50%;background:#f87171"></span>PvP</span>
           <span style="display:flex;align-items:center;gap:4px;color:var(--mute)"><span
@@ -1131,7 +1131,7 @@
           <circle cx="12" cy="12" r="10" />
           <path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3" />
           <line x1="12" y1="17" x2="12.01" y2="17" />
-        </svg>TIPS MENGATASI LAG</span>
+        </svg>TIPS TO REDUCE LAG</span>
       <div class="dvl"></div>
     </div>
     <div class="tip-grid">
@@ -1143,8 +1143,8 @@
             <path d="M8.53 16.11a6 6 0 016.95 0" />
             <circle cx="12" cy="20" r="1" />
           </svg></div>
-        <div class="tip-title">Koneksi Internet</div>
-        <div class="tip-desc">Gunakan WiFi stabil atau 4G/5G. Hindari hotspot yang di-share.</div>
+        <div class="tip-title">Internet Connection</div>
+        <div class="tip-desc">Use stable WiFi or 4G/5G. Avoid shared hotspots.</div>
       </div>
       <div class="tip">
         <div class="tip-ico"><svg viewBox="0 0 24 24" fill="none" stroke="var(--ac)" stroke-width="2">
@@ -1152,7 +1152,7 @@
             <line x1="12" y1="18" x2="12.01" y2="18" />
           </svg></div>
         <div class="tip-title">Render Distance</div>
-        <div class="tip-desc">Turunkan ke 8–12 chunk untuk mengurangi beban device.</div>
+        <div class="tip-desc">Lower to 8–12 chunks to reduce device load.</div>
       </div>
       <div class="tip">
         <div class="tip-ico"><svg viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2">
@@ -1160,14 +1160,14 @@
             <path d="M20.49 15a9 9 0 11-2.12-9.36L23 10" />
           </svg></div>
         <div class="tip-title">Restart Game</div>
-        <div class="tip-desc">Restart Minecraft berkala untuk membersihkan memory cache.</div>
+        <div class="tip-desc">Restart Minecraft periodically to clear memory cache.</div>
       </div>
       <div class="tip">
         <div class="tip-ico"><svg viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2">
             <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
           </svg></div>
         <div class="tip-title">Entity &amp; Redstone</div>
-        <div class="tip-desc">Terlalu banyak entity atau redstone bisa menurunkan TPS server.</div>
+        <div class="tip-desc">Too many entities or redstone clocks can lower server TPS.</div>
       </div>
       <div class="tip">
         <div class="tip-ico"><svg viewBox="0 0 24 24" fill="none" stroke="var(--orange)" stroke-width="2">
@@ -1175,8 +1175,8 @@
             <path d="M2 12h20" />
             <path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10A15.3 15.3 0 0112 2z" />
           </svg></div>
-        <div class="tip-title">Jarak Server</div>
-        <div class="tip-desc">Latency tinggi karena jarak geografis. Gunakan VPN terdekat.</div>
+        <div class="tip-title">Server Distance</div>
+        <div class="tip-desc">High latency due to geographic distance. Use the nearest VPN.</div>
       </div>
       <div class="tip">
         <div class="tip-ico"><svg viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="2">
@@ -1184,23 +1184,23 @@
             <path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2" />
           </svg></div>
         <div class="tip-title">Item Drops</div>
-        <div class="tip-desc">Item menumpuk di tanah menyebabkan lag. Bersihkan area farm.</div>
+        <div class="tip-desc">Items piling up on the ground cause lag. Clean up farm areas.</div>
       </div>
     </div>
 
     <div class="ft" style="margin-top:1.25rem">
-      <span class="up" id="last-update">Mengambil data...</span>
-      <button class="rb" id="update-assets-btn" onclick="forceUpdateAssets()" style="background:rgba(168,85,247,0.12); border:1px solid rgba(168,85,247,0.25); color:#c084fc;" title="Bersihkan cache & force load versi terbaru">
+      <span class="up" id="last-update">Fetching data...</span>
+      <button class="rb" id="update-assets-btn" onclick="forceUpdateAssets()" style="background:rgba(168,85,247,0.12); border:1px solid rgba(168,85,247,0.25); color:#c084fc;" title="Clear cache & force load latest version">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" style="width:12px; height:12px;">
           <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l.73-.73" />
-        </svg>UPDATE ASET
+        </svg>UPDATE ASSETS
       </button>
     </div>
     <div class="kbd-bar">
       <span class="kbd"><b>R</b> Refresh</span>
       <span class="kbd"><b>F</b> Fullscreen</span>
-      <span class="kbd"><b>1/2/3</b> Dimensi</span>
-      <span class="kbd"><b>Esc</b> Batal</span>
+      <span class="kbd"><b>1/2/3</b> Dimension</span>
+      <span class="kbd"><b>Esc</b> Cancel</span>
       <span class="kbd"><b>+/−</b> Zoom</span>
     </div>
 

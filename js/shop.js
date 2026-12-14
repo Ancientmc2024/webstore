@@ -270,11 +270,11 @@
     }
 
     function fmtPrice(p) {
-        if (p === 0) return `<span style="color:#17dd62">GRATIS</span>`;
+        if (p === 0) return `<span style="color:#17dd62">FREE</span>`;
         return "Rp\u00a0" + p.toLocaleString("id-ID");
     }
     function fmtPlain(p) {
-        return p === 0 ? "GRATIS" : "Rp\u00a0" + p.toLocaleString("id-ID");
+        return p === 0 ? "FREE" : "Rp\u00a0" + p.toLocaleString("id-ID");
     }
 
     /* ════════════════════════════════════════════════════
@@ -357,7 +357,7 @@
   <rect x="0" y="27" width="260" height="21" fill="rgba(255,255,255,0.01)"/>
   <rect x="0" y="27" width="2" height="21" fill="rgba(139,148,158,0.25)"/>
   <text x="12" y="41.5" font-family="'Nunito',sans-serif" font-size="9" font-weight="600" fill="#3d4a5e">&lt;Steve&gt;</text>
-  <text x="60" y="41.5" font-family="'Nunito',sans-serif" font-size="9" fill="#4a5568">Halo semua, baru join!</text>
+  <text x="60" y="41.5" font-family="'Nunito',sans-serif" font-size="9" fill="#4a5568">Hey everyone, just joined!</text>
   <rect x="0" y="49" width="260" height="29" fill="url(#nc-row-hl)"/>
   <rect x="0" y="49" width="2.5" height="29" fill="#a855f7" filter="url(#nc-glow-xs)" style="animation:nc-bar-pulse 2.2s cubic-bezier(0.4,0,0.6,1) infinite;"/>
   <text x="12" y="68" font-family="'Nunito',sans-serif" font-size="11" font-weight="800" fill="#9333ea" filter="url(#nc-glow-md)" style="animation:nc-pulse 2.8s cubic-bezier(0.4,0,0.6,1) infinite;">&#x2736; Steve &#x2736;</text>
@@ -370,14 +370,14 @@
     <tspan style="animation:nc-hue 3.8s cubic-bezier(0.4,0,0.6,1) infinite 0.76s;fill:#a3e635">e</tspan>
     <tspan fill="#7c3aed"> &#x2736;</tspan>
   </text>
-  <text x="111" y="68" font-family="'Nunito',sans-serif" font-size="9" fill="#c9d1dc">Halo semua, baru join!</text>
+  <text x="111" y="68" font-family="'Nunito',sans-serif" font-size="9" fill="#c9d1dc">Hey everyone, just joined!</text>
   <rect x="-270" y="49" width="270" height="29" fill="url(#nc-shimmer)" clip-path="url(#nc-r2clip)" style="animation:nc-shimmer 3.8s cubic-bezier(0.4,0,0.6,1) infinite 1.5s;"/>
   <rect x="0" y="80" width="260" height="22" fill="rgba(78,227,227,0.038)"/>
   <rect x="0" y="80" width="2.5" height="22" fill="#4ee3e3" style="animation:nc-teal-bar 2.4s cubic-bezier(0.4,0,0.6,1) infinite 0.7s;"/>
   <text x="12" y="95" font-family="'Nunito',sans-serif" font-size="10" font-weight="800">
     <tspan fill="#4ee3e3">&#x3010;</tspan><tspan fill="#f4c430">A</tspan><tspan fill="#c084fc">l</tspan><tspan fill="#4ee3e3">e</tspan><tspan fill="#f472b6">x</tspan><tspan fill="#4ee3e3">&#x3011;</tspan>
   </text>
-  <text x="74" y="95" font-family="'Nunito',sans-serif" font-size="9" fill="#4a5568">Selamat datang di server!</text>
+  <text x="74" y="95" font-family="'Nunito',sans-serif" font-size="9" fill="#4a5568">Welcome to the server!</text>
   <rect x="0" y="106" width="260" height="40" fill="rgba(0,0,0,0.28)"/>
   <rect x="0" y="106" width="260" height="0.5" fill="rgba(255,255,255,0.05)"/>
   <rect x="10" y="116" width="64" height="18" rx="9" fill="rgba(45,55,72,0.5)" stroke="rgba(74,85,104,0.45)" stroke-width="1"/>
@@ -487,7 +487,7 @@
     <text x="130" y="80" text-anchor="middle" font-family="'Nunito',sans-serif" font-size="18" font-weight="800" fill="#f5f3ff" letter-spacing="0.06em">PlayerName</text>
     <rect x="-200" y="46" width="200" height="54" fill="url(#nr-sh)" clip-path="url(#nr-clip)" style="animation:nr-shimmer 4.2s ease-in-out infinite 1.4s;"/>
   </g>
-  <text x="130" y="114" text-anchor="middle" font-family="'Nunito',sans-serif" font-size="7.5" fill="#3d4a5e">Dirancang dari nol — bukan dari template</text>
+  <text x="130" y="114" text-anchor="middle" font-family="'Nunito',sans-serif" font-size="7.5" fill="#3d4a5e">Crafted from scratch — not from a template</text>
   <circle cx="112" cy="131" r="4.5" fill="#c084fc" filter="url(#nr-sm)" style="animation:nr-dot 2.8s ease-in-out infinite 0s;transform-origin:112px 131px"/>
   <circle cx="130" cy="131" r="4.5" fill="#f4c430" filter="url(#nr-sm)" style="animation:nr-dot 2.8s ease-in-out infinite 0.35s;transform-origin:130px 131px"/>
   <circle cx="148" cy="131" r="4.5" fill="#4ee3e3" filter="url(#nr-sm)" style="animation:nr-dot 2.8s ease-in-out infinite 0.7s;transform-origin:148px 131px"/>
@@ -730,7 +730,7 @@
     <text x="130" y="80" text-anchor="middle" font-family="'Press Start 2P',monospace" font-size="14" fill="#f4c430" letter-spacing="0.08em">[CLAN]</text>
     <rect x="-210" y="46" width="210" height="54" fill="url(#tr-sh)" clip-path="url(#tr-clip)" style="animation:tr-shimmer 4.2s ease-in-out infinite 1.2s;"/>
   </g>
-  <text x="130" y="114" text-anchor="middle" font-family="'Nunito',sans-serif" font-size="7.5" fill="#3d4a5e">Teks, warna, dan desain bisa dikustomisasi penuh</text>
+  <text x="130" y="114" text-anchor="middle" font-family="'Nunito',sans-serif" font-size="7.5" fill="#3d4a5e">Text, colors, and design fully customizable</text>
   <circle cx="112" cy="131" r="4.5" fill="#f4c430" filter="url(#tr-sm)" style="animation:tr-dot 2.8s ease-in-out infinite 0s;transform-origin:112px 131px"/>
   <circle cx="130" cy="131" r="4.5" fill="#c084fc" filter="url(#tr-sm)" style="animation:tr-dot 2.8s ease-in-out infinite 0.35s;transform-origin:130px 131px"/>
   <circle cx="148" cy="131" r="4.5" fill="#ff8a65" filter="url(#tr-sm)" style="animation:tr-dot 2.8s ease-in-out infinite 0.7s;transform-origin:148px 131px"/>
@@ -804,7 +804,7 @@
     <rect x="138" y="38" width="114" height="60" rx="9" fill="none" stroke="url(#bn-tl-border)" stroke-width="1.3"/>
     <text x="195" y="73" text-anchor="middle" font-family="'Press Start 2P',monospace" font-size="10" fill="#f4c430" letter-spacing="0.05em">[CLAN]</text>
   </g>
-  <text x="130" y="117" text-anchor="middle" font-family="'Nunito',sans-serif" font-size="7.5" fill="#3d4a5e">Hemat Rp15.000 dibanding beli terpisah</text>
+  <text x="130" y="117" text-anchor="middle" font-family="'Nunito',sans-serif" font-size="7.5" fill="#3d4a5e">Save Rp15,000 compared to buying separately</text>
   <circle cx="22" cy="42" r="1.8" fill="#c084fc" filter="url(#bn-sm)" style="animation:bn-sp 3s ease-in-out infinite 0.2s;transform-origin:22px 42px"/>
   <circle cx="238" cy="42" r="1.8" fill="#f4c430" filter="url(#bn-sm)" style="animation:bn-sp 3s ease-in-out infinite 1s;transform-origin:238px 42px"/>
   <circle cx="130" cy="107" r="1.5" fill="rgba(255,255,255,0.3)" style="animation:bn-sp 3s ease-in-out infinite 1.8s;transform-origin:130px 107px"/>
@@ -855,7 +855,7 @@
     <circle cx="172" cy="54" r="1.5" fill="rgba(196,132,252,0.65)" filter="url(#gc-sm)"/>
   </g>
   <text x="130" y="116" text-anchor="middle" font-family="'Press Start 2P',monospace" font-size="8.5" fill="#c084fc" letter-spacing="0.06em">GEM COINS</text>
-  <text x="130" y="131" text-anchor="middle" font-family="'Nunito',sans-serif" font-size="7.5" fill="#3d4a5e">Mata uang Gacha in-game · Rp600 / koin</text>
+  <text x="130" y="131" text-anchor="middle" font-family="'Nunito',sans-serif" font-size="7.5" fill="#3d4a5e">In-game Gacha currency · Rp600 / coin</text>
   <circle cx="52" cy="36" r="1.8" fill="#c084fc" filter="url(#gc-sm)" style="animation:gc-sp 3.2s ease-in-out infinite 0.3s;transform-origin:52px 36px"/>
   <circle cx="208" cy="32" r="1.8" fill="#c084fc" filter="url(#gc-sm)" style="animation:gc-sp 3.2s ease-in-out infinite 1.1s;transform-origin:208px 32px"/>
   <circle cx="36" cy="90" r="1.3" fill="#a78bfa" style="animation:gc-sp 3.2s ease-in-out infinite 1.8s;transform-origin:36px 90px"/>
@@ -908,8 +908,8 @@
       <div class="shop-card-price">${fmtPrice(item.price)}${origHtml}</div>
       ${
           sold
-              ? `<button class="shop-btn shop-btn-sold" disabled>HABIS</button>`
-              : `<button class="shop-btn shop-btn-buy" onclick="shopOpenModal(${item.id})">Pesan</button>`
+              ? `<button class="shop-btn shop-btn-sold" disabled>OUT OF STOCK</button>`
+              : `<button class="shop-btn shop-btn-buy" onclick="shopOpenModal(${item.id})">Order</button>`
       }
     </div>
   </div>`;
@@ -929,7 +929,7 @@
     <div class="shop-design-icon">✏️</div>
     <div>
       <div class="shop-design-title">Syarat Sebelum Memesan</div>
-      <p class="shop-design-text">Siapkan desain terlebih dahulu — buat sendiri atau gunakan jasa desain. Setelah pesan, kirimkan <strong>file dokumen 1:1</strong> langsung ke admin via WhatsApp.</p>
+      <p class="shop-design-text">Prepare your design first — create it yourself or use a design service. After ordering, send the <strong>1:1 document file</strong> directly to the admin via WhatsApp.</p>
       <a href="https://afarhansib.github.io/tiro/" target="_blank" rel="noopener" class="shop-design-link">🎨 Buat Desain di Tiro</a>
     </div>
   </div>`;
@@ -943,7 +943,7 @@
         const qtySection = canQty
             ? `
     <div class="shop-modal-sec">
-      <div class="shop-modal-label">JUMLAH</div>
+      <div class="shop-modal-label">QUANTITY</div>
       <div class="shop-qty-wrap">
         <button class="shop-qty-btn" onclick="shopQtyChange(-1)">−</button>
         <input class="shop-qty-input" id="order-qty" type="number" value="1" min="1" max="${maxQty}" oninput="shopQtyInput(this,${maxQty})">
@@ -973,7 +973,7 @@
         const totalSection = `
     <div class="shop-modal-sec shop-total-sec" style="margin-top:14px;">
       <div style="display:flex;justify-content:space-between;align-items:center">
-        <span class="shop-modal-label" style="margin:0">${canQty ? "TOTAL" : "HARGA"}</span>
+        <span class="shop-modal-label" style="margin:0">${canQty ? "TOTAL" : "PRICE"}</span>
         <span id="modal-total" style="font-family:'Press Start 2P',monospace;font-size:0.82rem;color:var(--s-purple)">…</span>
       </div>
     </div>`;
@@ -1007,7 +1007,7 @@
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
           LANJUT KE PEMBAYARAN
         </button>
-        <div style="text-align:center;font-size:0.72rem;color:var(--s-muted);margin-top:8px;">Bayar via QRIS → kirim bukti ke WhatsApp Admin.</div>
+        <div style="text-align:center;font-size:0.72rem;color:var(--s-muted);margin-top:8px;">Pay via QRIS → send proof to Admin WhatsApp.</div>
       </div>
     </div>
   </div>`;
@@ -1103,23 +1103,23 @@
         const _lines = [
             `Halo *${admin.name}* 👋`,
             "",
-            `Saya mau pesan dari *Laughtale Store*:`,
+            `I would like to order from *Laughtale Store*:`,
             "",
             `🛒 *${item.name}*`,
             `📂 Kategori : ${item.category}`,
         ];
-        if (item.canBuyMultiple) _lines.push(`📦 Jumlah   : ${qty}x`);
+        if (item.canBuyMultiple) _lines.push(`📦 Qty      : ${qty}x`);
         _lines.push(`💰 Total    : *${fmtPlain(item.price * qty)}*`);
         if (un) _lines.push(`👤 Username : ${un}`);
         if (note) _lines.push(`📝 Catatan  : ${note}`);
         if (item.requiresDesign) {
             _lines.push("");
-            _lines.push("📎 File desain akan saya kirimkan langsung di sini.");
+            _lines.push("📎 I will send the design file directly here.");
         }
         _lines.push("");
-        _lines.push("💳 *Bukti pembayaran QRIS* terlampir.");
+        _lines.push("💳 *QRIS payment proof* attached.");
         _lines.push("");
-        _lines.push("Terima kasih! 🙏");
+        _lines.push("Thank you! 🙏");
 
         const msg = _lines.join("\n");
         const totalAmount = fmtPlain(item.price * qty);
@@ -1169,7 +1169,7 @@
             return "assets/qris1.1.jpeg";
         })();
 
-        const freeNote = `<div class="shop-qris-note">Item ini <strong>GRATIS</strong> — tidak perlu pembayaran.<br>Langsung kirim konfirmasi ke WhatsApp Admin.</div>`;
+        const freeNote = `<div class="shop-qris-note">This item is <strong>FREE</strong> — no payment needed.<br>Simply send confirmation to Admin WhatsApp.</div>`;
         const qrisContent = isFree ? freeNote : `
             <div class="shop-qris-img-wrap">
                 <img src="${qrisImg}" alt="QRIS Laughtale SMP" loading="lazy">
@@ -1177,7 +1177,7 @@
             <div class="shop-qris-steps">
                 <div class="shop-qris-step">
                     <div class="shop-qris-step-num">1</div>
-                    <div class="shop-qris-step-text">Buka aplikasi dompet digital atau mobile banking kamu, lalu <strong>scan kode QRIS</strong> di atas.</div>
+                    <div class="shop-qris-step-text">Open your e-wallet or mobile banking app, then <strong>scan the QRIS code</strong> above.</div>
                 </div>
                 <div class="shop-qris-step">
                     <div class="shop-qris-step-num">2</div>
@@ -1185,10 +1185,10 @@
                 </div>
                 <div class="shop-qris-step">
                     <div class="shop-qris-step-num">3</div>
-                    <div class="shop-qris-step-text">Klik tombol di bawah, lalu <strong>kirim screenshot bukti bayar</strong> ke WhatsApp Admin.</div>
+                    <div class="shop-qris-step-text">Click the button below, then <strong>send the payment screenshot</strong> to Admin WhatsApp.</div>
                 </div>
             </div>
-            <div class="shop-qris-note">⚠️ <strong>Pesanan belum diproses</strong> sebelum admin menerima bukti pembayaran.</div>`;
+            <div class="shop-qris-note">⚠️ <strong>Order will not be processed</strong> until the admin receives payment proof.</div>`;
 
         box.innerHTML = `
             <button class="shop-modal-close" onclick="shopCloseModal()">✕</button>
@@ -1204,7 +1204,7 @@
                 ${qrisContent}
                 <button class="shop-wa-btn-confirm" onclick="shopPaidGoWA()">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-                    SUDAH BAYAR — KIRIM BUKTI KE WA
+                    ALREADY PAID — SEND PROOF TO WA
                 </button>
                 <button class="shop-qris-back" onclick="shopCloseModal()">← Batalkan</button>
             </div>`;
@@ -1286,7 +1286,7 @@
             `
     <div class="shop-join-info">
       <span style="font-size:1.1rem;flex-shrink:0">📢</span>
-      <span>Pendaftaran untuk <strong>masuk server</strong> hanya bisa dilakukan melalui <strong>Grup WhatsApp Community</strong> — bukan Discord atau platform lain.</span>
+      <span>Registration to <strong>join the server</strong> can only be done through the <strong>WhatsApp Community Group</strong> — not Discord or other platforms.</span>
     </div>`,
         );
         tabsEl.innerHTML = cfg.categories
@@ -1300,7 +1300,7 @@
             btn.classList.add("active");
             const cat = btn.dataset.cat;
             gridEl.querySelectorAll(".shop-card").forEach(c => {
-                c.style.display = cat === "Semua" || c.dataset.category === cat ? "" : "none";
+                c.style.display = (cat === "All" || cat === "Semua" || c.dataset.category === cat) ? "" : "none";
             });
         });
     }
@@ -1324,9 +1324,9 @@
         var activeCat =
             tabsEl && tabsEl.querySelector(".shop-tab.active")
                 ? tabsEl.querySelector(".shop-tab.active").dataset.cat
-                : "Semua";
+                : "All";
         gridEl.innerHTML = items.map(buildCard).join("");
-        if (activeCat && activeCat !== "Semua") {
+        if (activeCat && activeCat !== "All" && activeCat !== "Semua") {
             gridEl.querySelectorAll(".shop-card").forEach(function (card) {
                 card.style.display = card.dataset.category === activeCat ? "" : "none";
             });

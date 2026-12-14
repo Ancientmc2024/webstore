@@ -23,7 +23,7 @@
   let allItems = [];
   let shopMeta = {};
   let waAdmins = { main: [], gem: [] };
-  let currentCat = 'Semua';
+  let currentCat = 'All';
 
   /* ── Helpers ── */
   function esc(s) {
@@ -32,7 +32,7 @@
   function _imgUrl(img) { return typeof img === 'string' ? img : (img && img.url ? img.url : ''); }
   function _imgTitle(img) { return typeof img === 'string' ? '' : (img && img.title ? img.title : ''); }
   function fmtPrice(p) {
-    if (p === 0) return '<span style="color:#17dd62">GRATIS</span>';
+    if (p === 0) return '<span style="color:#17dd62">FREE</span>';
     return 'Rp\u00a0' + p.toLocaleString('id-ID');
   }
 
@@ -71,7 +71,7 @@
       tries++;
     }
     if (typeof supabase === 'undefined') {
-      showError('Supabase SDK tidak termuat.'); return;
+      showError('Supabase SDK failed to load.'); return;
     }
 
     const sb = _getSb();
@@ -84,13 +84,13 @@
       ]);
 
       if (itemRes.error || !itemRes.data?.length) {
-        if (!allItems.length) showError('Belum ada item di toko.');
+        if (!allItems.length) showError('No items in the store yet.');
         return;
       }
 
       allItems = itemRes.data.map(r => ({
         id: r.id, name: r.name, emoji: r.emoji || '🛒',
-        category: r.category || 'Lainnya',
+        category: r.category || 'Other',
         price: r.price || 0, originalPrice: r.original_price || 0,
         description: r.description || '', features: r.features || [],
         badge: r.badge || '', badgeColor: r.badge_color || '',
@@ -126,7 +126,7 @@
       render();
     } catch(e) {
       console.error('[ShopPage]', e);
-      if (!allItems.length) showError('Gagal memuat toko. Coba refresh.');
+      if (!allItems.length) showError('Failed to load store. Try refreshing.');
     }
   }
 
@@ -143,7 +143,7 @@
     if (shopMeta.subtitle) document.getElementById('sp-subtitle').textContent = shopMeta.subtitle;
 
     // Tabs
-    const cats = ['Semua', ...new Set(allItems.map(i => i.category))];
+    const cats = ['All', ...new Set(allItems.map(i => i.category))];
     const tabsEl = document.getElementById('sp-tabs');
     tabsEl.innerHTML = cats.map(c =>
       `<button class="sp-tab${c === currentCat ? ' active' : ''}" data-cat="${esc(c)}">${esc(c)}</button>`
@@ -170,7 +170,7 @@
 
   function renderGrid(items) {
     const grid = document.getElementById('sp-grid');
-    if (!items.length) { grid.innerHTML = '<div class="sp-empty">Tidak ada item ditemukan.</div>'; return; }
+    if (!items.length) { grid.innerHTML = '<div class="sp-empty">No items found.</div>'; return; }
 
     grid.innerHTML = items.map(item => {
       const sold = item.stock === 'Habis';
@@ -195,8 +195,8 @@
         <div class="sp-card-footer">
           <div class="sp-card-price">${fmtPrice(item.price)}${origHtml}</div>
           ${sold
-            ? '<button class="sp-card-btn" disabled style="opacity:.4;cursor:not-allowed">HABIS</button>'
-            : `<button class="sp-card-btn" onclick="window._spOpen(${item.id})">Pesan</button>`}
+            ? '<button class="sp-card-btn" disabled style="opacity:.4;cursor:not-allowed">OUT OF STOCK</button>'
+            : `<button class="sp-card-btn" onclick="window._spOpen(${item.id})">Order</button>`}
         </div>
       </div>`;
     }).join('');
@@ -205,7 +205,7 @@
   function filterGrid() {
     const q = document.getElementById('sp-search').value.trim().toLowerCase();
     let filtered = allItems;
-    if (currentCat !== 'Semua') filtered = filtered.filter(i => i.category === currentCat);
+    if (currentCat !== 'All') filtered = filtered.filter(i => i.category === currentCat);
     if (q.length >= 2) filtered = filtered.filter(i => i.name.toLowerCase().includes(q) || i.category.toLowerCase().includes(q));
     renderGrid(filtered);
   }
@@ -236,31 +236,31 @@
 
         ${item.description ? `
         <div class="sp-modal-sec">
-          <div class="sp-modal-label">DESKRIPSI</div>
+          <div class="sp-modal-label">DESCRIPTION</div>
           <div class="sp-modal-text">${esc(item.description)}</div>
         </div>` : ''}
 
         ${item.features?.length ? `
         <div class="sp-modal-sec">
-          <div class="sp-modal-label">FITUR</div>
+          <div class="sp-modal-label">FEATURES</div>
           <ul class="sp-modal-feat">${item.features.map(f => `<li>${esc(f)}</li>`).join('')}</ul>
         </div>` : ''}
 
         <div class="sp-modal-sec" style="background:rgba(168,85,247,0.05);border-color:rgba(168,85,247,0.2)">
-          <div class="sp-modal-label">HARGA</div>
+          <div class="sp-modal-label">PRICE</div>
           <div style="font-family:'Nunito',sans-serif;font-weight:800;font-size:1.1rem;color:var(--sp-gold);font-variant-numeric:tabular-nums">${fmtPrice(item.price)}</div>
           ${item.originalPrice > item.price ? `<div style="font-size:.88rem;color:#ff5a5a;text-decoration:line-through;margin-top:4px;opacity:.75;font-weight:600">Rp\u00a0${item.originalPrice.toLocaleString('id-ID')}</div>` : ''}
         </div>
 
         ${item.needsUsername ? `
         <div class="sp-modal-sec">
-          <div class="sp-modal-label">USERNAME MINECRAFT</div>
-          <input class="sp-input" id="sp-username" placeholder="Masukkan username kamu…">
+          <div class="sp-modal-label">MINECRAFT USERNAME</div>
+          <input class="sp-input" id="sp-username" placeholder="Enter your username…">
         </div>` : ''}
 
         ${item.canBuyMultiple ? `
         <div class="sp-modal-sec">
-          <div class="sp-modal-label">JUMLAH</div>
+          <div class="sp-modal-label">QUANTITY</div>
           <div style="display:flex;align-items:center;gap:10px;margin-top:6px">
             <button onclick="window._spQty(-1)" style="width:36px;height:36px;border-radius:8px;border:1px solid var(--sp-border);background:var(--sp-bg3);color:var(--sp-text);font-size:1.2rem;cursor:pointer;display:flex;align-items:center;justify-content:center">−</button>
             <input class="sp-input" id="sp-qty" type="number" min="1" max="${item.maxQuantity}" value="1" style="width:64px;text-align:center;margin:0">
@@ -269,8 +269,8 @@
         </div>` : ''}
         <!-- Payment Method -->
         <div class="sp-modal-sec" style="background:rgba(168,85,247,0.04);border-color:rgba(168,85,247,0.18)">
-          <div class="sp-modal-label">METODE PEMBAYARAN</div>
-          <div style="font-size:.78rem;color:var(--sp-muted);margin-bottom:10px">Pilih metode, lalu transfer ke nomor rekening yang muncul.</div>
+          <div class="sp-modal-label">PAYMENT METHOD</div>
+          <div style="font-size:.78rem;color:var(--sp-muted);margin-bottom:10px">Select a method, then transfer to the account number shown.</div>
           <div id="sp-pay-methods" style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
             <button class="sp-pay-opt" data-method="DANA" data-acc="08972282321" data-holder="M WAHYU IBRAHIM" onclick="window._spPayPick(this)">
               <img src="assets/logo-dana.svg" alt="DANA" style="height:18px">
@@ -286,29 +286,29 @@
             </button>
           </div>
           <div id="sp-pay-info" style="display:none;margin-top:10px;background:var(--sp-bg);border:1px solid var(--sp-border);border-radius:8px;padding:10px 14px">
-            <div style="font-size:.72rem;color:var(--sp-muted);margin-bottom:4px">Transfer ke:</div>
+            <div style="font-size:.72rem;color:var(--sp-muted);margin-bottom:4px">Transfer to:</div>
             <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
               <span id="sp-pay-acc" style="font-family:'Nunito',sans-serif;font-weight:800;font-size:1rem;color:var(--sp-text);letter-spacing:1px"></span>
-              <button id="sp-pay-copy" onclick="window._spPayCopy()" style="padding:5px 10px;border-radius:6px;border:1px solid var(--sp-border);background:var(--sp-bg3);color:var(--sp-muted);font-size:.7rem;cursor:pointer;font-family:'Nunito',sans-serif;transition:all .15s">Salin</button>
+              <button id="sp-pay-copy" onclick="window._spPayCopy()" style="padding:5px 10px;border-radius:6px;border:1px solid var(--sp-border);background:var(--sp-bg3);color:var(--sp-muted);font-size:.7rem;cursor:pointer;font-family:'Nunito',sans-serif;transition:all .15s">Copy</button>
             </div>
             <div id="sp-pay-holder" style="font-size:.75rem;color:var(--sp-green);margin-top:5px;font-weight:700"></div>
             <div id="sp-pay-name" style="font-size:.72rem;color:var(--sp-purple-l);margin-top:2px;font-weight:600"></div>
             <div id="sp-qris-wrap" style="display:none;margin-top:10px;text-align:center;width:100%">
               <img src="assets/qris1.1.jpeg" alt="QRIS Laughtale SMP" style="width:100%;max-width:280px;margin:0 auto;display:block;border-radius:10px;border:1px solid var(--sp-border)">
-              <div style="font-size:.68rem;color:var(--sp-muted);margin-top:6px;text-align:center">Screenshot QR lalu scan di aplikasi e-wallet / m-banking kamu</div>
+              <div style="font-size:.68rem;color:var(--sp-muted);margin-top:6px;text-align:center">Screenshot the QR code and scan it in your e-wallet / mobile banking app</div>
             </div>
           </div>
         </div>
 
         <!-- Payment Proof Upload -->
         <div class="sp-modal-sec" style="background:rgba(23,221,98,0.04);border-color:rgba(23,221,98,0.2)">
-          <div class="sp-modal-label">BUKTI PEMBAYARAN</div>
+          <div class="sp-modal-label">PAYMENT PROOF</div>
           <div style="font-size:.78rem;color:var(--sp-muted);line-height:1.5;margin-bottom:8px">
-            Upload bukti transfer sebelum menghubungi admin.
+            Upload your transfer receipt before contacting an admin.
           </div>
           <label id="sp-proof-label" style="display:flex;align-items:center;justify-content:center;gap:8px;padding:14px;border:2px dashed rgba(23,221,98,0.25);border-radius:10px;cursor:pointer;transition:all .15s;color:var(--sp-muted);font-size:.82rem;text-align:center">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
-            <span id="sp-proof-text">Pilih gambar bukti transfer…</span>
+            <span id="sp-proof-text">Choose transfer proof image…</span>
             <input type="file" id="sp-proof-file" accept="image/*" style="display:none" onchange="window._spProofChanged(this)">
           </label>
           <div id="sp-proof-preview" style="display:none;margin-top:10px;position:relative">
@@ -319,13 +319,13 @@
             <div style="height:4px;background:var(--sp-bg3);border-radius:2px;overflow:hidden">
               <div id="sp-proof-bar" style="height:100%;width:0%;background:var(--sp-green);border-radius:2px;transition:width .3s"></div>
             </div>
-            <div id="sp-proof-status" style="font-size:.7rem;color:var(--sp-muted);margin-top:4px;text-align:center">Mengupload…</div>
+            <div id="sp-proof-status" style="font-size:.7rem;color:var(--sp-muted);margin-top:4px;text-align:center">Uploading…</div>
           </div>
         </div>
 
         <button class="sp-wa-btn" id="sp-wa-btn" onclick="window._spOrder(${item.id})">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.5.5 0 00.613.613l4.458-1.495A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.387 0-4.584-.826-6.32-2.207l-.155-.124-3.236 1.085 1.085-3.236-.124-.155A9.963 9.963 0 012 12C2 6.486 6.486 2 12 2s10 4.486 10 10-4.486 10-10 10z"/></svg>
-          PESAN VIA WHATSAPP
+          ORDER VIA WHATSAPP
         </button>
       </div>
     `;
@@ -374,7 +374,7 @@
       if (acc) acc.textContent = '';
       if (holder) holder.textContent = '';
       if (copyBtn) copyBtn.style.display = 'none';
-      if (name) name.textContent = 'Scan QRIS di bawah ini';
+      if (name) name.textContent = 'Scan the QRIS below';
       if (qrWrap) qrWrap.style.display = 'block';
     } else {
       if (acc) acc.textContent = btn.dataset.acc;
@@ -390,7 +390,7 @@
     if (!acc) return;
     navigator.clipboard.writeText(acc).then(() => {
       const btn = document.getElementById('sp-pay-copy');
-      if (btn) { btn.textContent = '✓ Disalin!'; btn.style.color = 'var(--sp-green)'; setTimeout(() => { btn.textContent = 'Salin'; btn.style.color = ''; }, 2000); }
+      if (btn) { btn.textContent = '✓ Copied!'; btn.style.color = 'var(--sp-green)'; setTimeout(() => { btn.textContent = 'Copy'; btn.style.color = ''; }, 2000); }
     }).catch(() => {});
   };
 
@@ -478,8 +478,8 @@
   window._spProofChanged = function(input) {
     const file = input.files?.[0];
     if (!file) return;
-    if (!file.type.startsWith('image/')) { alert('Hanya file gambar yang diperbolehkan.'); return; }
-    if (file.size > 10 * 1024 * 1024) { alert('Ukuran maksimal 10MB.'); return; }
+    if (!file.type.startsWith('image/')) { alert('Only image files are allowed.'); return; }
+    if (file.size > 10 * 1024 * 1024) { alert('Maximum file size is 10MB.'); return; }
 
     // Preview
     const reader = new FileReader();
@@ -504,7 +504,7 @@
     const fileInput = document.getElementById('sp-proof-file');
     const progress = document.getElementById('sp-proof-progress');
     if (preview) preview.style.display = 'none';
-    if (text) text.textContent = 'Pilih gambar bukti transfer…';
+    if (text) text.textContent = 'Choose transfer proof image…';
     if (fileInput) fileInput.value = '';
     if (progress) progress.style.display = 'none';
   };
@@ -517,7 +517,7 @@
 
     if (progress) progress.style.display = 'block';
     if (bar)      bar.style.width = '10%';
-    if (status)   { status.textContent = 'Mengompres gambar…'; status.style.color = ''; }
+    if (status)   { status.textContent = 'Compressing image…'; status.style.color = ''; }
     if (waBtn)  { waBtn.disabled = true; waBtn.style.opacity = '.5'; }
 
     try {
@@ -535,7 +535,7 @@
         : ` (${_fmtProofBytes(compressed.originalSize)} → ${_fmtProofBytes(compressed.compressedSize)})`;
 
       if (bar) bar.style.width = '40%';
-      if (status) status.textContent = 'Mengupload bukti…' + sizeInfo;
+      if (status) status.textContent = 'Uploading proof…' + sizeInfo;
 
       /* ── Step 2: Upload compressed blob ── */
       const filename = `proof-${Date.now()}-${Math.random().toString(36).slice(2,6)}.${compressed.ext}`;
@@ -556,14 +556,14 @@
       if (!_proofUrl) throw new Error('Gagal mendapat URL publik');
 
       if (bar)    bar.style.width = '100%';
-      if (status) { status.textContent = '✓ Bukti berhasil diupload!' + sizeInfo; status.style.color = 'var(--sp-green)'; }
+      if (status) { status.textContent = '✓ Proof uploaded!' + sizeInfo; status.style.color = 'var(--sp-green)'; }
     } catch (e) {
       console.warn('[ShopPage] Proof upload failed:', e);
       // Coba tunjukkan pesan yang lebih spesifik
       const msg = e?.message || '';
       const hint = msg.includes('Bucket not found') || msg.includes('bucket')
-        ? '✗ Bucket "proofs" belum dibuat di Supabase Storage. Hubungi admin.'
-        : '✗ Gagal upload. Coba lagi.';
+        ? '✗ Bucket "proofs" not found in Supabase Storage. Contact admin.'
+        : '✗ Upload failed. Please try again.';
       if (status) { status.textContent = hint; status.style.color = 'var(--sp-red)'; }
       _proofUrl = '';
     } finally {
@@ -597,18 +597,18 @@
 
     const username = document.getElementById('sp-username')?.value.trim() || '';
     if (item.needsUsername && !username) {
-      alert('Username Minecraft wajib diisi.'); return;
+      alert('Minecraft username is required.'); return;
     }
 
     const isFree = item.price === 0;
 
     // Bukti bayar wajib hanya untuk item berbayar
     if (!isFree && !_proofUrl) {
-      alert('Silakan upload bukti pembayaran terlebih dahulu.'); return;
+      alert('Please upload payment proof first.'); return;
     }
 
     if (!_selectedPayMethod) {
-      alert('Silakan pilih metode pembayaran.'); return;
+      alert('Please select a payment method.'); return;
     }
 
     const qty = parseInt(document.getElementById('sp-qty')?.value) || 1;
@@ -627,10 +627,10 @@
       const isGem = (item.category || '').toLowerCase().includes('gem') || (item.category || '').toLowerCase().includes('coin');
       admList = isGem ? (waAdmins.gem.length ? waAdmins.gem : waAdmins.main) : waAdmins.main;
     }
-    if (!admList.length) { alert('Belum ada admin WA. Hubungi admin server.'); return; }
+    if (!admList.length) { alert('No WhatsApp admin configured yet. Contact server admin.'); return; }
     const admin = admList[Math.floor(Math.random() * admList.length)];
     const phone = (admin.number || admin.phone || '').replace(/\D/g,'');
-    if (!phone) { alert('Nomor admin tidak valid.'); return; }
+    if (!phone) { alert('Invalid admin phone number.'); return; }
 
     // Save order to Supabase — await so errors are visible
     let insertOk = false;
@@ -639,7 +639,7 @@
       const orderPayload = {
         id: orderUUID,
         order_ref: orderCode,
-        username: username || 'Anonim',
+        username: username || 'Anonymous',
         item_id: String(item.id),
         item_name: item.name,
         item_emoji: item.emoji || '🛒',
@@ -685,26 +685,26 @@
       }
     } catch(e) {
       console.error('[ShopPage] Order save error:', e);
-      alert(`⚠️ Order gagal disimpan:\n${e.message}\n\nKirim WA ke admin dengan Order ID: ${orderCode}`);
+      alert(`⚠️ Failed to save order:\n${e.message}\n\nSend WhatsApp to admin with Order ID: ${orderCode}`);
     }
 
     // Build WA message
-    let msg = `🛒 *PESANAN BARU*\n`;
+    let msg = `🛒 *NEW ORDER*\n`;
     msg += `━━━━━━━━━━━━━━━━━\n`;
     msg += `🆔 Order: *${orderCode}*\n`;
-    msg += `📅 Waktu: ${orderTime}\n\n`;
+    msg += `📅 Time: ${orderTime}\n\n`;
     msg += `📦 *${item.name}*\n`;
-    if (qty > 1) msg += `📊 Jumlah: ${qty}x\n`;
+    if (qty > 1) msg += `📊 Qty: ${qty}x\n`;
     msg += `💰 Total: *Rp ${total.toLocaleString('id-ID')}*\n`;
     if (username) msg += `🎮 IGN: *${username}*\n`;
-    msg += `💳 Bayar via: *${_selectedPayMethod}*\n`;
+    msg += `💳 Payment: *${_selectedPayMethod}*\n`;
     if (_proofUrl) {
-      msg += `\n🧾 *Bukti Pembayaran:*\n${_proofUrl}\n`;
+      msg += `\n🧾 *Payment Proof:*\n${_proofUrl}\n`;
     } else if (isFree) {
-      msg += `\n🆓 Item GRATIS — tanpa bukti pembayaran.\n`;
+      msg += `\n🆓 FREE item — no payment proof required.\n`;
     }
     msg += `━━━━━━━━━━━━━━━━━\n`;
-    msg += `Mohon diproses ya kak. Terima kasih! 🙏`;
+    msg += `Please process my order. Thank you! 🙏`;
 
     window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, '_blank');
 
@@ -749,28 +749,28 @@
         <div class="sp-confirm-check">
           <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#17dd62" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
         </div>
-        <div style="font-size:1.1rem;font-weight:800;color:var(--sp-text);margin-bottom:4px">Pesanan Terkirim!</div>
-        <div style="font-size:.78rem;color:var(--sp-muted);margin-bottom:12px">Pesan WhatsApp sudah dibuat. Pastikan terkirim ke admin.</div>
+        <div style="font-size:1.1rem;font-weight:800;color:var(--sp-text);margin-bottom:4px">Order Sent!</div>
+        <div style="font-size:.78rem;color:var(--sp-muted);margin-bottom:12px">WhatsApp message has been prepared. Make sure to send it to the admin.</div>
 
         <div style="font-size:.68rem;color:var(--sp-muted);text-transform:uppercase;letter-spacing:.5px;font-weight:700;margin-bottom:6px">ORDER ID</div>
         <div class="sp-confirm-id">
           <span id="sp-confirm-oid">${esc(orderId)}</span>
-          <button onclick="window._spCopyOid()">Salin</button>
+          <button onclick="window._spCopyOid()">Copy</button>
         </div>
 
         <div class="sp-confirm-detail" style="text-align:left">
           <div style="display:flex;align-items:center;gap:8px;padding:4px 0">${IC.box} <span>Item: <strong>${esc(itemName)}</strong>${qty > 1 ? ' × ' + qty : ''}</span></div>
           <div style="display:flex;align-items:center;gap:8px;padding:4px 0">${IC.coin} <span>Total: <strong>Rp ${total.toLocaleString('id-ID')}</strong></span></div>
           ${username ? `<div style="display:flex;align-items:center;gap:8px;padding:4px 0">${IC.user} <span>IGN: <strong>${esc(username)}</strong></span></div>` : ''}
-          <div style="display:flex;align-items:center;gap:8px;padding:4px 0">${IC.card} <span>Bayar: <strong>${esc(method)}</strong></span></div>
-          <div style="display:flex;align-items:center;gap:8px;padding:4px 0">${IC.clock} <span>Waktu: <strong>${esc(time)}</strong></span></div>
+          <div style="display:flex;align-items:center;gap:8px;padding:4px 0">${IC.card} <span>Method: <strong>${esc(method)}</strong></span></div>
+          <div style="display:flex;align-items:center;gap:8px;padding:4px 0">${IC.clock} <span>Time: <strong>${esc(time)}</strong></span></div>
         </div>
 
         <div style="font-size:.72rem;color:var(--sp-muted);margin-bottom:8px;line-height:1.5">
-          Simpan Order ID ini untuk melacak status pesananmu nanti.
+          Save this Order ID to track your order status later.
         </div>
 
-        <button class="sp-confirm-close" onclick="window._spConfirmClose()">Tutup</button>
+        <button class="sp-confirm-close" onclick="window._spConfirmClose()">Close</button>
       </div>
     `;
     document.body.appendChild(overlay);
@@ -796,7 +796,7 @@
     if (!oid) return;
     navigator.clipboard.writeText(oid).then(() => {
       const btn = document.querySelector('.sp-confirm-id button');
-      if (btn) { btn.textContent = '✓ Disalin!'; setTimeout(() => btn.textContent = 'Salin', 2000); }
+      if (btn) { btn.textContent = '✓ Copied!'; setTimeout(() => btn.textContent = 'Copy', 2000); }
     }).catch(() => {});
   };
 
@@ -825,7 +825,7 @@
 
     if (!raw) { input.style.borderColor = 'var(--sp-red)'; setTimeout(() => input.style.borderColor = '', 1500); return; }
 
-    btn.disabled = true; btn.textContent = 'Mencari…';
+    btn.disabled = true; btn.textContent = 'Searching…';
 
     try {
       const sb = _getSb();
@@ -863,8 +863,8 @@
         result.innerHTML = `
           <div style="text-align:center;padding:10px">
             <div style="margin-bottom:8px">${_ic('<circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>', 'var(--sp-muted)')}</div>
-            <div style="font-size:.85rem;font-weight:700;color:var(--sp-text);margin-bottom:4px">Order Tidak Ditemukan</div>
-            <div style="font-size:.75rem;color:var(--sp-muted)">Pastikan Order ID benar (contoh: LT-A1B2C3)</div>
+            <div style="font-size:.85rem;font-weight:700;color:var(--sp-text);margin-bottom:4px">Order Not Found</div>
+            <div style="font-size:.75rem;color:var(--sp-muted)">Make sure the Order ID is correct (example: LT-A1B2C3)</div>
           </div>
         `;
         return;
@@ -875,14 +875,14 @@
 
       // Render result
       const statusMap = {
-        pending:    { label: 'Menunggu', idx: 0 },
-        processing: { label: 'Diproses', idx: 1 },
-        selesai:    { label: 'Selesai',  idx: 2 },
-        refund:     { label: 'Refund',   idx: -1 },
-        cancelled:  { label: 'Dibatalkan', idx: -1 },
+        pending:    { label: 'Pending',    idx: 0 },
+        processing: { label: 'Processing', idx: 1 },
+        selesai:    { label: 'Completed',  idx: 2 },
+        refund:     { label: 'Refunded',   idx: -1 },
+        cancelled:  { label: 'Cancelled',  idx: -1 },
       };
       const st = statusMap[data.status] || { label: data.status, idx: 0 };
-      const steps = ['Menunggu', 'Diproses', 'Selesai'];
+      const steps = ['Pending', 'Processing', 'Completed'];
       const icons = [
         '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>',
         '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>',
@@ -900,7 +900,7 @@
         });
       }
 
-      const createdAt = data.created_at ? new Date(data.created_at).toLocaleDateString('id-ID', {day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}) : '—';
+      const createdAt = data.created_at ? new Date(data.created_at).toLocaleDateString('en-US', {day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}) : '—';
 
       result.style.display = 'block';
       result.innerHTML = `
@@ -916,17 +916,17 @@
           <div style="display:flex;align-items:center;gap:8px">${IC.hash} <span>Order: <strong style="color:var(--sp-purple-l)">${esc(friendlyCode)}</strong></span></div>
           <div style="display:flex;align-items:center;gap:8px">${IC.box} <span>Item: <strong style="color:var(--sp-text)">${esc(data.item_name)}</strong>${data.qty > 1 ? ' × ' + data.qty : ''}</span></div>
           <div style="display:flex;align-items:center;gap:8px">${IC.coin} <span>Total: <strong style="color:var(--sp-text)">Rp ${(data.total_price||0).toLocaleString('id-ID')}</strong></span></div>
-          ${data.username && data.username !== 'Anonim' ? `<div style="display:flex;align-items:center;gap:8px">${IC.user} <span>IGN: <strong style="color:var(--sp-text)">${esc(data.username)}</strong></span></div>` : ''}
-          <div style="display:flex;align-items:center;gap:8px">${IC.card} <span>Bayar: <strong style="color:var(--sp-text)">${esc(data.payment_method||'—')}</strong></span></div>
-          <div style="display:flex;align-items:center;gap:8px">${IC.clock} <span>Dibuat: <strong style="color:var(--sp-text)">${createdAt}</strong></span></div>
+          ${data.username && data.username !== 'Anonim' && data.username !== 'Anonymous' ? `<div style="display:flex;align-items:center;gap:8px">${IC.user} <span>IGN: <strong style="color:var(--sp-text)">${esc(data.username)}</strong></span></div>` : ''}
+          <div style="display:flex;align-items:center;gap:8px">${IC.card} <span>Method: <strong style="color:var(--sp-text)">${esc(data.payment_method||'—')}</strong></span></div>
+          <div style="display:flex;align-items:center;gap:8px">${IC.clock} <span>Created: <strong style="color:var(--sp-text)">${createdAt}</strong></span></div>
         </div>
       `;
     } catch(e) {
       result.style.display = 'block';
-      result.innerHTML = `<div style="text-align:center;color:#f87171;font-size:.82rem;padding:10px">Gagal memuat data. Coba lagi.</div>`;
+      result.innerHTML = `<div style="text-align:center;color:#f87171;font-size:.82rem;padding:10px">Failed to load data. Please try again.</div>`;
       console.warn('[ShopTrack]', e);
     } finally {
-      btn.disabled = false; btn.textContent = 'Cek Sekarang';
+      btn.disabled = false; btn.textContent = 'Check Now';
     }
   };
 

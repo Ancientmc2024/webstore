@@ -73,7 +73,7 @@
     overlay.id = 'banner-popup-overlay';
     overlay.setAttribute('role', 'dialog');
     overlay.setAttribute('aria-modal', 'true');
-    overlay.setAttribute('aria-label', cfg.title || 'Pengumuman');
+    overlay.setAttribute('aria-label', cfg.title || 'Announcement');
     overlay.className = 'bp-overlay';
 
     const multi = imgList.length > 1;
@@ -98,13 +98,13 @@
 
     const dotsHtml = multi
       ? `<div class="bp-dots">${imgList.map((_, i) =>
-          `<button class="bp-dot${i === 0 ? ' active' : ''}" data-i="${i}" aria-label="Gambar ${i+1}"></button>`
+          `<button class="bp-dot${i === 0 ? ' active' : ''}" data-i="${i}" aria-label="Image ${i+1}"></button>`
         ).join('')}</div>`
       : '';
 
     const navHtml = multi
-      ? `<button class="bp-nav bp-nav-prev" aria-label="Sebelumnya"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></button>
-         <button class="bp-nav bp-nav-next" aria-label="Selanjutnya"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></button>`
+      ? `<button class="bp-nav bp-nav-prev" aria-label="Previous"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></button>
+         <button class="bp-nav bp-nav-next" aria-label="Next"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></button>`
       : '';
 
     overlay.innerHTML = `
@@ -120,7 +120,7 @@
         </div>
         ${titleHtml}
         ${btnHtml}
-        <button class="bp-close" aria-label="Tutup popup" onclick="window._bpClose()">
+        <button class="bp-close" aria-label="Close popup" onclick="window._bpClose()">
           <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
             <line x1="18" y1="6" x2="6" y2="18"/>
             <line x1="6" y1="6" x2="18" y2="18"/>

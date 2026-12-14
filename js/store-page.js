@@ -70,7 +70,7 @@
     } catch (e) {
       console.error('[Store]', e);
       var el = $('st-catalog');
-      if (el) el.innerHTML = '<div class="st-empty">Gagal memuat daftar harga. Refresh halaman.</div>';
+      if (el) el.innerHTML = '<div class="st-empty">Failed to load price list. Refresh the page.</div>';
     }
   }
 
@@ -141,10 +141,10 @@
 
   function timeAgo(ts) {
     var s = Math.floor((Date.now() - ts) / 1000);
-    if (s < 60) return s + 's lalu';
-    if (s < 3600) return Math.floor(s / 60) + 'm lalu';
-    if (s < 86400) return Math.floor(s / 3600) + 'j lalu';
-    return Math.floor(s / 86400) + 'h lalu';
+    if (s < 60) return s + 's ago';
+    if (s < 3600) return Math.floor(s / 60) + 'm ago';
+    if (s < 86400) return Math.floor(s / 3600) + 'h ago';
+    return Math.floor(s / 86400) + 'd ago';
   }
 
   // ═══ Render top stats + catalog ═══
@@ -161,7 +161,7 @@
 
     // Basis pill di header (kalau ada)
     var basisPill = $('st-basis-pill');
-    if (basisPill) basisPill.textContent = fmt(_basis) + '/JAM';
+    if (basisPill) basisPill.textContent = fmt(_basis) + '/HR';
 
     // Render catalog — collapsed by default
     var frag = document.createDocumentFragment();
@@ -255,8 +255,8 @@
 
     parts.push('<table class="st-tbl"><thead><tr>'
       + '<th>Item</th>'
-      + '<th class="num">Isi</th>'
-      + '<th class="num per-unit-col">Harga /unit</th>'
+      + '<th class="num">Qty</th>'
+      + '<th class="num per-unit-col">Price /unit</th>'
       + '<th class="num">Normal</th>');
     for (var t = 1; t < tiers.length; t++) {
       // Tier 1 (×1.6) dan terakhir (×7) tetap tampil; tengah (×2.8, ×4.5) dikasih class tier-mid (hide di narrow col)

@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Laughtale Store — Beli Item Premium</title>
-  <meta name="description" content="Toko item premium Laughtale SMP. Custom nametag, title, rank, dan bundle eksklusif.">
+  <title>Laughtale Store — Buy Premium Items</title>
+  <meta name="description" content="Laughtale SMP premium item store. Custom nametags, titles, ranks, and exclusive bundles.">
   <meta name="theme-color" content="#a855f7">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="alternate icon" href="assets/favicon.svg">
@@ -579,14 +579,14 @@ body { background: var(--sp-bg); color: var(--sp-text); font-family:'Nunito',san
 
   <!-- Header -->
   <header class="sp-header">
-    <a href="index.html" class="sp-back">← Kembali</a>
+    <a href="index.html" class="sp-back">← Back</a>
     <div class="sp-title" id="sp-title">Laughtale Store</div>
-    <div class="sp-subtitle" id="sp-subtitle">Item premium untuk pengalaman bermain yang lebih seru di Laughtale SMP</div>
+    <div class="sp-subtitle" id="sp-subtitle">Premium items for an even better gameplay experience on Laughtale SMP</div>
   </header>
 
   <!-- Toolbar -->
   <div class="sp-toolbar">
-    <input class="sp-search" id="sp-search" placeholder="🔍 Cari item…" type="search">
+    <input class="sp-search" id="sp-search" placeholder="🔍 Search items…" type="search">
     <div class="sp-tabs" id="sp-tabs"></div>
   </div>
 
@@ -606,7 +606,7 @@ body { background: var(--sp-bg); color: var(--sp-text); font-family:'Nunito',san
           <span class="of-live-pill">
             <span class="of-live-dot"></span>LIVE
           </span>
-          <h2 class="section-label no-dot" style="margin:0;font-size:clamp(0.42rem,1vw,0.55rem)">TRANSAKSI TERBARU</h2>
+          <h2 class="section-label no-dot" style="margin:0;font-size:clamp(0.42rem,1vw,0.55rem)">RECENT TRANSACTIONS</h2>
           <span class="of-counter" id="of-counter"></span>
         </div>
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
@@ -624,11 +624,11 @@ body { background: var(--sp-bg); color: var(--sp-text); font-family:'Nunito',san
             <thead>
               <tr>
                 <th class="of-col-id">ID</th>
-                <th class="of-col-user">NAMA</th>
+                <th class="of-col-user">NAME</th>
                 <th class="of-col-item">ITEM</th>
-                <th class="of-col-price">HARGA</th>
+                <th class="of-col-price">PRICE</th>
                 <th class="of-col-status">STATUS</th>
-                <th class="of-col-time">WAKTU</th>
+                <th class="of-col-time">TIME</th>
               </tr>
             </thead>
             <tbody id="of-feed-list"></tbody>
@@ -637,7 +637,7 @@ body { background: var(--sp-bg); color: var(--sp-text); font-family:'Nunito',san
 
       <div class="of-empty" id="of-empty">
         <div class="of-empty-icon">🛒</div>
-        <p>Belum ada transaksi.</p>
+        <p>No transactions yet.</p>
       </div>
     </div>
   </section>
@@ -645,19 +645,19 @@ body { background: var(--sp-bg); color: var(--sp-text); font-family:'Nunito',san
   <!-- Track Order Button (Fixed) -->
   <button class="sp-track-btn" onclick="window._spTrackOpen()">
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
-    Cek Status Order
+    Check Order Status
   </button>
 
   <!-- Track Order Modal -->
   <div class="sp-track-overlay" id="sp-track-overlay" onclick="if(event.target===this)window._spTrackClose()">
     <div class="sp-track-modal">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
-        <div style="font-size:1rem;font-weight:800;color:var(--sp-text)">Cek Status Order</div>
+        <div style="font-size:1rem;font-weight:800;color:var(--sp-text)">Check Order Status</div>
         <button onclick="window._spTrackClose()" style="background:none;border:none;color:var(--sp-muted);cursor:pointer;font-size:18px;padding:4px">✕</button>
       </div>
-      <div style="font-size:.78rem;color:var(--sp-muted);margin-bottom:12px">Masukkan Order ID yang kamu terima saat checkout.</div>
-      <input class="sp-track-input" id="sp-track-id" placeholder="Contoh: LT-Q8K1AB" maxlength="12" onkeydown="if(event.key==='Enter')window._spTrackSearch()">
-      <button class="sp-track-submit" id="sp-track-btn-search" onclick="window._spTrackSearch()">Cek Sekarang</button>
+      <div style="font-size:.78rem;color:var(--sp-muted);margin-bottom:12px">Enter the Order ID you received at checkout.</div>
+      <input class="sp-track-input" id="sp-track-id" placeholder="Example: LT-Q8K1AB" maxlength="12" onkeydown="if(event.key==='Enter')window._spTrackSearch()">
+      <button class="sp-track-submit" id="sp-track-btn-search" onclick="window._spTrackSearch()">Check Now</button>
       <div class="sp-track-result" id="sp-track-result"></div>
     </div>
   </div>
@@ -669,7 +669,7 @@ body { background: var(--sp-bg); color: var(--sp-text); font-family:'Nunito',san
 
   <!-- Footer -->
   <div class="sp-footer">
-    &copy; 2024–2026 <a href="index.html">Laughtale SMP</a> — Semua hak dilindungi.
+    &copy; 2024–2026 <a href="index.html">Laughtale SMP</a> — All rights reserved.
   </div>
 
   <!-- Supabase SDK -->

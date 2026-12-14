@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1.0">
-  <meta name="description" content="Laughtale SMP — Dokumentasi lengkap seluruh rumus matematika, formula ekonomi, dan algoritma moneter server.">
+  <meta name="description" content="Laughtale SMP — Complete documentation of all mathematical formulas, economic equations, and server monetary algorithms.">
   <meta name="theme-color" content="#a855f7">
-  <title>Rumus Ekonomi — Laughtale SMP</title>
+  <title>Economy Formulas — Laughtale SMP</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -46,23 +46,23 @@
 <div class="w">
 
 <header class="hd">
-  <a href="economy.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>KEMBALI KE ECONOMY</a>
+  <a href="economy.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>BACK TO ECONOMY</a>
   <div class="logo">LAUGHTALE <b>SMP</b></div>
-  <div class="sub">Cetak Biru Matematika Ekonomi</div>
+  <div class="sub">Economy Mathematics Blueprint</div>
 </header>
 
-<div class="dv"><div class="dvl"></div><span class="dvt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>PARAMETER GLOBAL</span><div class="dvl"></div></div>
+<div class="dv"><div class="dvl"></div><span class="dvt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>GLOBAL PARAMETERS</span><div class="dvl"></div></div>
 
 <!-- ═══ I. PARAMETER ═══ -->
 <div class="cd">
-  <div class="sec-hd"><span class="sec-title"><span class="section-num">I</span>VARIABEL DASAR</span><span class="pill p">NOTASI</span></div>
+  <div class="sec-hd"><span class="sec-title"><span class="section-num">I</span>BASE VARIABLES</span><span class="pill p">NOTATION</span></div>
   <table class="ptbl-math">
-    <tr><th>Simbol</th><th>Keterangan</th></tr>
-    <tr><td>$B_i$</td><td>Saldo koin milik pemain ke-$i$</td></tr>
-    <tr><td>$N$</td><td>Jumlah total pemain aktif</td></tr>
-    <tr><td>$\bar{B}$</td><td>Rata-rata saldo server = total koin ÷ jumlah pemain</td></tr>
-    <tr><td>$\tilde{B}$</td><td>Median saldo (nilai tengah urutan saldo — indikator kelas menengah)</td></tr>
-    <tr><td>$T$</td><td>Saldo Kas Negara (Laughtale Treasury)</td></tr>
+    <tr><th>Symbol</th><th>Description</th></tr>
+    <tr><td>$B_i$</td><td>Coin balance of player $i$</td></tr>
+    <tr><td>$N$</td><td>Total number of active players</td></tr>
+    <tr><td>$\bar{B}$</td><td>Average server balance = total coins ÷ player count</td></tr>
+    <tr><td>$\tilde{B}$</td><td>Median balance (middle value in sorted balances — middle-class indicator)</td></tr>
+    <tr><td>$T$</td><td>Treasury balance (Laughtale Treasury)</td></tr>
   </table>
 </div>
 
@@ -70,223 +70,223 @@
 
 <!-- ═══ II. DYNAMIC PRICING ═══ -->
 <div class="cd">
-  <div class="sec-hd"><span class="sec-title"><span class="section-num">II</span>HARGA AKHIR</span><span class="pill g">REAL-TIME</span></div>
-  <p class="fn">Semua harga di server (gacha, lahan, toko) <b>tidak tetap</b>. Harga dihitung ulang otomatis setiap detik berdasarkan kondisi ekonomi server saat itu. Tujuannya: harga selalu adil, tidak pernah terlalu murah (inflasi) atau terlalu mahal (pemain kabur).</p>
-  <div class="fm">$$P_{\text{akhir}} = P_{\text{basis}} \times v_{\text{mul}} \times g_{\text{mul}} \times K$$</div>
-  <p class="fn">Penjelasan tiap komponen:</p>
+  <div class="sec-hd"><span class="sec-title"><span class="section-num">II</span>FINAL PRICE</span><span class="pill g">REAL-TIME</span></div>
+  <p class="fn">All server prices (gacha, land, store) are <b>not fixed</b>. Prices are automatically recalculated every second based on current server economic conditions. The goal: prices stay fair, never too cheap (inflation) or too expensive (players quit).</p>
+  <div class="fm">$$P_{\text{final}} = P_{\text{basis}} \times v_{\text{mul}} \times g_{\text{mul}} \times K$$</div>
+  <p class="fn">Explanation of each component:</p>
   <table class="ptbl-math">
-    <tr><th>Komponen</th><th>Arti</th><th>Dari Mana?</th></tr>
-    <tr><td style="color:var(--cyan)">$P_{\text{basis}}$</td><td>Harga dasar</td><td>Dihitung otomatis dari 3 indikator ekonomi server (lihat Triple Anchor di bawah)</td></tr>
-    <tr><td style="color:var(--green)">$v_{\text{mul}}$</td><td>Pengali transaksi</td><td>Dari seberapa ramai jual-beli di server (0,8 sampai 1,3)</td></tr>
-    <tr><td style="color:var(--gold)">$g_{\text{mul}}$</td><td>Pengali kesenjangan</td><td>Dari Skor Gini — ukuran jurang kaya-miskin (0,7 atau 1,0)</td></tr>
-    <tr><td style="color:var(--ac)">$K$</td><td>Pengali kategori</td><td>Angka tetap berbeda per jenis pembelian (gacha, lahan, dll.)</td></tr>
+    <tr><th>Component</th><th>Meaning</th><th>Source</th></tr>
+    <tr><td style="color:var(--cyan)">$P_{\text{basis}}$</td><td>Base price</td><td>Automatically calculated from 3 server economy indicators (see Triple Anchor below)</td></tr>
+    <tr><td style="color:var(--green)">$v_{\text{mul}}$</td><td>Transaction multiplier</td><td>Based on how active server trading is (0.8 to 1.3)</td></tr>
+    <tr><td style="color:var(--gold)">$g_{\text{mul}}$</td><td>Inequality multiplier</td><td>From Gini Score — wealth gap measure (0.7 or 1.0)</td></tr>
+    <tr><td style="color:var(--ac)">$K$</td><td>Category multiplier</td><td>Fixed constant per purchase type (gacha, land, etc.)</td></tr>
   </table>
-  <div class="note-box"><b>Contoh:</b> Jika $P_{\text{basis}}$ = 50, transaksi ramai ($v$ = 1,1), kesenjangan rendah ($g$ = 1,0), dan beli Gacha Tunggal ($K$ = 0,5):<br>Harga = 50 × 1,1 × 1,0 × 0,5 = <b>27 koin</b></div>
+  <div class="note-box"><b>Example:</b> If $P_{\text{basis}}$ = 50, active trading ($v$ = 1.1), low inequality ($g$ = 1.0), and buying Single Gacha ($K$ = 0.5):<br>Price = 50 × 1.1 × 1.0 × 0.5 = <b>27 coins</b></div>
 </div>
 
 <div class="cd">
-  <div class="sec-hd"><span class="sec-title">TRIPLE ANCHOR</span><span class="pill c">3 INDIKATOR</span></div>
-  <p class="fn"><b>Kenapa perlu Triple Anchor?</b> Kalau harga cuma berdasarkan 1 indikator, gampang dimanipulasi. Misalnya kalau cuma ikut rata-rata saldo, 1 Sultan bisa bikin harga naik gila-gilaan. Makanya sistem pakai 3 indikator dan pilih <b>yang terbesar</b>:</p>
+  <div class="sec-hd"><span class="sec-title">TRIPLE ANCHOR</span><span class="pill c">3 INDICATORS</span></div>
+  <p class="fn"><b>Why use Triple Anchor?</b> If prices only depended on 1 indicator, it would be easy to manipulate. For example, relying only on average balance allows 1 rich player to spike prices sky-high. So the system uses 3 indicators and picks <b>the highest</b>:</p>
   <div class="fm">$$P_{\text{basis}} = \max(\text{cA}_1,\;\text{cA}_2,\;\text{cA}_3)$$</div>
   <table class="ptbl-math">
-    <tr><th>Anchor</th><th>Rumus</th><th>Kenapa Ini Dipilih?</th></tr>
-    <tr><td style="color:var(--cyan)">cA₁</td><td>Koin/jam</td><td>Berapa koin yang didapat pemain per jam dari bunuh mob. Agar harga tidak lebih murah dari penghasilan per jam.</td></tr>
-    <tr><td style="color:var(--green)">cA₂</td><td>Median × 2%</td><td>2% dari saldo pemain "tengah". Agar pemain biasa tetap mampu beli.</td></tr>
-    <tr><td style="color:var(--gold)">cA₃</td><td>Rata-rata × 1%</td><td>1% dari rata-rata saldo semua pemain. Jaring pengaman jika Sultan mendominasi.</td></tr>
+    <tr><th>Anchor</th><th>Formula</th><th>Why This Is Used</th></tr>
+    <tr><td style="color:var(--cyan)">cA₁</td><td>Coins/hour</td><td>How many coins players earn per hour from killing mobs. Ensures prices aren't cheaper than hourly income.</td></tr>
+    <tr><td style="color:var(--green)">cA₂</td><td>Median × 2%</td><td>2% of the "middle" player's balance. Ensures average players can still afford items.</td></tr>
+    <tr><td style="color:var(--gold)">cA₃</td><td>Average × 1%</td><td>1% of the average balance across all players. Safety net if rich players dominate.</td></tr>
   </table>
-  <div class="note-box"><b>Contoh:</b> Pemain dapat 40 koin/jam (cA₁=40). Median saldo = 3.000, jadi cA₂ = 3.000 × 2% = 60. Rata-rata = 5.000, jadi cA₃ = 5.000 × 1% = 50.<br>$P_{\text{basis}}$ = terbesar dari (40, 60, 50) = <b>60 koin</b></div>
+  <div class="note-box"><b>Example:</b> Players earn 40 coins/hr (cA₁=40). Median balance = 3,000, so cA₂ = 3,000 × 2% = 60. Average = 5,000, so cA₃ = 5,000 × 1% = 50.<br>$P_{\text{basis}}$ = largest of (40, 60, 50) = <b>60 coins</b></div>
 </div>
 
 <div class="cd">
-  <div class="sec-hd"><span class="sec-title">VELOCITY (KECEPATAN UANG)</span><span class="pill y">PENGALI</span></div>
-  <p class="fn"><b>Kenapa ada pengali ini?</b> Bayangkan pasar tradisional. Kalau sedang rame pembeli, pedagang bisa naikkan harga sedikit. Kalau sepi, kasih diskon biar ada yang beli. Velocity bekerja sama persis:</p>
-  <div class="fm">$$v_{\text{mul}} = \text{antara } 0{,}8 \text{ sampai } 1{,}3$$</div>
+  <div class="sec-hd"><span class="sec-title">VELOCITY (MONEY CIRCULATION)</span><span class="pill y">MULTIPLIER</span></div>
+  <p class="fn"><b>Why this multiplier?</b> Think of a traditional market. When buyers are booming, merchants raise prices slightly. When quiet, they offer discounts to attract buyers. Velocity works the exact same way:</p>
+  <div class="fm">$$v_{\text{mul}} = \text{between } 0.8 \text{ and } 1.3$$</div>
   <table class="ptbl-math">
-    <tr><th>Kondisi Server</th><th>$v_{\text{mul}}$</th><th>Efek</th></tr>
-    <tr><td>Transaksi sangat sepi</td><td style="color:var(--green)">0,8</td><td>Diskon 20% (menarik pembeli)</td></tr>
-    <tr><td>Transaksi normal</td><td>1,0</td><td>Harga normal</td></tr>
-    <tr><td>Transaksi sangat ramai</td><td style="color:var(--red)">1,3</td><td>Markup 30% (rem inflasi)</td></tr>
-  </table>
-</div>
-
-<div class="cd">
-  <div class="sec-hd"><span class="sec-title">GINI (KESENJANGAN)</span><span class="pill y">PENGALI</span></div>
-  <p class="fn"><b>Kenapa ada pengali ini?</b> Jika 2-3 Sultan memegang 90% koin server, pemain biasa tidak mampu beli apa-apa. Gini Index mengukur seberapa timpang distribusi kekayaan (skala 0 sampai 1):</p>
-  <div class="fm">$$G = \frac{\text{total selisih saldo}}{2 \times N^2 \times \bar{B}}$$</div>
-  <table class="ptbl-math">
-    <tr><th>Skor Gini</th><th>$g_{\text{mul}}$</th><th>Artinya</th></tr>
-    <tr><td>$G \le 0{,}5$ (merata)</td><td>1,0</td><td>Harga normal, ekonomi sehat</td></tr>
-    <tr><td style="color:var(--red)">$G > 0{,}5$ (timpang)</td><td style="color:var(--green)">0,7</td><td>Diskon 30% otomatis agar warga miskin tetap bisa belanja</td></tr>
+    <tr><th>Server Condition</th><th>$v_{\text{mul}}$</th><th>Effect</th></tr>
+    <tr><td>Very quiet trading</td><td style="color:var(--green)">0.8</td><td>20% discount (attract buyers)</td></tr>
+    <tr><td>Normal trading</td><td>1.0</td><td>Normal price</td></tr>
+    <tr><td>Very active trading</td><td style="color:var(--red)">1.3</td><td>30% markup (curb inflation)</td></tr>
   </table>
 </div>
 
 <div class="cd">
-  <div class="sec-hd"><span class="sec-title">KOEFISIEN KATEGORI ($K$)</span></div>
-  <p class="fn"><b>Kenapa tiap jenis pembelian beda pengali?</b> Gacha tunggal sengaja dibuat murah (0,5×) agar pemain bisa coba-coba tanpa takut rugi. Lahan dibuat lebih mahal (4×) karena bernilai permanen. Gacha paket 10× di-diskon 10% dari harga 10 tarikan agar pemain terdorong beli sekaligus.</p>
+  <div class="sec-hd"><span class="sec-title">GINI (INEQUALITY)</span><span class="pill y">MULTIPLIER</span></div>
+  <p class="fn"><b>Why this multiplier?</b> If 2–3 rich players hold 90% of server coins, regular players can't afford anything. The Gini Index measures wealth inequality (scale 0 to 1):</p>
+  <div class="fm">$$G = \frac{\text{total balance differences}}{2 \times N^2 \times \bar{B}}$$</div>
   <table class="ptbl-math">
-    <tr><th>Jenis</th><th>$K$</th><th>Kenapa Angka Segitu?</th></tr>
-    <tr><td>Gacha 1×</td><td style="color:var(--green)">0,5</td><td>Murah = pemain berani coba. Setengah dari harga dasar.</td></tr>
-    <tr><td>Gacha 10×</td><td style="color:var(--green)">4,5</td><td>Seharusnya 5,0 (10 × 0,5), tapi didiskon 10% jadi 4,5.</td></tr>
-    <tr><td>Klaim Lahan</td><td style="color:var(--gold)">4,0</td><td>Mahal karena permanen — lahan tidak hilang.</td></tr>
+    <tr><th>Gini Score</th><th>$g_{\text{mul}}$</th><th>Meaning</th></tr>
+    <tr><td>$G \le 0.5$ (balanced)</td><td>1.0</td><td>Normal prices, healthy economy</td></tr>
+    <tr><td style="color:var(--red)">$G > 0.5$ (unequal)</td><td style="color:var(--green)">0.7</td><td>Automatic 30% discount so lower-balance players can still shop</td></tr>
   </table>
 </div>
 
-<div class="dv"><div class="dvl"></div><span class="dvt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>REGULASI PERTANAHAN</span><div class="dvl"></div></div>
+<div class="cd">
+  <div class="sec-hd"><span class="sec-title">CATEGORY COEFFICIENT ($K$)</span></div>
+  <p class="fn"><b>Why do purchase types have different multipliers?</b> Single gacha is intentionally cheap (0.5×) so players can try it without fear of loss. Land is more expensive (4×) because it has permanent value. The 10× gacha bundle is discounted 10% off 10 single pulls to encourage bulk pulls.</p>
+  <table class="ptbl-math">
+    <tr><th>Type</th><th>$K$</th><th>Why This Value?</th></tr>
+    <tr><td>Gacha 1×</td><td style="color:var(--green)">0.5</td><td>Cheap = players dare to try. Half of the base price.</td></tr>
+    <tr><td>Gacha 10×</td><td style="color:var(--green)">4.5</td><td>Normally 5.0 (10 × 0.5), discounted 10% to 4.5.</td></tr>
+    <tr><td>Land Claim</td><td style="color:var(--gold)">4.0</td><td>Expensive because it's permanent — land never disappears.</td></tr>
+  </table>
+</div>
+
+<div class="dv"><div class="dvl"></div><span class="dvt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>LAND REGULATIONS</span><div class="dvl"></div></div>
 
 <!-- ═══ III. LAND ═══ -->
 <div class="cd">
-  <div class="sec-hd"><span class="sec-title"><span class="section-num">III</span>HARGA LAHAN MIMI LAND</span><span class="pill g">PROGRESIF</span></div>
-  <p class="fn"><b>Kenapa lahan makin besar makin mahal per blok?</b> Kalau semua ukuran harganya sama per blok, pemain kaya bisa langsung klaim 100×100 dan monopoli area. Tarif per blok yang dinamis membuat lahan besar membutuhkan investasi nyata untuk mencegah hoarding.</p>
+  <div class="sec-hd"><span class="sec-title"><span class="section-num">III</span>MIMI LAND PRICING</span><span class="pill g">PROGRESSIVE</span></div>
+  <p class="fn"><b>Why does larger land cost more per block?</b> If all sizes cost the same per block, rich players could immediately claim 100×100 and monopolize areas. Dynamic per-block rates ensure large claims require real investment to prevent hoarding.</p>
   <div class="fm">$$P_{\text{land}} = A \times R$$</div>
-  <p class="fn">$A$ = luas area (panjang × lebar dalam blok²). $R$ = tarif per blok² yang ditentukan secara dinamis berdasarkan tier ukuran lahan dan basis ekonomi server ($P_{\text{basis}}$):</p>
+  <p class="fn">$A$ = area (length × width in blocks²). $R$ = rate per block² dynamically determined by land size tier and server economic basis ($P_{\text{basis}}$):</p>
   <table class="ptbl-math">
-    <tr><th>Ukuran Lahan</th><th>Batas Bawah Tarif ($R_{\text{min}}$)</th><th>Rumus Tarif Dinamis ($R$)</th></tr>
-    <tr><td>≤ 225 blok² (Small: 15×15)</td><td>0,15 koin/blok²</td><td>$\max(0{,}15,\; P_{\text{basis}} \times 0{,}0025)$</td></tr>
-    <tr><td>226–900 (Medium: 30×30)</td><td>0,25 koin/blok²</td><td>$\max(0{,}25,\; P_{\text{basis}} \times 0{,}0028)$</td></tr>
-    <tr><td>901–2500 (Large: 50×50)</td><td>0,35 koin/blok²</td><td>$\max(0{,}35,\; P_{\text{basis}} \times 0{,}0030)$</td></tr>
-    <tr><td>> 2500 blok² (Mega)</td><td style="color:var(--red)">0,45 koin/blok²</td><td>$\max(0{,}45,\; P_{\text{basis}} \times 0{,}0033)$</td></tr>
+    <tr><th>Land Size</th><th>Minimum Rate Floor ($R_{\text{min}}$)</th><th>Dynamic Rate Formula ($R$)</th></tr>
+    <tr><td>≤ 225 blocks² (Small: 15×15)</td><td>0.15 coins/block²</td><td>$\max(0.15,\; P_{\text{basis}} \times 0.0025)$</td></tr>
+    <tr><td>226–900 (Medium: 30×30)</td><td>0.25 coins/block²</td><td>$\max(0.25,\; P_{\text{basis}} \times 0.0028)$</td></tr>
+    <tr><td>901–2500 (Large: 50×50)</td><td>0.35 coins/block²</td><td>$\max(0.35,\; P_{\text{basis}} \times 0.0030)$</td></tr>
+    <tr><td>> 2500 blocks² (Mega)</td><td style="color:var(--red)">0.45 coins/block²</td><td>$\max(0.45,\; P_{\text{basis}} \times 0.0033)$</td></tr>
   </table>
-  <div class="note-box"><b>Contoh:</b> Klaim area 20×20 ($A=400$, masuk tier Medium), $P_{\text{basis}}$ = 250:<br>
-    Tarif per blok² ($R$) = $250 \times 0{,}0028 = 0{,}70$ koin/blok².<br>
-    Harga Lahan = $400 \times 0{,}70$ = <b>280 koin</b>. *(Diskon 50% jika rumah pertama = 140 koin)*
+  <div class="note-box"><b>Example:</b> Claiming a 20×20 area ($A=400$, Medium tier), $P_{\text{basis}}$ = 250:<br>
+    Rate per block² ($R$) = $250 \times 0.0028 = 0.70$ coins/block².<br>
+    Land Price = $400 \times 0.70$ = <b>280 coins</b>. *(50% discount for first home = 140 coins)*
   </div>
 </div>
 
 <div class="cd">
-  <div class="sec-hd"><span class="sec-title">ATURAN UNCLAIM & ANTI SHORT-SELLING</span><span class="pill r">ANTI-ARBITRASE</span></div>
-  <p class="fn"><b>Kenapa unclaim dipotong 30% depresiasi?</b> Mencegah pemain membeli lahan mahal untuk menyembunyikan uang dari Wealth Tax lalu menjualnya kembali (*brankas koin*), atau memanfaatkan arbitrase kenaikan harga pasar.</p>
-  <div class="fm">$$\text{Refund} = \min(P_{\text{pasar}},\, P_{\text{beli}}) \times 0{,}70 - \text{PPN}$$</div>
+  <div class="sec-hd"><span class="sec-title">UNCLAIM RULES &amp; ANTI SHORT-SELLING</span><span class="pill r">ANTI-ARBITRAGE</span></div>
+  <p class="fn"><b>Why is unclaiming subject to 30% depreciation?</b> Prevents players from buying expensive land to hide coins from Wealth Tax and then selling it back (*coin vaulting*), or exploiting market price increases for arbitrage.</p>
+  <div class="fm">$$\text{Refund} = \min(P_{\text{market}},\, P_{\text{buy}}) \times 0.70 - \text{Tax}$$</div>
   <table class="ptbl-math">
-    <tr><th>Ketentuan</th><th>Aturan</th><th>Tujuan</th></tr>
-    <tr><td>Maksimal Refund</td><td style="color:var(--red)">Maks. 70% dari Harga Beli</td><td>Potongan depresiasi likuidasi 30%</td></tr>
-    <tr><td>Beli dengan Gem</td><td style="color:var(--cyan)">Refund = 0 Koin</td><td>Anti-pencucian uang (Gem ke Koin)</td></tr>
-    <tr><td>Transfer Owner</td><td style="color:var(--gold)">Cooldown 7 Hari</td><td>Mencegah flip kilat diskon rumah pertama</td></tr>
+    <tr><th>Rule</th><th>Policy</th><th>Purpose</th></tr>
+    <tr><td>Maximum Refund</td><td style="color:var(--red)">Max. 70% of Purchase Price</td><td>30% liquidation depreciation fee</td></tr>
+    <tr><td>Bought with Gems</td><td style="color:var(--cyan)">Refund = 0 Coins</td><td>Anti-money laundering (Gems to Coins)</td></tr>
+    <tr><td>Owner Transfer</td><td style="color:var(--gold)">7-Day Cooldown</td><td>Prevents quick flipping of first-home discount</td></tr>
   </table>
 </div>
 
-<div class="dv"><div class="dvl"></div><span class="dvt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12l4 6-10 13L2 9Z"/></svg>GACHA & PITY</span><div class="dvl"></div></div>
+<div class="dv"><div class="dvl"></div><span class="dvt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12l4 6-10 13L2 9Z"/></svg>GACHA &amp; PITY</span><div class="dvl"></div></div>
 
 <!-- ═══ IV. GACHA ═══ -->
 <div class="cd">
-  <div class="sec-hd"><span class="sec-title"><span class="section-num">IV</span>PROBABILITAS GACHA</span><span class="pill y">BOBOT</span></div>
-  <p class="fn"><b>Cara kerja:</b> Setiap item punya "bobot" (angka berat). Semakin besar bobotnya, semakin sering keluar. Sistem melempar dadu, lalu melihat item mana yang "terpilih" berdasarkan bobot. <b>Kenapa Legendary sangat kecil?</b> Agar item langka tetap berharga di ekonomi server — kalau semua dapat Legendary, nilainya jatuh.</p>
-  <p class="fn"><b>Gacha Partikel</b> (efek visual):</p>
+  <div class="sec-hd"><span class="sec-title"><span class="section-num">IV</span>GACHA PROBABILITIES</span><span class="pill y">WEIGHTS</span></div>
+  <p class="fn"><b>How it works:</b> Every item has a "weight". The higher the weight, the more frequently it drops. The system rolls a weighted random number to select an item. <b>Why is Legendary so rare?</b> To keep rare items valuable in the server economy — if everyone gets Legendary, its value crashes.</p>
+  <p class="fn"><b>Particle Gacha</b> (visual effects):</p>
   <table class="ptbl-math">
-    <tr><th>Rarity</th><th>Bobot</th><th>Peluang</th></tr>
+    <tr><th>Rarity</th><th>Weight</th><th>Chance</th></tr>
     <tr><td style="color:#9ca3af">Common</td><td>55</td><td>55%</td></tr>
     <tr><td style="color:var(--green)">Uncommon</td><td>25</td><td>25%</td></tr>
     <tr><td style="color:#3b82f6">Rare</td><td>13</td><td>13%</td></tr>
     <tr><td style="color:var(--ac)">Epic</td><td>6</td><td>6%</td></tr>
     <tr><td style="color:var(--gold)">Legendary</td><td>1</td><td>1%</td></tr>
   </table>
-  <p class="fn"><b>Gacha Equipment</b> (senjata/armor) — Legendary jauh lebih langka:</p>
+  <p class="fn"><b>Equipment Gacha</b> (weapons/armor) — Legendary is much rarer:</p>
   <table class="ptbl-math">
-    <tr><th>Rarity</th><th>Bobot</th><th>Peluang</th></tr>
-    <tr><td style="color:#9ca3af">Common</td><td>50</td><td>≈58,1%</td></tr>
-    <tr><td style="color:var(--green)">Uncommon</td><td>30</td><td>≈34,9%</td></tr>
-    <tr><td style="color:#3b82f6">Rare</td><td>5</td><td>≈5,8%</td></tr>
-    <tr><td style="color:var(--ac)">Epic</td><td>1,0</td><td>≈1,2%</td></tr>
-    <tr><td style="color:var(--gold)">Legendary</td><td>0,08</td><td>≈0,09%</td></tr>
+    <tr><th>Rarity</th><th>Weight</th><th>Chance</th></tr>
+    <tr><td style="color:#9ca3af">Common</td><td>50</td><td>≈58.1%</td></tr>
+    <tr><td style="color:var(--green)">Uncommon</td><td>30</td><td>≈34.9%</td></tr>
+    <tr><td style="color:#3b82f6">Rare</td><td>5</td><td>≈5.8%</td></tr>
+    <tr><td style="color:var(--ac)">Epic</td><td>1.0</td><td>≈1.2%</td></tr>
+    <tr><td style="color:var(--gold)">Legendary</td><td>0.08</td><td>≈0.09%</td></tr>
   </table>
 </div>
 
 <div class="cd">
-  <div class="sec-hd"><span class="sec-title">PITY (JAMINAN ANTI-SIAL)</span><span class="pill g">ANTI-SIAL</span></div>
-  <p class="fn"><b>Kenapa ada Pity?</b> Tanpa pity, pemain bisa tarik 500 kali tanpa dapat item bagus. Itu bikin frustrasi dan quit. Pity menjamin: "Kamu pasti dapat setelah sekian tarikan."</p>
+  <div class="sec-hd"><span class="sec-title">PITY (BAD-LUCK PROTECTION)</span><span class="pill g">GUARANTEED</span></div>
+  <p class="fn"><b>Why have Pity?</b> Without pity, a player could pull 500 times without getting a good item, causing frustration. Pity guarantees: "You will definitely get one after a set number of pulls."</p>
   <table class="ptbl-math">
-    <tr><th>Tipe</th><th>Jaminan</th><th>Penjelasan</th></tr>
-    <tr><td style="color:#3b82f6">Partikel Rare</td><td>300 tarikan</td><td>Setelah 300× tarik tanpa Rare, tarikan ke-301 dijamin Rare</td></tr>
-    <tr><td style="color:#3b82f6">Equipment Rare</td><td>30–80 tarikan</td><td>Batasnya dinamis. Rumus: 2000 ÷ harga per tarikan (minimal 30, maksimal 80)</td></tr>
-    <tr><td style="color:var(--gold)">Equipment Legendary</td><td>60–150 tarikan</td><td>Rumus: 5000 ÷ harga per tarikan (minimal 60, maksimal 150)</td></tr>
+    <tr><th>Type</th><th>Guarantee</th><th>Explanation</th></tr>
+    <tr><td style="color:#3b82f6">Rare Particle</td><td>300 pulls</td><td>After 300 pulls without a Rare, the 301st pull is guaranteed Rare</td></tr>
+    <tr><td style="color:#3b82f6">Rare Equipment</td><td>30–80 pulls</td><td>Dynamic threshold. Formula: 2000 ÷ price per pull (min 30, max 80)</td></tr>
+    <tr><td style="color:var(--gold)">Legendary Equipment</td><td>60–150 pulls</td><td>Formula: 5000 ÷ price per pull (min 60, max 150)</td></tr>
   </table>
-  <div class="note-box"><b>Contoh:</b> Harga gacha = 50 koin/tarikan.<br>Pity Rare = 2000 ÷ 50 = <b>40 tarikan</b> (dalam rentang 30–80, jadi valid).<br>Pity Legendary = 5000 ÷ 50 = <b>100 tarikan</b> (dalam rentang 60–150, jadi valid).<br>Artinya: kamu <b>pasti</b> dapat Legendary sebelum tarikan ke-100.</div>
+  <div class="note-box"><b>Example:</b> Gacha price = 50 coins/pull.<br>Rare Pity = 2000 ÷ 50 = <b>40 pulls</b> (within 30–80 range, valid).<br>Legendary Pity = 5000 ÷ 50 = <b>100 pulls</b> (within 60–150 range, valid).<br>Meaning: you are <b>guaranteed</b> a Legendary before your 100th pull.</div>
 </div>
 
-<div class="dv"><div class="dvl"></div><span class="dvt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>PERPAJAKAN</span><div class="dvl"></div></div>
+<div class="dv"><div class="dvl"></div><span class="dvt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>TAXATION</span><div class="dvl"></div></div>
 
 <!-- ═══ V. TAX ═══ -->
 <div class="cd">
-  <div class="sec-hd"><span class="sec-title"><span class="section-num">V</span>WEALTH TAX HARIAN</span><span class="pill r">PROGRESIF</span></div>
-  <p class="fn"><b>Kenapa ada pajak?</b> Tanpa pajak, koin hanya bertambah (dari farming) tapi tidak pernah berkurang. Akibatnya harga barang naik terus (inflasi). Pajak menyedot koin kelebihan lalu dibagikan kembali ke pemain miskin melalui Treasury.</p>
-  <p class="fn"><b>Cara hitung:</b> Pajak = Saldo × Tarif. Dipotong otomatis 1× per hari:</p>
+  <div class="sec-hd"><span class="sec-title"><span class="section-num">V</span>DAILY WEALTH TAX</span><span class="pill r">PROGRESSIVE</span></div>
+  <p class="fn"><b>Why tax wealth?</b> Without taxes, coins only enter (from farming) and never leave, causing prices to rise endlessly (inflation). Taxes drain excess coins and redistribute them to lower-balance players via the Treasury.</p>
+  <p class="fn"><b>Calculation:</b> Tax = Balance × Rate. Automatically deducted 1× per day:</p>
   <table class="ptbl-math">
-    <tr><th>Saldo Kamu</th><th>Tarif/Hari</th><th>Contoh Potongan</th></tr>
-    <tr><td style="color:var(--green)">< 5.000</td><td style="color:var(--green)">0% (BEBAS)</td><td>Rp 0 — pemain baru aman</td></tr>
-    <tr><td>5.000 – 19.999</td><td>1,0%</td><td>Saldo 10.000 → dipotong 100/hari</td></tr>
-    <tr><td>20.000 – 49.999</td><td>3,0%</td><td>Saldo 30.000 → dipotong 900/hari</td></tr>
-    <tr><td>50.000 – 99.999</td><td>6,0%</td><td>Saldo 80.000 → dipotong 4.800/hari</td></tr>
-    <tr><td style="color:var(--red)">100.000 – 499.999</td><td style="color:var(--red)">10,0%</td><td>Saldo 200.000 → dipotong 20.000/hari</td></tr>
-    <tr><td style="color:var(--red);font-weight:bold">≥ 500.000</td><td style="color:var(--red);font-weight:bold">15,0%</td><td>Saldo 1.000.000 → dipotong 150.000/hari</td></tr>
+    <tr><th>Your Balance</th><th>Rate/Day</th><th>Example Deduction</th></tr>
+    <tr><td style="color:var(--green)">< 5,000</td><td style="color:var(--green)">0% (EXEMPT)</td><td>0 — new players are safe</td></tr>
+    <tr><td>5,000 – 19,999</td><td>1.0%</td><td>Balance 10,000 → 100/day</td></tr>
+    <tr><td>20,000 – 49,999</td><td>3.0%</td><td>Balance 30,000 → 900/day</td></tr>
+    <tr><td>50,000 – 99,999</td><td>6.0%</td><td>Balance 80,000 → 4,800/day</td></tr>
+    <tr><td style="color:var(--red)">100,000 – 499,999</td><td style="color:var(--red)">10.0%</td><td>Balance 200,000 → 20,000/day</td></tr>
+    <tr><td style="color:var(--red);font-weight:bold">≥ 500,000</td><td style="color:var(--red);font-weight:bold">15.0%</td><td>Balance 1,000,000 → 150,000/day</td></tr>
   </table>
-  <div class="benefit-box">Uang pajak tidak hilang — masuk ke Treasury dan otomatis dibagikan ke 50% pemain termiskin setiap hari.</div>
+  <div class="benefit-box">Taxed coins don't disappear — they go into the Treasury and are automatically distributed to the bottom 50% of players every day.</div>
 </div>
 
 <div class="cd">
-  <div class="sec-hd"><span class="sec-title">DEMURRAGE (DENDA MENIMBUN)</span><span class="pill" style="color:#c084fc;background:rgba(192,132,252,.08);border:1px solid rgba(192,132,252,.2)">ANTI-HOARD</span></div>
-  <p class="fn"><b>Kenapa ada demurrage?</b> Pajak kekayaan saja tidak cukup. Ada Sultan yang saldo 100.000 tapi tidak pernah belanja — uangnya "mati" dan tidak ikut memutar ekonomi. Demurrage adalah hukuman tambahan khusus untuk mereka. Terinspirasi dari teori ekonom Silvio Gesell (1916).</p>
-  <p class="fn"><b>Syarat kena demurrage:</b> Saldo > 50.000 DAN tidak melakukan transaksi apapun selama 7+ hari.</p>
+  <div class="sec-hd"><span class="sec-title">DEMURRAGE (HOARDING PENALTY)</span><span class="pill" style="color:#c084fc;background:rgba(192,132,252,.08);border:1px solid rgba(192,132,252,.2)">ANTI-HOARD</span></div>
+  <p class="fn"><b>Why demurrage?</b> Wealth tax alone isn't enough. Some rich players hold 100,000+ coins without ever spending — their money sits idle and doesn't circulate. Demurrage specifically targets inactive hoarded wealth, inspired by economist Silvio Gesell (1916).</p>
+  <p class="fn"><b>Condition:</b> Balance > 50,000 AND no transactions for 7+ days.</p>
   <table class="ptbl-math">
-    <tr><th>Hari Tanpa Transaksi</th><th>Potongan/Hari</th><th>Contoh (saldo 80.000)</th></tr>
-    <tr><td style="color:var(--green)">< 7 hari</td><td style="color:var(--green)">0% (aman)</td><td>Tidak kena</td></tr>
-    <tr><td>7 – 13 hari</td><td>1%</td><td>800 koin/hari</td></tr>
-    <tr><td style="color:var(--red)">≥ 14 hari</td><td style="color:var(--red)">2%</td><td>1.600 koin/hari</td></tr>
+    <tr><th>Days Without Transaction</th><th>Deduction/Day</th><th>Example (80,000 balance)</th></tr>
+    <tr><td style="color:var(--green)">< 7 days</td><td style="color:var(--green)">0% (safe)</td><td>Exempt</td></tr>
+    <tr><td>7 – 13 days</td><td>1%</td><td>800 coins/day</td></tr>
+    <tr><td style="color:var(--red)">≥ 14 days</td><td style="color:var(--red)">2%</td><td>1,600 coins/day</td></tr>
   </table>
-  <div class="warn-box"><b>Cara menghindari:</b> Lakukan transaksi senilai minimal <b>100 koin</b> (gacha 1×, beli di toko, transfer ≥ 100 koin, dll.) dan hitungan hari langsung reset ke 0. Transfer kecil di bawah 100 koin <b>tidak menghitung</b>.</div>
+  <div class="warn-box"><b>How to avoid:</b> Make a transaction worth at least <b>100 coins</b> (1× gacha, store purchase, transfer ≥ 100 coins, etc.) and the day counter resets to 0. Small transfers under 100 coins <b>do not count</b>.</div>
 </div>
 
 <div class="cd">
-  <div class="sec-hd"><span class="sec-title">SUBSIDI PENDAPATAN</span><span class="pill g">EARNED INCOME</span></div>
-  <p class="fn">Pemain dengan saldo rendah otomatis mendapat bonus dari Treasury saat bermain aktif:</p>
-  <div class="fm">$$\text{Eligible jika:}\quad B_i < 5.000 \;\wedge\; T > 100$$</div>
+  <div class="sec-hd"><span class="sec-title">INCOME SUBSIDY</span><span class="pill g">EARNED INCOME</span></div>
+  <p class="fn">Low-balance players automatically receive bonuses from the Treasury while playing actively:</p>
+  <div class="fm">$$\text{Eligible if:}\quad B_i < 5{,}000 \;\wedge\; T > 100$$</div>
   <table class="ptbl-math">
-    <tr><th>Aktivitas</th><th>Bonus</th><th>Sumber Dana</th></tr>
-    <tr><td>Membunuh monster</td><td style="color:var(--green)">+2 koin/kill</td><td>Treasury</td></tr>
-    <tr><td>Menyelesaikan quest</td><td style="color:var(--green)">+20% reward</td><td>Treasury</td></tr>
+    <tr><th>Activity</th><th>Bonus</th><th>Funding Source</th></tr>
+    <tr><td>Killing monsters</td><td style="color:var(--green)">+2 coins/kill</td><td>Treasury</td></tr>
+    <tr><td>Completing quests</td><td style="color:var(--green)">+20% reward</td><td>Treasury</td></tr>
   </table>
-  <div class="benefit-box">Bukan bantuan cuma-cuma — subsidi hanya diberikan saat pemain bermain aktif. Semakin rajin, semakin besar bonus.</div>
+  <div class="benefit-box">Not a free handout — subsidies are only granted when players play actively. The more active you are, the bigger the bonus.</div>
 </div>
 
-<div class="dv"><div class="dvl"></div><span class="dvt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4v16h16"/><path d="M4 14l4-4 4 2 4-6 4 4"/></svg>STIMULUS & KESEJAHTERAAN</span><div class="dvl"></div></div>
+<div class="dv"><div class="dvl"></div><span class="dvt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4v16h16"/><path d="M4 14l4-4 4 2 4-6 4 4"/></svg>STIMULUS &amp; WELFARE</span><div class="dvl"></div></div>
 
 <!-- ═══ VI. STIMULUS ═══ -->
 <div class="cd">
-  <div class="sec-hd"><span class="sec-title"><span class="section-num">VI</span>UBI PEMAIN BARU</span><span class="pill g">7 HARI</span></div>
-  <div class="fm">$$\text{UBI}(t_{\text{join}}) = \begin{cases} +100\;\text{koin/login} & t_{\text{join}} \le 7\;\text{hari} \\ 0 & t_{\text{join}} > 7\;\text{hari} \end{cases}$$</div>
-  <div class="benefit-box">Modal awal agar pemain baru bisa langsung ikut gacha atau klaim lahan tanpa menunggu berhari-hari. Terinspirasi riset Banerjee-Duflo (Nobel Ekonomi 2019).</div>
+  <div class="sec-hd"><span class="sec-title"><span class="section-num">VI</span>NEW PLAYER UBI</span><span class="pill g">7 DAYS</span></div>
+  <div class="fm">$$\text{UBI}(t_{\text{join}}) = \begin{cases} +100\;\text{coins/login} & t_{\text{join}} \le 7\;\text{days} \\ 0 & t_{\text{join}} > 7\;\text{days} \end{cases}$$</div>
+  <div class="benefit-box">Starting capital so new players can immediately try gacha or claim land without waiting days. Inspired by Banerjee–Duflo research (2019 Economics Nobel).</div>
 </div>
 
 <div class="cd">
-  <div class="sec-hd"><span class="sec-title">DETEKTOR STAGFLASI</span><span class="pill r">OTOMATIS</span></div>
-  <p class="fn">Tiga kondisi harus terpenuhi <b>bersamaan</b> untuk mengaktifkan Stimulus Week:</p>
-  <div class="fm">$$\begin{aligned} &\text{1. Inflasi: } \Delta M_s > 5\% \\ &\text{2. Pasar lesu: } U > 40\% \\ &\text{3. Pemain: } N \ge 10 \end{aligned}$$</div>
-  <p class="fn">Jika <b>ketiga syarat</b> terpenuhi bersamaan → <b>Stimulus Week aktif 7 hari</b>.</p>
+  <div class="sec-hd"><span class="sec-title">STAGFLATION DETECTOR</span><span class="pill r">AUTOMATIC</span></div>
+  <p class="fn">Three conditions must be met <b>simultaneously</b> to trigger Stimulus Week:</p>
+  <div class="fm">$$\begin{aligned} &\text{1. Inflation: } \Delta M_s > 5\% \\ &\text{2. Sluggish market: } U > 40\% \\ &\text{3. Players: } N \ge 10 \end{aligned}$$</div>
+  <p class="fn">If <b>all three conditions</b> are met simultaneously → <b>Stimulus Week activates for 7 days</b>.</p>
   <table class="ptbl-math">
-    <tr><th>Efek Stimulus Week (7 Hari)</th><th>Nilai</th></tr>
-    <tr><td>Hadiah Quest</td><td style="color:var(--green)">Reward × 2 (double)</td></tr>
-    <tr><td>Bonus Kill Monster</td><td style="color:var(--green)">Normal + 2 koin</td></tr>
-    <tr><td>UBI Pemain Baru</td><td style="color:var(--green)">100 + 50 = 150 koin/hari</td></tr>
+    <tr><th>Stimulus Week Effect (7 Days)</th><th>Value</th></tr>
+    <tr><td>Quest Rewards</td><td style="color:var(--green)">Reward × 2 (double)</td></tr>
+    <tr><td>Monster Kill Bonus</td><td style="color:var(--green)">Normal + 2 coins</td></tr>
+    <tr><td>New Player UBI</td><td style="color:var(--green)">100 + 50 = 150 coins/day</td></tr>
   </table>
-  <div class="note-box">Cooldown 14 hari setelah Stimulus berakhir sebelum bisa aktif lagi — mencegah stimulus permanen yang justru memperburuk inflasi.</div>
+  <div class="note-box">14-day cooldown after Stimulus ends before it can trigger again — prevents permanent stimulus that would worsen inflation.</div>
 </div>
 
-<div class="dv"><div class="dvl"></div><span class="dvt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="M12 6v6l4 2"/></svg>ALUR SIRKULASI</span><div class="dvl"></div></div>
+<div class="dv"><div class="dvl"></div><span class="dvt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="M12 6v6l4 2"/></svg>CIRCULATION FLOW</span><div class="dvl"></div></div>
 
 <!-- ═══ VII. FLOW ═══ -->
 <div class="cd">
-  <div class="sec-hd"><span class="sec-title"><span class="section-num">VII</span>SIRKULASI UANG SERVER</span></div>
-  <div class="fm">$$\begin{aligned} &\text{Sumber (masuk)} \\ &\quad\text{Kill + Quest + UBI + Subsidi} \\ &\quad\quad\downarrow \\ &\text{Saldo Pemain} \\ &\quad\quad\downarrow \\ &\text{Penyedot (keluar)} \\ &\quad\text{Gacha + Lahan + Pajak + Demurrage} \end{aligned}$$</div>
-  <div class="fm">$$\text{Pajak + Demurrage} \to \text{Treasury} \to \text{Redistribusi}$$</div>
-  <div class="benefit-box">Treasury otomatis mendistribusikan koin ke 50% pemain termiskin dengan bobot terbalik — semakin miskin, semakin besar porsi bantuan. Cadangan minimum 10% selalu ditahan sebagai dana darurat.</div>
+  <div class="sec-hd"><span class="sec-title"><span class="section-num">VII</span>SERVER MONEY CIRCULATION</span></div>
+  <div class="fm">$$\begin{aligned} &\text{Sources (inflow)} \\ &\quad\text{Kills + Quests + UBI + Subsidies} \\ &\quad\quad\downarrow \\ &\text{Player Balance} \\ &\quad\quad\downarrow \\ &\text{Sinks (outflow)} \\ &\quad\text{Gacha + Land + Tax + Demurrage} \end{aligned}$$</div>
+  <div class="fm">$$\text{Tax + Demurrage} \to \text{Treasury} \to \text{Redistribution}$$</div>
+  <div class="benefit-box">The Treasury automatically distributes coins to the bottom 50% of players with inverse weighting — the poorer the player, the larger the share. A minimum 10% reserve is always kept as an emergency fund.</div>
 </div>
 
 <!-- ═══ FOOTER ═══ -->
 <div class="ft" style="margin-top:1.5rem">
-  <span class="up">Diterbitkan oleh Otoritas Moneter Laughtale Central Bank</span>
+  <span class="up">Published by Laughtale Central Bank Monetary Authority</span>
 </div>
 <div class="nav-links">
   <a href="economy.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>Economy Dashboard</a>
-  <a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>Beranda</a>
-  <a href="dokumentasi.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg>Dokumentasi</a>
+  <a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>Home</a>
+  <a href="dokumentasi.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg>Documentation</a>
 </div>
 
 </div>

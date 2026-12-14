@@ -5,10 +5,10 @@
   const el = document.getElementById('hero-typewriter');
   if (!el) return;
   const lines = [
-    'Survival Minecraft Bedrock paling kompetitif di Indonesia.',
-    'Gratis. Fair. Tanpa pay-to-win.',
-    'Economy system, 14+ fitur eksklusif, event mingguan.',
-    'Bergabung dengan komunitas aktif kami!'
+    'The most competitive Minecraft Bedrock Survival server in Indonesia.',
+    'Free. Fair. No pay-to-win.',
+    'Economy system, 14+ exclusive features, weekly events.',
+    'Join our active community!'
   ];
   let lineIdx = 0, charIdx = 0, isDeleting = false;
   const PAUSE_END = 2200, PAUSE_DELETE = 800, SPEED_TYPE = 38, SPEED_DEL = 18;

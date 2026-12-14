@@ -80,14 +80,14 @@ window.addEventListener('scroll', () => {
     const ip = 'laughtale.my.id:19214';
     const btn = document.getElementById('hero-ip-copy-btn');
     navigator.clipboard.writeText(ip).then(() => {
-      showToast('✓ IP berhasil disalin!');
+      showToast('✓ IP copied!');
       if (btn) {
         btn.classList.add('copied');
         btn.querySelector('svg').outerHTML = '';
-        btn.innerHTML = '✓ DISALIN';
+        btn.innerHTML = '✓ COPIED';
         setTimeout(() => {
           btn.classList.remove('copied');
-          btn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>SALIN';
+          btn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>COPY';
         }, 2000);
       }
     }).catch(() => {
@@ -97,7 +97,7 @@ window.addEventListener('scroll', () => {
       document.body.appendChild(ta); ta.select();
       document.execCommand('copy');
       document.body.removeChild(ta);
-      showToast('✓ IP berhasil disalin!');
+      showToast('✓ IP copied!');
     });
   }
 
@@ -121,8 +121,8 @@ window.addEventListener('scroll', () => {
     if (realItems.length === 0 && !empty) {
       grid.innerHTML = `<div class="shop-empty">
         <div class="shop-empty-icon">🛒</div>
-        <h3>BELUM ADA PRODUK</h3>
-        <p>Belum ada item di kategori ini. Coba cek kategori lain!</p>
+        <h3>NO PRODUCTS YET</h3>
+        <p>No items in this category yet. Check other categories!</p>
       </div>`;
     }
   });

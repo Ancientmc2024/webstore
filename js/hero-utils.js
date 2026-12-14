@@ -5,15 +5,15 @@
 
 /* ── Hero Date/Time ── */
 (function updateHeroDate() {
-  var hari = ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
-  var bulan = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+  var hari = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  var bulan = ['January','February','March','April','May','June','July','August','September','October','November','December'];
   function pad(n) { return n < 10 ? '0' + n : n; }
   function render() {
     var d = new Date();
     var dateEl = document.getElementById('hero-date-text');
     var timeEl = document.getElementById('hero-time-text');
-    if (dateEl) dateEl.textContent = hari[d.getDay()] + ', ' + pad(d.getDate()) + ' ' + bulan[d.getMonth()] + ' ' + d.getFullYear();
-    if (timeEl) timeEl.textContent = pad(d.getHours()) + '.' + pad(d.getMinutes()) + ' WIB';
+    if (dateEl) dateEl.textContent = hari[d.getDay()] + ', ' + bulan[d.getMonth()] + ' ' + pad(d.getDate()) + ', ' + d.getFullYear();
+    if (timeEl) timeEl.textContent = pad(d.getHours()) + ':' + pad(d.getMinutes()) + ' WIB';
   }
   render();
   setInterval(render, 30000);
@@ -36,10 +36,10 @@ function heroDirectConnect() {
       var ip = HOST + ':' + PORT;
       if (navigator.clipboard) {
         navigator.clipboard.writeText(ip).then(function() {
-          showConnectHint('IP disalin! Buka Minecraft > Bermain > Server > Tambah Server', 'success');
+          showConnectHint('IP copied! Open Minecraft > Play > Servers > Add Server', 'success');
         });
       } else {
-        showConnectHint('Buka Minecraft > Bermain > Server > Tambah Server > masukkan ' + ip, 'info');
+        showConnectHint('Open Minecraft > Play > Servers > Add Server > enter ' + ip, 'info');
       }
     }
   }, 1500);
@@ -49,7 +49,7 @@ function heroDirectConnect() {
     btn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg> CONNECTING...';
     setTimeout(function() {
       btn.classList.remove('connecting');
-      btn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg> CONNECT KE SERVER';
+      btn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg> CONNECT TO SERVER';
     }, 2500);
   }
 }

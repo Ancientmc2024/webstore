@@ -13,10 +13,10 @@
   function timeAgo(dateStr) {
     if (!dateStr) return '-';
     const diff = Math.floor((Date.now() - new Date(dateStr).getTime()) / 1000);
-    if (diff < 60)    return `${diff}d`;
+    if (diff < 60)    return `${diff}s`;
     if (diff < 3600)  return `${Math.floor(diff/60)}m`;
-    if (diff < 86400) return `${Math.floor(diff/3600)}j`;
-    return `${Math.floor(diff/86400)}h`;
+    if (diff < 86400) return `${Math.floor(diff/3600)}h`;
+    return `${Math.floor(diff/86400)}d`;
   }
 
   // Nominal lengkap tanpa singkatan, format: Rp1.500.000
@@ -37,7 +37,7 @@
   }
 
   function statusBadge(status) {
-    if (status === 'selesai') return '<span class="of-badge of-badge--selesai">selesai</span>';
+    if (status === 'selesai') return '<span class="of-badge of-badge--selesai">completed</span>';
     if (status === 'pending') return '<span class="of-badge of-badge--pending">pending</span>';
     return `<span class="of-badge">${status}</span>`;
   }
@@ -45,7 +45,7 @@
   async function fetchOrders() {
     const url = `${SUPABASE_URL}/rest/v1/orders?or=(status.eq.selesai,status.eq.pending)&order=created_at.desc&limit=${LIMIT}&select=id,username,item_name,qty,total_price,status,created_at,completed_at`;
     const res = await fetch(url, { headers: HEADERS });
-    if (!res.ok) throw new Error('Gagal fetch orders');
+    if (!res.ok) throw new Error('Failed to fetch orders');
     return res.json();
   }
 
@@ -96,7 +96,7 @@
       return;
     }
     if (empty) empty.style.display = 'none';
-    if (counter) counter.textContent = `${orders.length} transaksi`;
+    if (counter) counter.textContent = `${orders.length} transactions`;
     const newIds = new Set(orders.map(o => o.id));
     tbody.innerHTML = '';
     orders.forEach(order => {
@@ -130,7 +130,7 @@
     } catch (err) {
       console.warn('[order-feed] Gagal load:', err.message);
       const empty = document.getElementById('of-empty');
-      if (empty) { empty.style.display = 'block'; empty.textContent = 'Gagal memuat data. Coba refresh.'; }
+      if (empty) { empty.style.display = 'block'; empty.textContent = 'Failed to load data. Try refreshing.'; }
       if (tbody) tbody.innerHTML = '';
     }
   }

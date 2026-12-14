@@ -4,7 +4,7 @@
   function esc(s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML }
   function fmtN(n) { n = n || 0; if (n !== 0 && Math.abs(n) < 1) return n.toFixed(4); if (Number.isInteger(n) || Math.abs(n) >= 1000) return Math.round(n).toLocaleString('id-ID'); return n.toFixed(2) }
   function fmt(n) { return (n || 0).toLocaleString('id-ID') }
-  function timeAgo(ts) { if (!ts) return '?'; var s = Math.floor((Date.now() - ts) / 1000); if (s < 60) return s + 's lalu'; if (s < 3600) return Math.floor(s / 60) + 'm lalu'; if (s < 86400) return Math.floor(s / 3600) + 'j lalu'; return Math.floor(s / 86400) + 'h lalu' }
+  function timeAgo(ts) { if (!ts) return '?'; var s = Math.floor((Date.now() - ts) / 1000); if (s < 60) return s + 's ago'; if (s < 3600) return Math.floor(s / 60) + 'm ago'; if (s < 86400) return Math.floor(s / 3600) + 'h ago'; return Math.floor(s / 86400) + 'd ago' }
   function setText(id, t) { var el = $(id); if (el) el.textContent = t }
 
   var _data = null, _activeTab = 'bank', _activeMod = 'analytics';
@@ -161,7 +161,7 @@
     if (!s || !s.coin) return;
     var c = s.coin, g = s.gem;
 
-    setText('kpi-n', s.n); setText('kpi-n-sub', 'dari p_reg');
+    setText('kpi-n', s.n); setText('kpi-n-sub', 'registered');
     setText('kpi-coin', fmtN(c.total)); setText('kpi-coin-sub', 'avg: ' + fmtN(c.avg) + ' / player');
     setText('kpi-gem', fmtN(g.total)); setText('kpi-gem-sub', 'avg: ' + fmtN(g.avg) + ' / player');
     setText('kpi-median', fmtN(c.median)); setText('kpi-median-sub', 'P25: ' + fmtN(c.p25) + ' | P75: ' + fmtN(c.p75));
@@ -209,10 +209,10 @@
     var pct4 = (sum4 / Math.max(1, c.total)) * 100;
 
     var classes = [
-      { name: 'Kelas Bawah', players: q1_n, range: fmtN(c.min) + ' — ' + fmtN(c.p25), pct: pct1, color: '#64748b', coins: sum1 },
+      { name: 'Lower Class', players: q1_n, range: fmtN(c.min) + ' — ' + fmtN(c.p25), pct: pct1, color: '#64748b', coins: sum1 },
       { name: 'Semenjana (Mid-Low)', players: q2_n, range: fmtN(c.p25 + 1) + ' — ' + fmtN(c.median), pct: pct2, color: '#60a5fa', coins: sum2 },
       { name: 'Mampu (Mid-High)', players: q3_n, range: fmtN(c.median + 1) + ' — ' + fmtN(c.p75), pct: pct3, color: '#fbbf24', coins: sum3 },
-      { name: 'Kelas Atas (Top)', players: q4_n, range: fmtN(c.p75 + 1) + ' — ' + fmtN(c.max), pct: pct4, color: '#f87171', coins: sum4 }
+      { name: 'Upper Class (Top)', players: q4_n, range: fmtN(c.p75 + 1) + ' — ' + fmtN(c.max), pct: pct4, color: '#f87171', coins: sum4 }
     ];
 
     var total = classes.reduce(function (a, b) { return a + b.pct }, 0) || 1;
@@ -254,7 +254,7 @@
                 '<div class="wealth-class-supply-bar">' +
                   '<div class="wealth-class-supply-fill" style="width:' + cl.pct + '%;background:' + cl.color + '"></div>' +
                 '</div>' +
-                '<span style="font-size:.32rem;color:var(--mute)" title="Total koin di kelas ini">' + fmtN(Math.round(cl.coins)) + '</span>' +
+                '<span style="font-size:.32rem;color:var(--mute)" title="Total coins in this class">' + fmtN(Math.round(cl.coins)) + '</span>' +
               '</div>' +
               '</div>';
       }
@@ -264,7 +264,7 @@
     var det = $('wealth-detail');
     if (det) {
       var top1Pct = c.max > 0 && c.total > 0 ? Math.round(c.max / c.total * 100) : 0;
-      det.innerHTML = 'Coin terbanyak: ' + fmtN(c.max) + ' (' + top1Pct + '% supply). Terendah: ' + fmtN(c.min) + '. ' + (gini >= .5 ? '<span style="color:var(--red)">Ketimpangan tinggi.</span>' : gini >= .3 ? '<span style="color:var(--gold)">Ketimpangan sedang.</span>' : '<span style="color:var(--green)">Distribusi merata.</span>');
+      det.innerHTML = 'Highest coins: ' + fmtN(c.max) + ' (' + top1Pct + '% supply). Lowest: ' + fmtN(c.min) + '. ' + (gini >= .5 ? '<span style="color:var(--red)">High inequality.</span>' : gini >= .3 ? '<span style="color:var(--gold)">Moderate inequality.</span>' : '<span style="color:var(--green)">Balanced distribution.</span>');
     }
   }
 
@@ -346,14 +346,14 @@
     var annRate = Math.sign(dailyRate) * (Math.pow(1 + Math.abs(dailyRate) / 100, 365) - 1) * 100;
     var pill = $('inf-pill');
     if (pill) {
-      var lbl = dailyRate > 0.5 ? 'INFLASI' : dailyRate < -0.5 ? 'DEFLASI' : 'STABIL';
-      pill.textContent = lbl + ' (' + dailyRate.toFixed(2) + '%/hari)';
+      var lbl = dailyRate > 0.5 ? 'INFLATION' : dailyRate < -0.5 ? 'DEFLATION' : 'STABLE';
+      pill.textContent = lbl + ' (' + dailyRate.toFixed(2) + '%/day)';
       pill.className = 'pill ' + (Math.abs(dailyRate) <= 0.5 ? 'g' : Math.abs(dailyRate) <= 2 ? 'y' : 'r');
       var titleParts = [
-        rateLabel + ' rate · annualized: ' + (annRate >= 0 ? '+' : '') + annRate.toFixed(1) + '%/tahun',
-        'Observasi: ' + hoursObs.toFixed(1) + ' jam'
+        rateLabel + ' rate · annualized: ' + (annRate >= 0 ? '+' : '') + annRate.toFixed(1) + '%/year',
+        'Observation: ' + hoursObs.toFixed(1) + ' hours'
       ];
-      if (cpiRate !== null) titleParts.push('Supply growth (M2): ' + supplyGrowth.toFixed(2) + '%/hari');
+      if (cpiRate !== null) titleParts.push('Supply growth (M2): ' + supplyGrowth.toFixed(2) + '%/day');
       pill.title = titleParts.join('\n');
     }
     var rangeLabel = { day: '24j', week: '7h', month: '30h' }[_trendRange] || '24j';
@@ -361,8 +361,8 @@
     if (grid) {
       var wt = Math.abs(flow.wealth_tax || 0);
       var netLabel = hasFlow ? (cpiRate !== null ? 'CPI · akurat' : (cpiDegenerate ? 'M2 · CPI flat' : 'M2 · akurat')) : 'estimasi';
-      grid.innerHTML = mkStatCard('Coin Masuk', 'var(--green)', '+' + fmtN(injected), agg.snapshots + ' snap / ' + rangeLabel)
-        + mkStatCard('Coin Keluar', 'var(--red)', '-' + fmtN(sunk), agg.snapshots + ' snap / ' + rangeLabel)
+      grid.innerHTML = mkStatCard('Coins In', 'var(--green)', '+' + fmtN(injected), agg.snapshots + ' snap / ' + rangeLabel)
+        + mkStatCard('Coins Out', 'var(--red)', '-' + fmtN(sunk), agg.snapshots + ' snap / ' + rangeLabel)
         + mkStatCard('Net Flow', net >= 0 ? 'var(--gold)' : 'var(--red)', (net >= 0 ? '+' : '') + fmtN(net), netLabel)
         + mkStatCard('Wealth Tax', '#c084fc', wt > 0 ? '-' + fmtN(wt) : '0', 'total ' + rangeLabel);
     }
@@ -629,7 +629,7 @@
     if (basisEl) {
       var g = s.gem || {};
       var gemCoinRatio = (g.avg && avg) ? Math.round(avg / g.avg) : 100;
-      basisEl.innerHTML = 'Coin basis: ' + fmtN(Math.round(coinBasis)) + '/jam <span style="color:var(--cyan)">(' + coinAnchor + ')</span> | vMul: ' + vMul.toFixed(2) + ' | gMul: ' + gMul.toFixed(2) + ' | <span style="color:#c084fc">Gem: tetap</span> | 1 Gem ~ ' + fmtN(gemCoinRatio) + ' Coin';
+      basisEl.innerHTML = 'Coin basis: ' + fmtN(Math.round(coinBasis)) + '/hr <span style="color:var(--cyan)">(' + coinAnchor + ')</span> | vMul: ' + vMul.toFixed(2) + ' | gMul: ' + gMul.toFixed(2) + ' | <span style="color:#c084fc">Gem: fixed</span> | 1 Gem ~ ' + fmtN(gemCoinRatio) + ' Coins';
     }
     _lastPricing = { coinBasis: coinBasis, vMul: vMul, gMul: gMul, anchor: coinAnchor, gemRatio: gemCoinRatio, summary: s, calcC: calcC };
     renderFeatureGuide();
@@ -639,7 +639,7 @@
     var el = $('feature-guide'); if (!el || !_data || !_data.lb || !_data.lb.guide) return;
     var g = _data.lb.guide, cb = g.basis || 1;
     var pill = $('guide-price-pill');
-    if (pill) { pill.textContent = fmtN(Math.round(cb)) + '/JAM'; pill.className = 'pill g'; }
+    if (pill) { pill.textContent = fmtN(Math.round(cb)) + '/HR'; pill.className = 'pill g'; }
 
     var cards = [];
 
@@ -682,7 +682,7 @@
     }
     cards.push(buildCard('Mimi Land', 'var(--green)',
       section('Rate per Block²') + landRows +
-      section('Contoh Harga') + exRows +
+      section('Price Examples') + exRows +
       note('First Home diskon ' + (ld.firstHomeDiscPct||50) + '% (land pertama) · Gem diskon ' + (ld.gemDiscount||99) + '% · PPN ' + (ld.ppnPct||5) + '% (land ke-' + ((ld.ppnFreeLimit||3)+1) + '+) · Max ' + (ld.maxPerPlayer||5) + ' · Min ' + (ld.minArea||9) + ' blk²')
     ));
 
@@ -702,7 +702,7 @@
       }).join(' · ');
     }
     cards.push(buildCard('Gacha', '#c084fc',
-      section('Equipment (Koin)') +
+      section('Equipment (Coins)') +
       row('1× Pull', fmtN(gc.eq1 || 25), '~' + (cb>0?((gc.eq1 || 25)/cb).toFixed(1):'?') + 'j') +
       row('10× Pull', fmtN(gc.eq10 || 225), 'hemat ' + fmtN((gc.eq1 || 25)*10-(gc.eq10 || 225))) +
       section('Partikel (Gem)') +
@@ -715,15 +715,15 @@
     var ac = g.auction || {};
     cards.push(buildCard('Auction', 'var(--cyan)',
       section('Fee Berdasarkan Tier Player') +
-      row('Pemula (<1K)', '0%', 'fee listing gratis') +
-      row('Menengah (1K-5K)', '1%', 'fee ringan') +
+      row('Starter (<1K)', '0%', 'free listing fee') +
+      row('Mid-tier (1K-5K)', '1%', 'low fee') +
       row('Premium (5K+)', '3%', 'fee penuh') +
       section('Limit & Waktu') +
-      row('Range Harga', fmtN(ac.minPrice || 3) + ' — ' + fmtN(ac.maxPrice || 500000), '') +
-      row('Durasi', (ac.durationH || 24) + ' jam', '') +
+      row('Price Range', fmtN(ac.minPrice || 3) + ' — ' + fmtN(ac.maxPrice || 500000), '') +
+      row('Duration', (ac.durationH || 24) + ' hours', '') +
       row('Max Listing', (ac.maxPerPlayer || 5) + '/player', (ac.maxGlobal || 30) + ' global') +
       row('First Sale Bonus', '+' + fmtN(ac.firstSaleBonus || 50), 'sekali') +
-      note('Fee progresif mendukung player baru. Bid increment +' + (ac.bidIncrPct || 10) + '% (min ' + fmtN(ac.minBidIncr || 1) + ') · Anti-snipe ' + (ac.antiSnipeMin || 5) + ' menit')
+      note('Progressive fees support new players. Bid increment +' + (ac.bidIncrPct || 10) + '% (min ' + fmtN(ac.minBidIncr || 1) + ') · Anti-snipe ' + (ac.antiSnipeMin || 5) + ' min')
     ));
 
     // ━━━ 4. BANK ━━━
@@ -745,13 +745,13 @@
       section('Transfer') +
       row('Range', fmtN(bk.minTransfer || 10) + ' — ' + fmtN(bk.maxTransfer || 1000000), '') +
       row('Limit Harian', fmtN(bk.dailyLimit || 5000000), '') +
-      row('Free Transfer', (bk.freeTransfers || 3) + '×/hari', '') +
-      section('Pajak — base ' + bt + '%' + adjTxt) +
+      row('Free Transfers', (bk.freeTransfers || 3) + '×/day', '') +
+      section('Tax — base ' + bt + '%' + adjTxt) +
       bktRows +
       note(
-        row('100 (free)', fmtN(100), 'pajak 0') +
-        row('1.000', fmtN(1000+Math.ceil(1000*(eTax+ex1Extra)/100)), 'pajak ' + fmtN(Math.ceil(1000*(eTax+ex1Extra)/100))) +
-        row('5.000', fmtN(5000+Math.ceil(5000*(eTax+ex5Extra)/100)), 'pajak ' + fmtN(Math.ceil(5000*(eTax+ex5Extra)/100)))
+        row('100 (free)', fmtN(100), 'tax 0') +
+        row('1,000', fmtN(1000+Math.ceil(1000*(eTax+ex1Extra)/100)), 'tax ' + fmtN(Math.ceil(1000*(eTax+ex1Extra)/100))) +
+        row('5,000', fmtN(5000+Math.ceil(5000*(eTax+ex5Extra)/100)), 'tax ' + fmtN(Math.ceil(5000*(eTax+ex5Extra)/100)))
       )
     ));
 
@@ -785,49 +785,49 @@
     var treasuryVal = (wt && wt.treasury !== undefined) ? wt.treasury : 0;
     var treasuryBar =
       '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px">' +
-        wtStatBox('Treasury Saat Ini', fmtN(treasuryVal) + ' Koin', '#f472b6') +
-        wtStatBox('Terkumpul ' + rangeL, wtFlowTotal > 0 ? fmtN(wtFlowTotal) : '0', 'var(--red)') +
-        wtStatBox('Didistribusi ' + rangeL, wtDistributed > 0 ? fmtN(wtDistributed) : '0', 'var(--green)') +
+        wtStatBox('Current Treasury', fmtN(treasuryVal) + ' Coins', '#f472b6') +
+        wtStatBox('Collected ' + rangeL, wtFlowTotal > 0 ? fmtN(wtFlowTotal) : '0', 'var(--red)') +
+        wtStatBox('Distributed ' + rangeL, wtDistributed > 0 ? fmtN(wtDistributed) : '0', 'var(--green)') +
       '</div>';
     if (wt) {
       var hasTier3 = (wt.tier3 !== undefined) || (wt.rate3 !== undefined);
       var subsidyNote = '';
       if (wt.subsidy) {
         subsidyNote =
-          section('Subsidi Aktivitas (Earned Income)') +
-          row('Kill Mob Bonus', '+' + (wt.subsidy.killBonus || 1) + ' koin/kill', 'dari treasury') +
-          row('Quest/Ach Bonus', '+' + Math.round((wt.subsidy.questMult || 0.20) * 100) + '%', 'dari treasury') +
-          row('Syarat Subsidi', 'Saldo < ' + fmtN(wt.subsidy.balanceCap || 1500), 'koin');
+          section('Activity Subsidies (Earned Income)') +
+          row('Kill Mob Bonus', '+' + (wt.subsidy.killBonus || 1) + ' coin/kill', 'from treasury') +
+          row('Quest/Ach Bonus', '+' + Math.round((wt.subsidy.questMult || 0.20) * 100) + '%', 'from treasury') +
+          row('Subsidy Requirement', 'Balance < ' + fmtN(wt.subsidy.balanceCap || 1500), 'coins');
       }
       var wtContent;
       if (hasTier3 || !wt.tier1) {
         wtContent =
           treasuryBar +
-          section('Tier Pajak Harian (Semua Player)') +
-          row('> ' + fmtN(wt.tier1 || 5000),  (wt.rate1 || 1.0) + '%/hari', 'ringan') +
-          row('> ' + fmtN(wt.tier2 || 20000), (wt.rate2 || 3.0) + '%/hari', 'sedang') +
-          row('> ' + fmtN(wt.tier3 || 50000), (wt.rate3 || 6.0) + '%/hari', 'tinggi') +
+          section('Daily Tax Tiers (All Players)') +
+          row('> ' + fmtN(wt.tier1 || 5000),  (wt.rate1 || 1.0) + '%/day', 'low') +
+          row('> ' + fmtN(wt.tier2 || 20000), (wt.rate2 || 3.0) + '%/day', 'medium') +
+          row('> ' + fmtN(wt.tier3 || 50000), (wt.rate3 || 6.0) + '%/day', 'high') +
           subsidyNote +
-          note('Dipotong otomatis 1x/hari (20:00 WIB). Treasury didistribusikan gradual via subsidi aktivitas ke player dengan saldo &lt; 1.500.');
+          note('Automatically deducted 1x/day (20:00 WIB). Treasury is distributed gradually via activity subsidies to players with balance &lt; 1,500.');
       } else {
         wtContent =
           treasuryBar +
-          section('Tier Pajak Harian') +
+          section('Daily Tax Tiers') +
           row('Acuan P75', fmtN(wt.p75), '') +
-          row('Tier 1 (>' + fmtN(wt.tier1) + ')', wt.rate1 + '%/hari', 'P75\u00d73') +
-          row('Tier 2 (>' + fmtN(wt.tier2) + ')', wt.rate2 + '%/hari', 'P75\u00d710') +
+          row('Tier 1 (>' + fmtN(wt.tier1) + ')', wt.rate1 + '%/day', 'P75\u00d73') +
+          row('Tier 2 (>' + fmtN(wt.tier2) + ')', wt.rate2 + '%/day', 'P75\u00d710') +
           subsidyNote +
-          note('Dipotong otomatis 1x/hari dari scoreboard.');
+          note('Automatically deducted 1x/day from scoreboard.');
       }
       cards.push(buildCard('Wealth Tax', '#f472b6', wtContent));
     } else {
       cards.push(buildCard('Wealth Tax', '#f472b6',
         treasuryBar +
-        section('Tier Pajak Harian (Semua Player)') +
-        row('> 5.000', '1.0%/hari', 'ringan') +
-        row('> 20.000', '3.0%/hari', 'sedang') +
-        row('> 50.000', '6.0%/hari', 'tinggi') +
-        note('Dipotong otomatis 1x/hari (20:00 WIB). Treasury didistribusikan gradual via subsidi aktivitas.')
+        section('Daily Tax Tiers (All Players)') +
+        row('> 5,000', '1.0%/day', 'low') +
+        row('> 20,000', '3.0%/day', 'medium') +
+        row('> 50,000', '6.0%/day', 'high') +
+        note('Automatically deducted 1x/day (20:00 WIB). Treasury is distributed gradually via activity subsidies.')
       ));
     }
 
@@ -858,11 +858,11 @@
       row('Total Kategori', '6 kategori', 'Basic, Wool, Decor, Glass, Light, Utility') +
       row('Limit Harian', '200 unit/kategori', 'reset 20:00 WIB') +
       row('Max per Klik', '16 unit', 'anti accidental') +
-      section('Tier Progresif (per kategori/hari)') +
+      section('Progressive Tiers (per category/day)') +
       storeTierRows +
-      section('Contoh Harga Wool (basis ' + fmtN(wBasis) + '/jam)') +
+      section('Wool Price Example (basis ' + fmtN(wBasis) + '/hr)') +
       woolRows +
-      note('Beli sedikit → <b style="color:var(--green)">murah</b>. Borong banyak → <b style="color:var(--red)">mahal</b>. Anti-monopoli, ramah pemula, semua koin dibakar sebagai sink. Buka dengan <b style="color:var(--gold)">/store</b>.')
+      note('Buy a little → <b style="color:var(--green)">cheap</b>. Buy in bulk → <b style="color:var(--red)">expensive</b>. Anti-monopoly, beginner-friendly, all coins burned as sink. Open with <b style="color:var(--gold)">/store</b>.')
     ));
 
     el.innerHTML = '<div class="guide-grid">' + cards.join('') + '</div>';
@@ -871,7 +871,7 @@
   function renderGacha(s) {
     var g = s.gacha; if (!g) return;
     var grid = $('gacha-grid');
-    if (grid) grid.innerHTML = mkStatCard('Total Pulls', '#c084fc', fmtN(g.pulls), 'semua pemain') + mkStatCard('Pemain Gacha', 'var(--cyan)', g.active, 'dari ' + s.n) + mkStatCard('Participation', 'var(--green)', g.rate + '%', 'aktif gacha') + mkStatCard('Avg Pulls', 'var(--gold)', s.n > 0 ? Math.round(g.pulls / s.n) : 0, 'per pemain');
+    if (grid) grid.innerHTML = mkStatCard('Total Pulls', '#c084fc', fmtN(g.pulls), 'all players') + mkStatCard('Gacha Players', 'var(--cyan)', g.active, 'of ' + s.n) + mkStatCard('Participation', 'var(--green)', g.rate + '%', 'active gacha') + mkStatCard('Avg Pulls', 'var(--gold)', s.n > 0 ? Math.round(g.pulls / s.n) : 0, 'per player');
   }
 
   // ═══════════════════════════════════════════════════════════
@@ -989,19 +989,19 @@
       subDet.innerHTML = ''
         + '<div style="display:flex;align-items:flex-start;gap:8px;margin-bottom:6px">'
         + '<span style="color:var(--green);font-weight:700">◆</span>'
-        + '<span><b style="color:var(--text)">Kill Bonus:</b> +' + fmtN(kb) + ' koin/kill untuk player dengan saldo &lt; ' + fmtN(cap) + '.</span>'
+        + '<span><b style="color:var(--text)">Kill Bonus:</b> +' + fmtN(kb) + ' coins/kill for players with balance &lt; ' + fmtN(cap) + '.</span>'
         + '</div>'
         + '<div style="display:flex;align-items:flex-start;gap:8px;margin-bottom:6px">'
         + '<span style="color:var(--gold);font-weight:700">◆</span>'
-        + '<span><b style="color:var(--text)">Quest Bonus:</b> ×' + qm + ' reward quest untuk player saldo rendah.</span>'
+        + '<span><b style="color:var(--text)">Quest Bonus:</b> ×' + qm + ' quest reward for low-balance players.</span>'
         + '</div>'
         + '<div style="display:flex;align-items:flex-start;gap:8px;margin-bottom:6px">'
         + '<span style="color:var(--cyan);font-weight:700">◆</span>'
-        + '<span><b style="color:var(--text)">Cap Saldo:</b> ' + fmtN(cap) + ' koin. Saldo di atas ini tidak dapat subsidy.</span>'
+        + '<span><b style="color:var(--text)">Balance Cap:</b> ' + fmtN(cap) + ' coins. Balances above this do not receive subsidies.</span>'
         + '</div>'
         + '<div style="display:flex;align-items:flex-start;gap:8px">'
         + '<span style="color:#f472b6;font-weight:700">◆</span>'
-        + '<span><b style="color:var(--text)">Sumber:</b> treasury pajak kekayaan — terdistribusi gradual ke player aktif.</span>'
+        + '<span><b style="color:var(--text)">Source:</b> wealth tax treasury — gradually distributed to active players.</span>'
         + '</div>';
     }
 
@@ -1012,19 +1012,19 @@
       ubiDet.innerHTML = ''
         + '<div style="display:flex;align-items:flex-start;gap:8px;margin-bottom:6px">'
         + '<span style="color:var(--green);font-weight:700">◆</span>'
-        + '<span><b style="color:var(--text)">Bonus:</b> +' + fmtN(ubi.amount) + ' koin/login untuk pemain baru.</span>'
+        + '<span><b style="color:var(--text)">Bonus:</b> +' + fmtN(ubi.amount) + ' coins/login for new players.</span>'
         + '</div>'
         + '<div style="display:flex;align-items:flex-start;gap:8px;margin-bottom:6px">'
         + '<span style="color:var(--gold);font-weight:700">◆</span>'
-        + '<span><b style="color:var(--text)">Durasi:</b> ' + ubi.days + ' hari pertama sejak register.</span>'
+        + '<span><b style="color:var(--text)">Duration:</b> first ' + ubi.days + ' days since registration.</span>'
         + '</div>'
         + '<div style="display:flex;align-items:flex-start;gap:8px;margin-bottom:6px">'
         + '<span style="color:var(--cyan);font-weight:700">◆</span>'
-        + '<span><b style="color:var(--text)">Total max:</b> ' + fmtN(ubi.amount * ubi.days) + ' koin — modal awal agar bisa gacha/land.</span>'
+        + '<span><b style="color:var(--text)">Total max:</b> ' + fmtN(ubi.amount * ubi.days) + ' coins — starting capital for gacha/land.</span>'
         + '</div>'
         + '<div style="display:flex;align-items:flex-start;gap:8px">'
         + '<span style="color:#86efac;font-weight:700">◆</span>'
-        + '<span><b style="color:var(--text)">Rationale:</b> Banerjee–Duflo (Nobel 2019) — angkat lantai dulu, player retention naik.</span>'
+        + '<span><b style="color:var(--text)">Rationale:</b> Banerjee–Duflo (2019 Nobel) — raise the floor first, player retention rises.</span>'
         + '</div>';
     }
 
@@ -1037,20 +1037,20 @@
       demDet.innerHTML = ''
         + '<div style="display:flex;align-items:flex-start;gap:8px;margin-bottom:6px">'
         + '<span style="color:#c084fc;font-weight:700">◆</span>'
-        + '<span><b style="color:var(--text)">Target:</b> saldo &gt; ' + fmtN(dem.threshold) + ' yang tidak bertransaksi.</span>'
+        + '<span><b style="color:var(--text)">Target:</b> balance &gt; ' + fmtN(dem.threshold) + ' with no transactions.</span>'
         + '</div>'
         + '<div style="display:flex;align-items:flex-start;gap:8px;margin-bottom:6px">'
         + '<span style="color:var(--gold);font-weight:700">◆</span>'
-        + '<span><b style="color:var(--text)">Tarif:</b> hari ' + (dem.graceDays + 1) + '-' + dem.rateHighDay + ' tidak aktif = '
-        + dem.rateLow + '%/hari. Hari ' + (dem.rateHighDay + 1) + '+ = ' + dem.rateHigh + '%/hari.</span>'
+        + '<span><b style="color:var(--text)">Rate:</b> days ' + (dem.graceDays + 1) + '-' + dem.rateHighDay + ' inactive = '
+        + dem.rateLow + '%/day. Day ' + (dem.rateHighDay + 1) + '+ = ' + dem.rateHigh + '%/day.</span>'
         + '</div>'
         + '<div style="display:flex;align-items:flex-start;gap:8px;margin-bottom:6px">'
         + '<span style="color:var(--green);font-weight:700">◆</span>'
-        + '<span><b style="color:var(--text)">Reset:</b> lakukan transfer/gacha/auction/land/store untuk reset activity.</span>'
+        + '<span><b style="color:var(--text)">Reset:</b> make a transfer/gacha/auction/land/store transaction to reset activity.</span>'
         + '</div>'
         + '<div style="display:flex;align-items:flex-start;gap:8px;margin-bottom:6px">'
         + '<span style="color:var(--cyan);font-weight:700">◆</span>'
-        + '<span><b style="color:var(--text)">Grace:</b> ' + dem.graceDays + ' hari pertama bebas. Player aktif tidak pernah kena.</span>'
+        + '<span><b style="color:var(--text)">Grace:</b> first ' + dem.graceDays + ' days are exempt. Active players are never affected.</span>'
         + '</div>'
         + '<div style="display:flex;align-items:flex-start;gap:8px">'
         + '<span style="color:#f472b6;font-weight:700">◆</span>'
@@ -1082,25 +1082,25 @@
   }
 
   function renderBank(logs) {
-    var el = $('log-content'); if (!logs.length) { el.innerHTML = '<div class="emp">Belum ada log transfer</div>'; return }
+    var el = $('log-content'); if (!logs.length) { el.innerHTML = '<div class="emp">No transfer logs yet</div>'; return }
     var sorted = logs.slice().sort(function (a, b) { return (b.ts || 0) - (a.ts || 0) });
     el.innerHTML = sorted.map(function (h, i) {
-      var tax = (h.tax || 0) > 0 ? ' <span class="tx">pajak ' + fmt(h.tax) + '</span>' : '';
+      var tax = (h.tax || 0) > 0 ? ' <span class="tx">tax ' + fmt(h.tax) + '</span>' : '';
       return '<div class="log-row" style="animation:fs .3s ' + i * 30 + 'ms ease both"><div class="log-icon sent">' + _ic.sent + '</div><div class="log-body"><div class="log-main"><span class="pn">' + esc(h.from || '?') + '</span> <span class="arrow">→</span> <span class="pn">' + esc(h.to || '?') + '</span></div><div class="log-detail">' + (h.note ? '"' + esc(h.note) + '" · ' : '') + '<span class="log-time">' + timeAgo(h.ts) + '</span></div></div><div class="log-amount coin">+' + fmt(h.amount) + ' Coin' + tax + '</div></div>';
     }).join('');
   }
 
   function renderLand(logs) {
     var el = $('log-content');
-    if (!logs.length) { el.innerHTML = '<div class="emp">Belum ada log transaksi land</div>'; return; }
+    if (!logs.length) { el.innerHTML = '<div class="emp">No land transaction logs yet</div>'; return; }
     var sorted = logs.slice().sort(function (a, b) { return new Date(b.ts || 0).getTime() - new Date(a.ts || 0).getTime(); });
     el.innerHTML = sorted.map(function (h, i) {
       var action = h.action || '?';
       var actLabel = '', iconCls = 'land', amtHtml = '';
-      if (action === 'buy') { actLabel = 'Beli Land'; amtHtml = '<div class="log-amount coin">-' + fmt(Math.abs(h.coin)) + ' ⛃' + (h.gem ? '<br>-' + fmt(Math.abs(h.gem)) + ' ✦' : '') + '</div>'; }
-      else if (action === 'sell') { actLabel = 'Hapus Land'; amtHtml = '<div class="log-amount coin" style="color:var(--green)">+' + fmt(h.coin) + ' ⛃</div>'; }
+      if (action === 'buy') { actLabel = 'Buy Land'; amtHtml = '<div class="log-amount coin">-' + fmt(Math.abs(h.coin)) + ' ⛃' + (h.gem ? '<br>-' + fmt(Math.abs(h.gem)) + ' ✦' : '') + '</div>'; }
+      else if (action === 'sell') { actLabel = 'Delete Land'; amtHtml = '<div class="log-amount coin" style="color:var(--green)">+' + fmt(h.coin) + ' ⛃</div>'; }
       else if (action === 'expand') { actLabel = 'Expand Land'; amtHtml = '<div class="log-amount coin">-' + fmt(Math.abs(h.coin)) + ' ⛃' + (h.gem ? '<br>-' + fmt(Math.abs(h.gem)) + ' ✦' : '') + '</div>'; }
-      else if (action === 'transfer') { actLabel = 'Transfer Land'; amtHtml = '<div class="log-amount">Gratis</div>'; }
+      else if (action === 'transfer') { actLabel = 'Transfer Land'; amtHtml = '<div class="log-amount">Free</div>'; }
       return '<div class="log-row" style="animation:fs .3s ' + i * 30 + 'ms ease both">' +
         '<div class="log-icon ' + iconCls + '">' + _ic.land + '</div>' +
         '<div class="log-body">' +
@@ -1117,7 +1117,7 @@
 
   function renderAuction(logs) {
     var el = $('log-content');
-    if (!logs.length) { el.innerHTML = '<div class="emp">Belum ada log auction</div>'; _aucPage = 0; return; }
+    if (!logs.length) { el.innerHTML = '<div class="emp">No auction logs yet</div>'; _aucPage = 0; return; }
 
     var sorted = logs.slice().sort(function (a, b) { return (b.ts || 0) - (a.ts || 0) });
     var limit = Math.min((_aucPage + 1) * _AUC_PAGE_SIZE, sorted.length);
@@ -1167,14 +1167,14 @@
     if (limit < sorted.length) {
       el.innerHTML += '<div style="text-align:center;padding:12px">'
         + '<button id="auc-load-more" style="font-family:\'JetBrains Mono\',monospace;font-size:.46rem;font-weight:600;padding:8px 24px;border-radius:20px;border:1px solid var(--border2);background:var(--surface);color:var(--dim);cursor:pointer;transition:all .2s;letter-spacing:.3px">'
-        + 'Tampilkan lebih (' + limit + '/' + sorted.length + ')</button></div>';
+        + 'Show more (' + limit + '/' + sorted.length + ')</button></div>';
       var btn = document.getElementById('auc-load-more');
       if (btn) btn.onclick = function() { _aucPage++; renderAuction(logs); };
     }
   }
 
   function renderGachaLog(logs) {
-    var el = $('log-content'); if (!logs.length) { el.innerHTML = '<div class="emp">Belum ada log gacha</div>'; return }
+    var el = $('log-content'); if (!logs.length) { el.innerHTML = '<div class="emp">No gacha logs yet</div>'; return }
     var sorted = logs.slice().sort(function (a, b) { return (b.ts || 0) - (a.ts || 0) });
     el.innerHTML = sorted.map(function (h, i) {
       var pName = h.player || h.p || '?', type = (h.type || h.t || 'EQ') === 'PT' ? 'Partikel' : 'Peralatan', typeCls = (h.type || h.t || 'EQ') === 'PT' ? 'pt' : 'eq';
@@ -1190,11 +1190,11 @@
   }
 
   function renderTopup(logs) {
-    var el = $('log-content'); if (!logs.length) { el.innerHTML = '<div class="emp">Belum ada log topup</div>'; return }
+    var el = $('log-content'); if (!logs.length) { el.innerHTML = '<div class="emp">No topup logs yet</div>'; return }
     var sorted = logs.slice().sort(function (a, b) { return (b.ts || 0) - (a.ts || 0) });
     el.innerHTML = sorted.map(function (h, i) {
       var isAdd = (h.x === 'add' || h.x === 'topup');
-      var cur = h.c === 'gem' ? 'Gem' : 'Koin', curCls = h.c === 'gem' ? 'gem' : 'coin', act = isAdd ? '+' : '-', actCls = isAdd ? 'add' : 'deduct';
+      var cur = h.c === 'gem' ? 'Gem' : 'Coin', curCls = h.c === 'gem' ? 'gem' : 'coin', act = isAdd ? '+' : '-', actCls = isAdd ? 'add' : 'deduct';
       return '<div class="log-row" style="animation:fs .3s ' + i * 30 + 'ms ease both"><div class="log-icon ' + actCls + '">' + (_ic[actCls] || '') + '</div><div class="log-body"><div class="log-main"><span class="pn admin">' + esc(h.a || 'Admin') + '</span> <span class="arrow">→</span> <span class="pn">' + esc(h.t || '?') + '</span>' + (h.o ? ' <span class="badge offline">Offline</span>' : '') + '</div><div class="log-detail">' + fmt(h.b) + ' → ' + fmt(h.f) + ' ' + cur + ' · <span class="log-time">' + timeAgo(h.ts) + '</span></div></div><div class="log-amount ' + actCls + '">' + act + fmt(h.n) + ' <span class="cur ' + curCls + '">' + cur + '</span></div></div>';
     }).join('');
   }
@@ -1220,12 +1220,12 @@
     { id: 'special', label: 'Spesial',  cls: 'special', rx: /enchanted_book|nether_star|trident|totem|dragon|end_crystal|wither|spawner|head|skull|banner_pattern|music_disc|goat_horn|trim|template/i },
   ];
   function _mktCat(itemId) {
-    if (!itemId) return { id: 'misc', label: 'Lainnya', cls: 'misc' };
+    if (!itemId) return { id: 'misc', label: 'Other', cls: 'misc' };
     var clean = String(itemId).replace('minecraft:', '');
     for (var i = 0; i < _CAT_RULES.length; i++) {
       if (_CAT_RULES[i].rx.test(clean)) return _CAT_RULES[i];
     }
-    return { id: 'misc', label: 'Lainnya', cls: 'misc' };
+    return { id: 'misc', label: 'Other', cls: 'misc' };
   }
 
   function _mktAggregate() {
@@ -1404,7 +1404,7 @@
     var tbody = document.querySelector('#tbl-top-items tbody');
     if (!tbody) return;
     if (!data) {
-      tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;padding:1rem;color:var(--mute)">Belum ada transaksi auction</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;padding:1rem;color:var(--mute)">No auction transactions yet</td></tr>';
       return;
     }
     _renderMktKpis(data);
@@ -1418,9 +1418,9 @@
     var avgGlobal = data.totalUnits > 0 ? Math.round(data.totalVol / data.totalUnits) : 0;
     el.innerHTML =
       _mkMktKpi('Item Unik', 'var(--cyan)', data.arr.length, 'jenis item') +
-      _mkMktKpi('Total Transaksi', 'var(--green)', data.totalTx, 'all time') +
-      _mkMktKpi('Unit Terjual', '#a78bfa', fmtN(data.totalUnits), 'total unit') +
-      _mkMktKpi('Volume Koin', 'var(--gold)', fmtN(data.totalVol), 'total beredar') +
+      _mkMktKpi('Total Transactions', 'var(--green)', data.totalTx, 'all time') +
+      _mkMktKpi('Units Sold', '#a78bfa', fmtN(data.totalUnits), 'total units') +
+      _mkMktKpi('Coin Volume', 'var(--gold)', fmtN(data.totalVol), 'total traded') +
       _mkMktKpi('Avg Global', '#f472b6', fmtN(avgGlobal) + '/u', 'per unit');
     var pill = $('top-items-pill');
     if (pill) pill.textContent = data.totalTx + ' TX · ALL TIME';
@@ -1432,9 +1432,9 @@
 
   function _renderMktCats(data) {
     var el = $('mkt-cats'); if (!el) return;
-    var h = '<button class="mkt-btn' + (_mktFilter === 'all' ? ' act' : '') + '" data-cat="all">Semua</button>';
+    var h = '<button class="mkt-btn' + (_mktFilter === 'all' ? ' act' : '') + '" data-cat="all">All</button>';
     var order = ['tool','armor','mat','block','food','special','misc'];
-    var labels = { tool:'Alat', armor:'Armor', mat:'Material', block:'Blok', food:'Makanan', special:'Spesial', misc:'Lainnya' };
+    var labels = { tool:'Tools', armor:'Armor', mat:'Materials', block:'Blocks', food:'Food', special:'Special', misc:'Other' };
     for (var i = 0; i < order.length; i++) {
       var c = order[i], cnt = data.catCounts[c] || 0;
       if (cnt === 0) continue;
@@ -1458,7 +1458,7 @@
 
     if (sorted.length === 0) {
       tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;padding:1.5rem;color:var(--mute);font-family:\'JetBrains Mono\',monospace;font-size:.5rem">' +
-        (_mktQuery ? 'Tidak ditemukan: "' + esc(_mktQuery) + '"' : 'Tidak ada data') + '</td></tr>';
+        (_mktQuery ? 'Not found: "' + esc(_mktQuery) + '"' : 'No data') + '</td></tr>';
       var ft = $('mkt-footer'); if (ft) ft.textContent = '';
       return;
     }
@@ -1495,7 +1495,7 @@
     tbody.innerHTML = out.join('');
     // Footer
     var ft = $('mkt-footer');
-    if (ft) ft.textContent = 'Menampilkan ' + sorted.length + ' dari ' + data.arr.length + ' item · ' + fmtN(data.totalTx) + ' transaksi';
+    if (ft) ft.textContent = 'Showing ' + sorted.length + ' of ' + data.arr.length + ' items · ' + fmtN(data.totalTx) + ' transactions';
   }
 
   var _mktBound = false;
@@ -1552,7 +1552,7 @@
     if (!el) return;
     var codes = _data && _data.disc;
     var entries = Object.entries(codes || {});
-    if (!entries.length) { el.innerHTML = '<div class="dc-empty">Tidak ada kode diskon aktif</div>'; return }
+    if (!entries.length) { el.innerHTML = '<div class="dc-empty">No active discount codes</div>'; return }
 
     // Sanitize entries — defensive untuk data corrupt
     var valid = [];
@@ -1566,13 +1566,13 @@
       var type = (rawType === 'ALL' || rawType === 'PT' || rawType === 'EQ') ? rawType : 'ALL';
       valid.push({ code: rawCode, pct: pct, uses: uses, type: type });
     }
-    if (!valid.length) { el.innerHTML = '<div class="dc-empty">Tidak ada kode diskon aktif</div>'; return }
+    if (!valid.length) { el.innerHTML = '<div class="dc-empty">No active discount codes</div>'; return }
 
     // Build via array push + join, pakai data-attribute (anti-XSS, no inline onclick)
     var out = ['<div class="dc-grid">'];
     for (var i = 0; i < valid.length; i++) {
       var v = valid[i];
-      var typeLabel = v.type === 'ALL' ? 'SEMUA' : v.type === 'PT' ? 'PARTIKEL' : 'EQUIPMENT';
+      var typeLabel = v.type === 'ALL' ? 'ALL' : v.type === 'PT' ? 'PARTICLE' : 'EQUIPMENT';
       var typeCls = v.type.toLowerCase();
       var barW = Math.min(100, Math.max(5, v.uses / 50 * 100));
       var ec = esc(v.code);
@@ -1582,7 +1582,7 @@
         '<div class="dc-top">',
         '<span class="dc-code" data-code="' + ec + '" role="button" tabindex="0">',
         '<span>' + ec + '</span>',
-        '<span class="copy-hint">KLIK SALIN</span>',
+        '<span class="copy-hint">CLICK TO COPY</span>',
         '</span>',
         '<span class="dc-pct">-' + v.pct + '%</span>',
         '</div>',
@@ -1943,10 +1943,10 @@
     warn.id = 'outlier-warn';
     warn.style.cssText = 'font-family:\'JetBrains Mono\',monospace;font-size:.42rem;background:rgba(239,83,80,0.12);border:1px solid rgba(239,83,80,0.35);border-radius:6px;padding:8px 12px;margin-bottom:8px;color:#fca5a5;display:flex;align-items:center;gap:8px;line-height:1.4';
     warn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px;flex-shrink:0;color:#ef5350"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>' +
-      '<span><b style="color:#ef5350">' + count + ' snapshot anomali</b> disaring dari grafik. Penyebab umum: BDS duplikat aktif bersamaan.</span>' +
+      '<span><b style="color:#ef5350">' + count + ' anomalous snapshots</b> filtered from chart. Common cause: duplicate BDS instances running simultaneously.</span>' +
       '<button id="cleanup-anomaly-btn" style="background:rgba(239,83,80,0.2);border:1px solid rgba(239,83,80,0.5);color:#fca5a5;cursor:pointer;font-size:.42rem;padding:4px 10px;border-radius:4px;flex-shrink:0;font-family:inherit;margin-left:auto" title="Admin only">🔒 Bersihkan</button>' +
-      '<button id="reset-chart-btn" style="background:rgba(239,83,80,0.35);border:1px solid rgba(239,83,80,0.7);color:#fff;cursor:pointer;font-size:.42rem;padding:4px 10px;border-radius:4px;flex-shrink:0;font-family:inherit" title="Admin only — Hapus SEMUA data history">🔒 Reset Total</button>' +
-      '<button onclick="this.parentNode.remove()" style="background:none;border:none;color:#ef5350;cursor:pointer;font-size:.5rem;padding:2px 6px;border-radius:4px;flex-shrink:0" title="Tutup">✕</button>';
+      '<button id="reset-chart-btn" style="background:rgba(239,83,80,0.35);border:1px solid rgba(239,83,80,0.7);color:#fff;cursor:pointer;font-size:.42rem;padding:4px 10px;border-radius:4px;flex-shrink:0;font-family:inherit" title="Admin only — Delete ALL history data">🔒 Full Reset</button>' +
+      '<button onclick="this.parentNode.remove()" style="background:none;border:none;color:#ef5350;cursor:pointer;font-size:.5rem;padding:2px 6px;border-radius:4px;flex-shrink:0" title="Close">✕</button>';
     var trendCard = document.getElementById('trend-card');
     if (trendCard) trendCard.insertBefore(warn, trendCard.firstChild);
     var btn = document.getElementById('cleanup-anomaly-btn');
@@ -1979,7 +1979,7 @@
 
   async function _adminGate(callback) {
     if (_isAdminAuthed()) { callback(); return; }
-    var pw = prompt('🔒 Admin Password\n\nMasukkan password admin untuk melanjutkan:');
+    var pw = prompt('🔒 Admin Password\n\nEnter admin password to continue:');
     if (pw === null || pw === '') return;
     var h = await _sha256(pw);
     if (h !== ADMIN_PW_HASH) {
@@ -1991,8 +1991,8 @@
   }
 
   async function _resetAllHistory(btn) {
-    if (!confirm('⚠ RESET TOTAL ⚠\n\nHapus SEMUA snapshot history dari Supabase?\n\nChart akan mulai dari data baru setelah sync BDS berikutnya (~5 menit).\n\nTindakan ini PERMANEN!')) return;
-    if (!confirm('Konfirmasi sekali lagi: hapus SEMUA data chart history?')) return;
+    if (!confirm('⚠ FULL RESET ⚠\n\nDelete ALL snapshot history from Supabase?\n\nThe chart will start fresh after the next BDS sync (~5 minutes).\n\nThis action is PERMANENT!')) return;
+    if (!confirm('Confirm again: delete ALL chart history data?')) return;
     btn.disabled = true;
     btn.textContent = 'Menghapus...';
     btn.style.opacity = '0.6';
@@ -2002,7 +2002,7 @@
         headers: { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' }
       });
       if (!dr.ok) {
-        alert('Gagal reset: HTTP ' + dr.status);
+        alert('Reset failed: HTTP ' + dr.status);
         btn.disabled = false; btn.textContent = 'Reset Total'; btn.style.opacity = '1';
         return;
       }
@@ -2011,10 +2011,10 @@
       var warnEl = document.getElementById('outlier-warn');
       if (warnEl) warnEl.remove();
       _outlierWarnShown = false;
-      alert('Semua data chart history berhasil dihapus.\n\nTunggu ~5 menit untuk sync BDS pertama.');
+      alert('All chart history data has been deleted.\n\nWait ~5 minutes for the first BDS sync.');
       _trendData = []; fetchTrend();
     } catch (e) {
-      alert('Gagal reset: ' + e);
+      alert('Reset failed: ' + e);
       btn.disabled = false; btn.textContent = 'Reset Total'; btn.style.opacity = '1';
     }
   }
@@ -2061,7 +2061,7 @@
   }
 
   async function _cleanupAnomalies(btn) {
-    if (!confirm('Hapus semua snapshot anomali dari Supabase?\n\nTindakan ini PERMANEN dan tidak dapat di-undo.\n\nFilter: rate-of-change + proximity check — deteksi BDS-duplicate spikes')) return;
+    if (!confirm('Delete all anomalous snapshots from Supabase?\n\nThis action is PERMANENT and cannot be undone.\n\nFilter: rate-of-change + proximity check — detects BDS-duplicate spikes')) return;
     btn.disabled = true;
     btn.textContent = 'Menghapus...';
     btn.style.opacity = '0.6';
@@ -2075,7 +2075,7 @@
         var pg = 0;
         while (pg < 10) {
           var r = await fetch(SB_URL + '/rest/v1/economy_history?order=ts.asc&limit=1000&offset=' + (pg * 1000), { cache: 'no-store', headers: { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY } });
-          if (!r.ok) { alert('Gagal fetch data: HTTP ' + r.status); resetBtn(); return; }
+          if (!r.ok) { alert('Failed to fetch data: HTTP ' + r.status); resetBtn(); return; }
           var batch = await r.json();
           if (!Array.isArray(batch) || batch.length === 0) break;
           rows = rows.concat(batch);
@@ -2083,15 +2083,15 @@
           pg++;
         }
       }
-      if (!Array.isArray(rows) || rows.length < 4) { alert('Data tidak cukup untuk deteksi anomali (minimum 4 baris).'); resetBtn(); return; }
+      if (!Array.isArray(rows) || rows.length < 4) { alert('Not enough data for anomaly detection (minimum 4 rows).'); resetBtn(); return; }
 
       var badIds = _detectAnomalies(rows);
       if (badIds.length === 0) {
-        alert('Tidak ada data anomali ditemukan dalam range aktif.\n\nCoba ganti range (1h / 24h / 7d / 30d) — anomali mungkin ada di range lain.\n\nAtau pakai file SQL di "cleanup_economy_history.sql" untuk cek seluruh tabel.');
+        alert('No anomalous data found in the active range.\n\nTry switching ranges (1h / 24h / 7d / 30d) — anomalies may be in another range.\n\nOr use the SQL file in "cleanup_economy_history.sql" to inspect the entire table.');
         resetBtn();
         return;
       }
-      if (!confirm('Ditemukan ' + badIds.length + ' baris anomali/duplikat dari ' + rows.length + ' total.\n\nLanjutkan hapus?')) { resetBtn(); return; }
+      if (!confirm('Found ' + badIds.length + ' anomalous/duplicate rows out of ' + rows.length + ' total.\n\nProceed with deletion?')) { resetBtn(); return; }
 
       var chunk = 50, deleted = 0, failed = 0;
       for (var off = 0; off < badIds.length; off += chunk) {
@@ -2111,12 +2111,12 @@
       var warnEl = document.getElementById('outlier-warn');
       if (warnEl) warnEl.remove();
       _outlierWarnShown = false;
-      var msg = deleted + ' baris berhasil dihapus.';
-      if (failed > 0) msg += '\n' + failed + ' baris gagal dihapus.';
+      var msg = deleted + ' rows deleted successfully.';
+      if (failed > 0) msg += '\n' + failed + ' rows failed to delete.';
       alert(msg + '\n\nMemuat ulang grafik...');
       _trendData = []; fetchTrend();
     } catch (e) {
-      alert('Gagal bersihkan data: ' + e);
+      alert('Failed to clean data: ' + e);
       resetBtn();
     }
   }
@@ -2402,10 +2402,10 @@
     _candles = _agg(_trendData, _trendMetric); _hoverIdx = -1;
     var info = $('trend-info');
     if (info) {
-      var bucketLabel = { day: '30 menit', week: '4 jam', month: '1 hari' }[_trendRange] || '30 menit';
+      var bucketLabel = { day: '30 minutes', week: '4 hours', month: '1 day' }[_trendRange] || '30 minutes';
       if (_candles.length > 1) info.textContent = _candles.length + ' candles (' + _trendData.length + ' snapshots) — 1 candle = ' + bucketLabel;
       else if (_candles.length === 1) info.textContent = '1 candle (' + _trendData.length + ' snapshots) — candle baru setiap ' + bucketLabel;
-      else info.textContent = 'Menunggu data dari BDS sync...';
+      else info.textContent = 'Waiting for data from BDS sync...';
     }
     drawTrendChart(); setTimeout(_scrollToEnd, 50); renderTrendVitals();
     if (_data && _data.lb && _data.lb.summary) renderPricing(_data.lb.summary);
@@ -2460,7 +2460,7 @@
       gacha_refund: 'Gacha Refund', pvp_refund: 'PvP Refund',
       weekly_reward: 'Weekly LB', first_sale: '1st Sale',
       land_refund: 'Land Refund', tax_distribute: 'Tax Distrib',
-      ubi_injection: 'UBI Pemain Baru',
+      ubi_injection: 'New Player UBI',
       daily_wisdom: 'Daily Wisdom', login_reward: 'Login Reward',
       quest_reward: 'Quest Reward', achievement_reward: 'Achievement',
       lucky_wheel: 'Lucky Wheel', pvp_kill_transfer: 'PvP Loot',
@@ -2518,18 +2518,18 @@
       if (Math.abs(unaccounted) > 1) { // 1 koin error tolerance
         if (unaccounted > 0) {
           inj += unaccounted;
-          srcH += '<div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid rgba(255,255,255,0.03)"><span style="color:var(--mute)">Lainnya (Tak Tercatat)</span><span style="color:var(--green);font-weight:600">+' + fmtN(unaccounted) + '</span></div>';
+          srcH += '<div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid rgba(255,255,255,0.03)"><span style="color:var(--mute)">Other (Unrecorded)</span><span style="color:var(--green);font-weight:600">+' + fmtN(unaccounted) + '</span></div>';
         } else {
           var absUnk = Math.abs(unaccounted);
           snk += absUnk;
-          snkH += '<div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid rgba(255,255,255,0.03)"><span style="color:var(--mute)">Lainnya (Tak Tercatat)</span><span style="color:var(--red);font-weight:600">-' + fmtN(absUnk) + '</span></div>';
+          snkH += '<div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid rgba(255,255,255,0.03)"><span style="color:var(--mute)">Other (Unrecorded)</span><span style="color:var(--red);font-weight:600">-' + fmtN(absUnk) + '</span></div>';
         }
       }
       net = Math.round(priceDelta);
     }
     
     var isGem = _trendMetric === 'gem_rate';
-    var metricName = isGem ? 'Koin/Gem' : 'Koin';
+    var metricName = isGem ? 'Coins/Gem' : 'Coins';
     var cUp = isGem ? 'var(--cyan)' : 'var(--green)';
     var cDn = isGem ? 'var(--orange)' : 'var(--red)';
     var cMain = isUp ? cUp : cDn;
@@ -2554,15 +2554,15 @@
     h += '<div style="font-family:\'JetBrains Mono\',monospace;font-size:.38rem;margin-bottom:12px;color:var(--dim);text-align:center">Berdasarkan ' + snaps + ' snapshot data</div>';
     
     if (inj === 0 && snk === 0) {
-      h += '<div style="text-align:center;padding:20px;color:var(--mute);border:1px dashed var(--border);border-radius:8px">Tidak ada aliran Koin (Coin Flow) tercatat pada periode ini.</div>';
+      h += '<div style="text-align:center;padding:20px;color:var(--mute);border:1px dashed var(--border);border-radius:8px">No Coin Flow recorded during this period.</div>';
     } else {
       h += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px">';
       h += '<div style="background:rgba(38,166,154,0.05);border:1px solid rgba(38,166,154,0.2);padding:10px;border-radius:8px;text-align:center">';
-      h += '<div style="color:var(--mute);font-size:.34rem;text-transform:uppercase;margin-bottom:4px">Total Masuk</div>';
+      h += '<div style="color:var(--mute);font-size:.34rem;text-transform:uppercase;margin-bottom:4px">Total In</div>';
       h += '<div style="color:var(--green);font-size:.56rem;font-weight:700;font-family:\'JetBrains Mono\',monospace">+' + fmtN(inj) + '</div>';
       h += '</div>';
       h += '<div style="background:rgba(239,83,80,0.05);border:1px solid rgba(239,83,80,0.2);padding:10px;border-radius:8px;text-align:center">';
-      h += '<div style="color:var(--mute);font-size:.34rem;text-transform:uppercase;margin-bottom:4px">Total Keluar</div>';
+      h += '<div style="color:var(--mute);font-size:.34rem;text-transform:uppercase;margin-bottom:4px">Total Out</div>';
       h += '<div style="color:var(--red);font-size:.56rem;font-weight:700;font-family:\'JetBrains Mono\',monospace">-' + fmtN(snk) + '</div>';
       h += '</div>';
       h += '</div>';
@@ -2573,12 +2573,12 @@
       h += '</div>';
       
       if (srcH) {
-        h += '<div style="font-size:.42rem;color:var(--text);font-weight:600;margin-bottom:8px">Sumber Pemasukan</div>';
+        h += '<div style="font-size:.42rem;color:var(--text);font-weight:600;margin-bottom:8px">Income Sources</div>';
         h += '<div style="margin-bottom:16px;font-family:\'JetBrains Mono\',monospace;font-size:.4rem">' + srcH + '</div>';
       }
       
       if (snkH) {
-        h += '<div style="font-size:.42rem;color:var(--text);font-weight:600;margin-bottom:8px">Pengeluaran (Sink)</div>';
+        h += '<div style="font-size:.42rem;color:var(--text);font-weight:600;margin-bottom:8px">Expenses (Sinks)</div>';
         h += '<div style="font-family:\'JetBrains Mono\',monospace;font-size:.4rem">' + snkH + '</div>';
       }
     }
@@ -2676,7 +2676,7 @@
       for (var g = 0; g <= 5; g++) { var gy = pad.t + ch * (g / 5); ctx.beginPath(); ctx.moveTo(pad.l, gy); ctx.lineTo(viewW - pad.r, gy); ctx.stroke() }
       ctx.setLineDash([]);
       ctx.fillStyle = 'rgba(255,255,255,0.08)'; ctx.font = '500 11px Inter,system-ui,sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillText('Menunggu data dari BDS sync...', viewW / 2, H / 2);
+      ctx.fillText('Waiting for data from BDS sync...', viewW / 2, H / 2);
       _updHdr(null); _updMinimap(); return;
     }
 
@@ -3056,11 +3056,11 @@
 
   function renderTrendVitals() {
     var el = $('trend-vitals'); if (!el || !_trendData.length) return;
-    if (_trendData.length < 4) { el.innerHTML = '<div style="grid-column:1/-1;text-align:center;color:var(--mute);font-size:.42rem;padding:8px">Minimal 4 data points untuk vitals.</div>'; return }
+    if (_trendData.length < 4) { el.innerHTML = '<div style="grid-column:1/-1;text-align:center;color:var(--mute);font-size:.42rem;padding:8px">Minimum 4 data points required for vitals.</div>'; return }
     var vitals = [
       { k: 'coin_total', label: 'Supply', color: 'var(--gold)', fmt: function(v){return fmtN(Math.round(v))} },
       { k: 'coin_median', label: 'Median', color: 'var(--green)', fmt: function(v){return fmtN(Math.round(v))} },
-      { k: 'player_count', label: 'Pemain', color: 'var(--cyan)', fmt: function(v){return Math.round(v)+''} },
+      { k: 'player_count', label: 'Players', color: 'var(--cyan)', fmt: function(v){return Math.round(v)+''} },
       { k: 'income_per_hour', label: 'Income/j', color: 'var(--ac)', fmt: function(v){return fmtN(Math.round(v))} },
       { k: 'velocity', label: 'Velocity', color: '#60a5fa', fmt: function(v){return v.toFixed(4)} },
       { k: 'net_flow', label: 'Net Flow', color: '#f472b6', fmt: function(v){var s=v>=0?'+':'';return s+fmtN(Math.round(v))} },
@@ -3165,43 +3165,43 @@
 
     // ── 1. KOEFISIEN GINI ──
     var giniDesc = [];
-    var giniAnalog = gini >= 0.8 ? 'setara negara paling timpang di dunia' : gini >= 0.6 ? 'setara negara berkembang dengan ketimpangan tinggi' : gini >= 0.4 ? 'setara negara maju pada umumnya' : 'kondisi sangat egaliter';
-    giniDesc.push('Koefisien Gini saat ini: ' + tag(gini >= 0.5 ? sevC.r : sevC.g, gini.toFixed(3)) + ' (' + giniAnalog + '). Gini mengukur seberapa merata kekayaan — 0 berarti semua orang punya sama rata, 1 berarti satu orang menguasai semuanya.');
-    giniDesc.push('Top holder menguasai ' + num(c.max) + ' koin (' + tag(topPct > 10 ? sevC.r : sevC.y, topPct.toFixed(1) + '%') + ' dari total supply ' + num(ct) + '). Sementara ' + tag(sevC.y, '25% populasi terbawah') + ' hanya punya ≤ ' + num(c.p25) + ' koin per orang.');
+    var giniAnalog = gini >= 0.8 ? 'comparable to the most unequal economies in the world' : gini >= 0.6 ? 'comparable to developing economies with high inequality' : gini >= 0.4 ? 'comparable to typical developed economies' : 'a very egalitarian distribution';
+    giniDesc.push('Current Gini Coefficient: ' + tag(gini >= 0.5 ? sevC.r : sevC.g, gini.toFixed(3)) + ' (' + giniAnalog + '). Gini measures wealth distribution — 0 means everyone has equal wealth, 1 means one person holds everything.');
+    giniDesc.push('Top holder owns ' + num(c.max) + ' coins (' + tag(topPct > 10 ? sevC.r : sevC.y, topPct.toFixed(1) + '%') + ' of total supply ' + num(ct) + '). Meanwhile the ' + tag(sevC.y, 'bottom 25%') + ' only hold ≤ ' + num(c.p25) + ' coins per player.');
     var avgMedRatio = med > 0 ? (avg / med).toFixed(1) : '∞';
-    giniDesc.push('Rasio Mean/Median: ' + tag(avg > med * 5 ? sevC.r : sevC.g, avgMedRatio + 'x') + '. Dalam ekonomi sehat, rasio ini mendekati 1. Semakin besar artinya distribusi semakin miring ke kanan (skewed) — segelintir player mendistorsi rata-rata.');
+    giniDesc.push('Mean/Median Ratio: ' + tag(avg > med * 5 ? sevC.r : sevC.g, avgMedRatio + 'x') + '. In a healthy economy, this ratio is close to 1. Higher values mean the distribution is right-skewed — a few players distort the average.');
     if (gini >= 0.8) {
       score -= 30;
       giniDesc.push('');
-      giniDesc.push(tag(sevC.r, '⚠ Analisis:') + ' Struktur ekonomi menunjukkan pola Pareto ekstrem. Tanpa intervensi redistribusi, ketimpangan akan terus melebar karena player kaya memiliki akses ke mekanisme compounding (auction flipping, land investment).');
-      giniDesc.push(tag('var(--cyan)', '↳ Rekomendasi:') + ' (1) Terapkan pajak progresif pada transfer besar (contoh: >10.000 koin dikenakan 3-5%). (2) Perkenalkan mekanisme "floor income" — bonus harian otomatis untuk player di bawah median (' + num(med) + '). (3) Cap penghasilan mob kill per jam agar top player tidak bisa farm tanpa batas.');
+      giniDesc.push(tag(sevC.r, '⚠ Analysis:') + ' The economic structure shows an extreme Pareto pattern. Without redistribution, inequality will continue to widen as wealthy players leverage compounding mechanisms (auction flipping, land investment).');
+      giniDesc.push(tag('var(--cyan)', '↳ Recommendation:') + ' (1) Apply progressive tax on large transfers (e.g., >10,000 coins taxed at 3–5%). (2) Introduce a "floor income" mechanism — automatic daily bonus for players below the median (' + num(med) + '). (3) Cap hourly mob kill earnings so top players cannot farm endlessly.');
       mkIss('r', '① Distribusi Kekayaan — Gini ' + gini.toFixed(3), giniDesc);
     } else if (gini >= 0.5) {
       score -= 15; giniDesc.push('');
-      giniDesc.push(tag('var(--cyan)', '↳ Rekomendasi:') + ' Monitor tren Gini. Jika stabil atau menurun, tidak perlu intervensi. Jika naik konsisten, pertimbangkan kebijakan redistribusi ringan.');
+      giniDesc.push(tag('var(--cyan)', '↳ Recommendation:') + ' Monitor the Gini trend. If stable or declining, no intervention is needed. If rising consistently, consider light redistribution policies.');
       mkIss('y', '① Distribusi Kekayaan — Gini ' + gini.toFixed(3), giniDesc);
     } else { mkIss('g', '① Distribusi Kekayaan — Gini ' + gini.toFixed(3), giniDesc); }
 
     // ── 2. DAYA BELI (PURCHASING POWER) ──
     var ppDesc = [];
-    ppDesc.push('Player median memiliki ' + num(med) + ' koin. Dengan ' + n + ' player dan supply ' + num(ct) + ', daya beli median berada di ' + tag(pp < 0.5 ? sevC.r : pp < 2 ? sevC.y : sevC.g, pp.toFixed(2) + '%') + '.');
-    ppDesc.push('Apa artinya? Bayangkan seluruh koin di server dibagi rata ke semua player — masing-masing dapat ' + num(Math.round(avg)) + '. Tapi kenyataannya player median hanya punya ' + num(med) + '. ' + (avg > med * 5 ? 'Ini berarti kekayaan ' + tag(sevC.r, 'terkonsentrasi di atas') + ' dan mayoritas player jauh di bawah rata-rata.' : 'Perbedaan ini masih dalam batas normal.'));
+    ppDesc.push('The median player holds ' + num(med) + ' coins. With ' + n + ' players and ' + num(ct) + ' supply, median purchasing power is at ' + tag(pp < 0.5 ? sevC.r : pp < 2 ? sevC.y : sevC.g, pp.toFixed(2) + '%') + '.');
+    ppDesc.push('What does this mean? Imagine all coins on the server were split evenly — each player would get ' + num(Math.round(avg)) + '. In reality, the median player only has ' + num(med) + '. ' + (avg > med * 5 ? 'This means wealth is ' + tag(sevC.r, 'concentrated at the top') + ' and most players are far below average.' : 'This difference is still within normal limits.'));
     if (pp < 0.5) {
       score -= 25; ppDesc.push('');
-      ppDesc.push(tag(sevC.r, '⚠ Analisis:') + ' Daya beli di bawah 0.5% menandakan mayoritas populasi berada dalam kondisi "subsisten" — mereka bisa farming, tapi tidak mampu mengakses fitur ekonomi utama (land, gacha, auction). Ini menciptakan dua kelas ekonomi yang terpisah.');
-      ppDesc.push(tag('var(--cyan)', '↳ Rekomendasi:') + ' (1) Tingkatkan base income farming 2-3x. (2) Perkenalkan "starter fund" — bonus satu kali untuk player baru agar bisa berpartisipasi sejak awal. (3) Turunkan floor price land agar terjangkau oleh player median.');
-      mkIss('r', '② Daya Beli Median — ' + pp.toFixed(2) + '%', ppDesc);
+      ppDesc.push(tag(sevC.r, '⚠ Analysis:') + ' Purchasing power below 0.5% indicates most of the population is at a "subsistence" level — they can farm, but cannot afford core economic features (land, gacha, auction). This creates two separate economic classes.');
+      ppDesc.push(tag('var(--cyan)', '↳ Recommendation:') + ' (1) Increase base farming income 2–3x. (2) Introduce a "starter fund" — one-time bonus for new players so they can participate early. (3) Lower land floor prices to be affordable for the median player.');
+      mkIss('r', '② Median Purchasing Power — ' + pp.toFixed(2) + '%', ppDesc);
     } else if (pp < 2) {
       score -= 10; ppDesc.push('');
-      ppDesc.push(tag('var(--cyan)', '↳ Rekomendasi:') + ' Daya beli marginal. Pertimbangkan insentif sementara (event bonus, diskon) untuk meningkatkan partisipasi ekonomi kelas menengah.');
-      mkIss('y', '② Daya Beli Median — ' + pp.toFixed(2) + '%', ppDesc);
-    } else { mkIss('g', '② Daya Beli Median — ' + pp.toFixed(2) + '%', ppDesc); }
+      ppDesc.push(tag('var(--cyan)', '↳ Recommendation:') + ' Marginal purchasing power. Consider temporary incentives (event bonuses, discounts) to boost middle-class economic participation.');
+      mkIss('y', '② Median Purchasing Power — ' + pp.toFixed(2) + '%', ppDesc);
+    } else { mkIss('g', '② Median Purchasing Power — ' + pp.toFixed(2) + '%', ppDesc); }
 
     // ── 3. STABILITAS MONETER ──
     var infDesc = [];
     if (hrs > 0.1) {
-      infDesc.push('Periode observasi: ' + tag('var(--cyan)', hrs.toFixed(1) + ' jam') + ' (' + _trendData.length + ' data points).');
-      infDesc.push('Money supply: ' + num(first.coin_total) + ' → ' + num(last.coin_total) + ' (Δ ' + tag(supplyDelta >= 0 ? sevC.g : sevC.r, (supplyDelta >= 0 ? '+' : '') + fmtN(supplyDelta)) + '). Laju: ' + tag(Math.abs(infRate) > 1 ? sevC.r : sevC.g, infRate.toFixed(4) + '%/jam') + '.');
+      infDesc.push('Observation period: ' + tag('var(--cyan)', hrs.toFixed(1) + ' hours') + ' (' + _trendData.length + ' data points).');
+      infDesc.push('Money supply: ' + num(first.coin_total) + ' → ' + num(last.coin_total) + ' (Δ ' + tag(supplyDelta >= 0 ? sevC.g : sevC.r, (supplyDelta >= 0 ? '+' : '') + fmtN(supplyDelta)) + '). Rate: ' + tag(Math.abs(infRate) > 1 ? sevC.r : sevC.g, infRate.toFixed(4) + '%/hr') + '.');
     }
     if (totalIn > 0 || totalOut > 0) {
       infDesc.push('');
@@ -3230,63 +3230,63 @@
       }
       
       if (srcLines.length > 0) {
-        infDesc.push('Sumber penciptaan koin (injection):');
+        infDesc.push('Coin creation sources (injection):');
         for (var i = 0; i < srcLines.length; i++) infDesc.push(srcLines[i]);
       }
       if (snkLines.length > 0) {
-        infDesc.push('Mekanisme penyerapan koin (sink):');
+        infDesc.push('Coin absorption mechanisms (sinks):');
         for (var i = 0; i < snkLines.length; i++) infDesc.push(snkLines[i]);
       }
       var sinkRatio = totalIn > 0 ? (totalOut / totalIn * 100).toFixed(0) : 0;
-      infDesc.push('Rasio sink/source: ' + tag(sinkRatio > 70 ? sevC.g : sinkRatio > 40 ? sevC.y : sevC.r, sinkRatio + '%') + '. ' + (sinkRatio > 80 ? 'Keseimbangan fiskal sangat baik.' : sinkRatio > 50 ? 'Cukup seimbang.' : 'Koin masuk jauh lebih banyak dari yang diserap. Tekanan inflasi tinggi.'));
+      infDesc.push('Sink/source ratio: ' + tag(sinkRatio > 70 ? sevC.g : sinkRatio > 40 ? sevC.y : sevC.r, sinkRatio + '%') + '. ' + (sinkRatio > 80 ? 'Excellent fiscal balance.' : sinkRatio > 50 ? 'Fairly balanced.' : 'Coins are entering much faster than they are absorbed. High inflation pressure.'));
     }
     if (infRate > 1) {
       score -= 20; infDesc.push('');
-      infDesc.push(tag(sevC.r, '⚠ Analisis:') + ' Laju inflasi ' + infRate.toFixed(2) + '%/jam berarti dalam 24 jam, money supply bertambah ~' + (infRate * 24).toFixed(1) + '%. Jika dibiarkan, nilai koin akan menurun dan harga barang di pasar sekunder (auction) akan naik — merugikan player yang menabung.');
-      infDesc.push(tag('var(--cyan)', '↳ Rekomendasi:') + ' Perkuat mekanisme sink: (1) Naikkan biaya gacha. (2) Perkenalkan item prestige dengan harga tinggi. (3) Terapkan "demurrage" — biaya penyimpanan kecil untuk saldo sangat besar.');
-      mkIss('r', '③ Stabilitas Moneter — Inflasi ' + infRate.toFixed(2) + '%/jam', infDesc);
+      infDesc.push(tag(sevC.r, '⚠ Analysis:') + ' An inflation rate of ' + infRate.toFixed(2) + '%/hr means in 24 hours, money supply grows by ~' + (infRate * 24).toFixed(1) + '%. Left unchecked, coin value will drop and secondary market (auction) prices will rise — hurting savers.');
+      infDesc.push(tag('var(--cyan)', '↳ Recommendation:') + ' Strengthen sink mechanisms: (1) Increase gacha costs. (2) Introduce high-priced prestige items. (3) Apply "demurrage" — a small holding fee on very large balances.');
+      mkIss('r', '③ Monetary Stability — Inflation ' + infRate.toFixed(2) + '%/hr', infDesc);
     } else if (infRate > 0.1) {
       score -= 5; infDesc.push('');
-      infDesc.push(tag('var(--cyan)', '↳ Catatan:') + ' Inflasi ringan (' + infRate.toFixed(2) + '%/jam) adalah hal yang wajar dalam ekonomi yang tumbuh. Monitor agar tetap di bawah 1%.');
-      mkIss('y', '③ Stabilitas Moneter — Inflasi ' + infRate.toFixed(2) + '%/jam', infDesc);
+      infDesc.push(tag('var(--cyan)', '↳ Note:') + ' Mild inflation (' + infRate.toFixed(2) + '%/hr) is normal in a growing economy. Monitor to keep it below 1%.');
+      mkIss('y', '③ Monetary Stability — Inflation ' + infRate.toFixed(2) + '%/hr', infDesc);
     } else if (infRate < -0.5) {
       score -= 15; infDesc.push('');
-      infDesc.push(tag(sevC.r, '⚠ Analisis:') + ' Terjadi kontraksi moneter signifikan. Koin diserap lebih cepat dari yang diciptakan. Player akan merasa penghasilan mereka tidak cukup, yang bisa menurunkan aktivitas ekonomi secara keseluruhan.');
-      infDesc.push(tag('var(--cyan)', '↳ Rekomendasi:') + ' (1) Kurangi tax/fee sementara. (2) Tambah sumber income baru. (3) Berikan stimulus berupa event bonus.');
-      mkIss('r', '③ Stabilitas Moneter — Deflasi ' + Math.abs(infRate).toFixed(2) + '%/jam', infDesc);
+      infDesc.push(tag(sevC.r, '⚠ Analysis:') + ' Significant monetary contraction detected. Coins are being absorbed faster than created. Players may feel their earnings are insufficient, which can slow overall economic activity.');
+      infDesc.push(tag('var(--cyan)', '↳ Recommendation:') + ' (1) Temporarily reduce taxes/fees. (2) Add new income sources. (3) Provide stimulus via bonus events.');
+      mkIss('r', '③ Monetary Stability — Deflation ' + Math.abs(infRate).toFixed(2) + '%/hr', infDesc);
     } else if (infRate < -0.1) {
       score -= 5; infDesc.push('');
-      infDesc.push(tag('var(--cyan)', '↳ Catatan:') + ' Deflasi ringan terdeteksi. Pantau apakah tren ini berlanjut.');
-      mkIss('y', '③ Stabilitas Moneter — Deflasi ringan', infDesc);
+      infDesc.push(tag('var(--cyan)', '↳ Note:') + ' Mild deflation detected. Monitor whether this trend continues.');
+      mkIss('y', '③ Monetary Stability — Mild deflation', infDesc);
     } else { mkIss('g', '③ Stabilitas Moneter — Ekuilibrium', infDesc); }
 
     // ── 4. VELOCITY OF MONEY ──
     var velDesc = [];
-    velDesc.push('Mengacu pada persamaan Fisher (MV=PQ): Velocity mengukur seberapa sering uang berpindah tangan. Volume terakhir: Bank ' + num(bv) + ' + Auction ' + num(av) + ' = ' + num(bv + av) + ' dari supply ' + num(ct) + '.');
-    velDesc.push('V = ' + tag(vel < 0.001 ? sevC.y : sevC.g, vel.toFixed(6)) + '. ' + (vel < 0.001 ? 'Velocity sangat rendah — ekonomi mengalami "liquidity trap". Player memiliki koin tapi tidak membelanjakannya. Uang yang tidak berputar sama saja dengan uang yang tidak ada.' : vel < 0.01 ? 'Velocity rendah — aktivitas perdagangan terbatas. Ekonomi bergerak, tapi lambat.' : 'Velocity sehat — uang berputar aktif, menandakan ekonomi yang dinamis dan partisipatif.'));
+    velDesc.push('Based on Fisher\'s equation (MV=PQ): Velocity measures how often money changes hands. Recent volume: Bank ' + num(bv) + ' + Auction ' + num(av) + ' = ' + num(bv + av) + ' out of supply ' + num(ct) + '.');
+    velDesc.push('V = ' + tag(vel < 0.001 ? sevC.y : sevC.g, vel.toFixed(6)) + '. ' + (vel < 0.001 ? 'Very low velocity — the economy is in a "liquidity trap". Players hold coins but do not spend them. Idle money has no economic effect.' : vel < 0.01 ? 'Low velocity — trading activity is limited. The economy is moving, but slowly.' : 'Healthy velocity — money circulates actively, indicating a dynamic and participatory economy.'));
     if (vel < 0.001) {
       score -= 10; velDesc.push('');
-      velDesc.push(tag('var(--cyan)', '↳ Rekomendasi:') + ' (1) Buat insentif untuk bertransaksi — misalnya cashback kecil per transaksi auction. (2) Perkenalkan limited-time items yang mendorong urgensi belanja. (3) Kurangi friction: turunkan fee auction sementara untuk mendorong partisipasi.');
+      velDesc.push(tag('var(--cyan)', '↳ Recommendation:') + ' (1) Create incentives to trade — such as small cashback per auction transaction. (2) Introduce limited-time items to encourage spending urgency. (3) Reduce friction: temporarily lower auction fees to boost participation.');
       mkIss('y', '④ Velocity of Money — ' + vel.toFixed(4), velDesc);
     } else { mkIss('g', '④ Velocity of Money — ' + vel.toFixed(4), velDesc); }
 
     // ── 5. DEMOGRAFI & TREN ──
     if (hrs > 0.1) {
       var popDesc = [];
-      popDesc.push('Populasi: ' + num(first.player_count) + ' → ' + num(last.player_count) + ' (' + tag(playerDelta >= 0 ? sevC.g : sevC.r, (playerDelta >= 0 ? '+' : '') + playerDelta) + ' dalam ' + hrs.toFixed(1) + ' jam). Median koin: ' + num(first.coin_median) + ' → ' + num(last.coin_median) + '.');
+      popDesc.push('Population: ' + num(first.player_count) + ' → ' + num(last.player_count) + ' (' + tag(playerDelta >= 0 ? sevC.g : sevC.r, (playerDelta >= 0 ? '+' : '') + playerDelta) + ' in ' + hrs.toFixed(1) + ' hours). Median coins: ' + num(first.coin_median) + ' → ' + num(last.coin_median) + '.');
       if (playerDelta > 0 && medDelta < 0) {
-        popDesc.push(tag(sevC.y, '↳ Catatan:') + ' Terjadi "dilution effect" — player baru masuk dengan saldo rendah, menekan median ke bawah. Ini wajar saat server tumbuh, namun perlu dipastikan jalur income yang memadai tersedia agar mereka tidak terjebak di strata bawah.');
+        popDesc.push(tag(sevC.y, '↳ Note:') + ' A "dilution effect" is occurring — new players enter with low balances, pulling the median down. This is normal as the server grows, but adequate income paths must be available so they don\'t get stuck at the bottom.');
       } else if (playerDelta > 0 && medDelta >= 0) {
-        popDesc.push(tag(sevC.g, '↳ Observasi:') + ' Pertumbuhan populasi diiringi kenaikan median — indikasi positif bahwa ekonomi mampu menyerap pemain baru tanpa penurunan standar hidup.');
+        popDesc.push(tag(sevC.g, '↳ Observation:') + ' Population growth is accompanied by a rising median — a positive sign that the economy can absorb new players without lowering living standards.');
       } else if (playerDelta <= 0) {
-        popDesc.push(tag(sevC.y, '↳ Observasi:') + ' Populasi stagnan atau menurun. Perlu evaluasi apakah ada faktor eksternal atau masalah retensi yang perlu ditangani.');
+        popDesc.push(tag(sevC.y, '↳ Observation:') + ' Population is stagnant or declining. Evaluate whether external factors or retention issues need attention.');
       }
       mkIss(playerDelta >= 0 && medDelta >= 0 ? 'g' : 'y', '⑤ Demografi & Tren — ' + (playerDelta >= 0 ? '+' : '') + playerDelta + ' player', popDesc);
     }
 
     // ── SCORE ──
     score = Math.max(0, Math.min(100, score));
-    var grade = score >= 80 ? 'SEHAT' : score >= 50 ? 'PERLU PERHATIAN' : 'KRITIS';
+    var grade = score >= 80 ? 'HEALTHY' : score >= 50 ? 'NEEDS ATTENTION' : 'CRITICAL';
     var gc = score >= 80 ? 'g' : score >= 50 ? 'y' : 'r';
     if (pill) { pill.textContent = grade + ' (' + score + '/100)'; pill.className = 'pill ' + gc; }
 
@@ -3294,8 +3294,8 @@
     var h = '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">';
     var meters = [
       { label: 'Gini', val: gini.toFixed(3), sev: gini >= 0.8 ? 'r' : gini >= 0.5 ? 'y' : 'g' },
-      { label: 'Daya Beli', val: pp.toFixed(2) + '%', sev: pp < 0.5 ? 'r' : pp < 2 ? 'y' : 'g' },
-      { label: 'Inflasi', val: infRate.toFixed(2) + '%/jam', sev: Math.abs(infRate) > 1 ? 'r' : Math.abs(infRate) > 0.1 ? 'y' : 'g' },
+      { label: 'Purchasing Power', val: pp.toFixed(2) + '%', sev: pp < 0.5 ? 'r' : pp < 2 ? 'y' : 'g' },
+      { label: 'Inflation', val: infRate.toFixed(2) + '%/hr', sev: Math.abs(infRate) > 1 ? 'r' : Math.abs(infRate) > 0.1 ? 'y' : 'g' },
       { label: 'Velocity', val: vel.toFixed(4), sev: vel < 0.001 ? 'y' : 'g' },
       { label: 'Skor', val: score + '/100', sev: gc }
     ];
@@ -3523,20 +3523,20 @@
     if (resetBtn) resetBtn.addEventListener('click', async function () {
       var pw = prompt('🔒 Password admin:');
       if (pw !== 'wahyu1234') { if (pw !== null) alert('❌ Password salah.'); return; }
-      if (!confirm('⚠ Hapus SEMUA data chart history?\n\nChart akan mulai dari data baru setelah BDS sync berikutnya (~5 menit).\n\nTindakan ini PERMANEN!')) return;
+      if (!confirm('⚠ Delete ALL chart history data?\n\nThe chart will start from fresh data after the next BDS sync (~5 minutes).\n\nThis action is PERMANENT!')) return;
       resetBtn.disabled = true; resetBtn.textContent = '⏳ Menghapus...';
       try {
         var dr = await fetch(SB_URL + '/rest/v1/economy_history?id=gte.0', {
           method: 'DELETE',
           headers: { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' }
         });
-        if (!dr.ok) { alert('Gagal: HTTP ' + dr.status); resetBtn.disabled = false; resetBtn.textContent = '🗑 RESET'; return; }
+        if (!dr.ok) { alert('Failed: HTTP ' + dr.status); resetBtn.disabled = false; resetBtn.textContent = '🗑 RESET'; return; }
         try { localStorage.removeItem(_trendCacheKey()); ['day','week','month'].forEach(function(r){localStorage.removeItem(CACHE_TREND_PFX+r)}); } catch(e){}
         _outlierWarnShown = false;
         var w = document.getElementById('outlier-warn'); if (w) w.remove();
-        alert('✅ Semua data chart berhasil dihapus.\n\nTunggu ~5 menit untuk sync BDS pertama.');
+        alert('✅ All chart data has been deleted.\n\nWait ~5 minutes for the first BDS sync.');
         _trendData = []; _candles = []; _stopLiveTick(); drawTrendChart(); renderTrendVitals();
-      } catch (e) { alert('Gagal: ' + e); }
+      } catch (e) { alert('Failed: ' + e); }
       resetBtn.disabled = false; resetBtn.textContent = '🗑 RESET';
     });
   }

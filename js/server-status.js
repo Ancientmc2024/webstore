@@ -42,13 +42,13 @@ async function fetchServerStatus() {
   const now = Date.now();
   if (now - _lastRefreshTime < 10000 && _lastRefreshTime !== 0) {
     const wait = Math.ceil((10000 - (now - _lastRefreshTime)) / 1000);
-    if (btn) btn.textContent = `↻ TUNGGU ${wait}s...`;
+    if (btn) btn.textContent = `↻ WAIT ${wait}s...`;
     setTimeout(() => { if (btn) btn.textContent = '↻ REFRESH STATUS'; }, wait * 1000);
     return;
   }
   _lastRefreshTime = now;
 
-  if (btn) { btn.textContent = '↻ MEMUAT...'; btn.disabled = true; }
+  if (btn) { btn.textContent = '↻ LOADING...'; btn.disabled = true; }
 
   // Baca IP secara dinamis saat fetch — bukan saat script load
   const SERVER_HOST = getServerHost();
@@ -116,18 +116,18 @@ async function fetchServerStatus() {
       if (onlineEl) onlineEl.textContent = '0';
 
       const addrEl = document.getElementById('server-address-display');
-      if (addrEl) addrEl.textContent = `${SERVER_HOST} — Server sedang mati`;
+      if (addrEl) addrEl.textContent = `${SERVER_HOST} — Server is offline`;
 
       const listWrap = document.getElementById('player-list-wrap');
       if (listWrap) listWrap.style.display = 'none';
     }
 
     // Update timestamp
-    const timeStr = new Date().toLocaleTimeString('id-ID');
+    const timeStr = new Date().toLocaleTimeString('en-US');
     const uptime  = document.getElementById('uptime-display');
     const lastUpd = document.getElementById('last-updated-text');
     if (uptime)  uptime.textContent  = timeStr;
-    if (lastUpd) lastUpd.textContent = `Terakhir diperbarui: ${timeStr} WIB • Auto-refresh setiap 60 detik`;
+    if (lastUpd) lastUpd.textContent = `Last updated: ${timeStr} • Auto-refresh every 60 seconds`;
 
   } catch (err) {
     clearTimeout(fetchTimeout);
@@ -140,11 +140,11 @@ async function fetchServerStatus() {
 
     if (_lastServerData && _lastFetchTime) {
       const minsAgo = Math.round((Date.now() - _lastFetchTime) / 60000);
-      if (lastUpd) lastUpd.textContent = `Gagal refresh — data dari ${minsAgo} menit lalu • Coba refresh manual`;
-      if (addrEl)  addrEl.textContent  = `${getServerHost()}:${getServerPort()} (data lama)`;
+      if (lastUpd) lastUpd.textContent = `Refresh failed — data from ${minsAgo} min ago • Try manual refresh`;
+      if (addrEl)  addrEl.textContent  = `${getServerHost()}:${getServerPort()} (cached data)`;
     } else {
-      if (lastUpd) lastUpd.textContent = 'Gagal mengambil data — coba refresh manual';
-      if (addrEl)  addrEl.textContent  = 'Tidak dapat terhubung ke API';
+      if (lastUpd) lastUpd.textContent = 'Failed to fetch data — try manual refresh';
+      if (addrEl)  addrEl.textContent  = 'Unable to connect to API';
     }
 
   } finally {

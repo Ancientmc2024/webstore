@@ -58,9 +58,9 @@ return _sbSyncTs>0&&(Date.now()-_sbSyncTs)<CACHE_FRESH_MS;
 
 async function fetchStatus(){
 const now=Date.now(),btn=$('rbtn');
-if(now-last<CD&&last!==0){toast(`Tunggu ${Math.ceil((CD-(now-last))/1000)}s...`);return}
+if(now-last<CD&&last!==0){toast(`Wait ${Math.ceil((CD-(now-last))/1000)}s...`);return}
 last=now;btn.disabled=true;btn.classList.add('sp');
-$('s-label').textContent='MEMUAT...';$('s-label').className='sl ld';$('s-orb').className='orb ld';
+$('s-label').textContent='LOADING...';$('s-label').className='sl ld';$('s-orb').className='orb ld';
 
 // Fetch Supabase in parallel (same as monitor-page.js §7.4)
 const sbPromise=fetchSBSync();
@@ -89,7 +89,7 @@ $('s-on').textContent=on;$('s-max').textContent=mx;$('s-ver').textContent=ver;
 const pc=$('p-card'),pl=$('p-list'),pn=$('p-cnt');
 const sbNames=_sbPlayers.length>0?_sbPlayers:(data.players?.list??[]);
 if(sbNames.length>0)tags(sbNames,pc,pl,pn);
-else if(on>0){pn.textContent=on;pl.innerHTML='<div class="np">Nama pemain tidak tersedia</div>';pc.style.display='';}
+else if(on>0){pn.textContent=on;pl.innerHTML='<div class="np">Player names unavailable</div>';pc.style.display='';}
 else pc.style.display='none';
 mcsOK=true;
 }else{
@@ -105,18 +105,18 @@ $('s-on').textContent=sbCount;$('s-max').textContent=mx;$('s-ver').textContent=v
 // Show player list from Supabase
 const pc=$('p-card'),pl=$('p-list'),pn=$('p-cnt');
 if(_sbPlayers.length>0)tags(_sbPlayers,pc,pl,pn);
-else if(sbCount>0){pn.textContent=sbCount;pl.innerHTML='<div class="np">Nama pemain tidak tersedia</div>';pc.style.display='';}
+else if(sbCount>0){pn.textContent=sbCount;pl.innerHTML='<div class="np">Player names unavailable</div>';pc.style.display='';}
 else pc.style.display='none';
 mcsOK=true;
 }else{
 // Both sources say offline → truly offline
 $('s-orb').className='orb off';$('s-label').textContent='OFFLINE';$('s-label').className='sl off';
-$('s-addr').textContent=`${HOST} — Server sedang mati`;
+$('s-addr').textContent=`${HOST} — Server is offline`;
 $('s-on').textContent='0';$('s-max').textContent='—';$('s-ver').textContent='—';
 $('p-card').style.display='none';
 }
 }
-$('s-upd').textContent=`Diperbarui ${new Date().toLocaleTimeString('id-ID')} WIB · Auto 60s`;
+$('s-upd').textContent=`Updated ${new Date().toLocaleTimeString('en-US')} · Auto 60s`;
 }catch{
 clearTimeout(to);
 // mcsrvstat transport fail — check Supabase fallback
@@ -132,57 +132,57 @@ $('s-lat').textContent='—';
 // Show player list from Supabase
 const pc=$('p-card'),pl=$('p-list'),pn=$('p-cnt');
 if(_sbPlayers.length>0)tags(_sbPlayers,pc,pl,pn);
-else if(sbCount>0){pn.textContent=sbCount;pl.innerHTML='<div class="np">Nama pemain tidak tersedia</div>';pc.style.display='';}
+else if(sbCount>0){pn.textContent=sbCount;pl.innerHTML='<div class="np">Player names unavailable</div>';pc.style.display='';}
 else pc.style.display='none';
-$('s-upd').textContent=`Diperbarui ${new Date().toLocaleTimeString('id-ID')} WIB (cached) · Auto 60s`;
+$('s-upd').textContent=`Updated ${new Date().toLocaleTimeString('en-US')} (cached) · Auto 60s`;
 }else{
 // Both sources failed → truly offline/unreachable
 $('s-orb').className='orb off';$('s-label').textContent='ERROR';
-$('s-label').className='sl off';$('s-upd').textContent='Gagal — coba refresh';
-$('s-addr').textContent='Tidak dapat terhubung';
+$('s-label').className='sl off';$('s-upd').textContent='Failed — try refreshing';
+$('s-addr').textContent='Unable to connect';
 }
 }finally{btn.disabled=false;btn.classList.remove('sp')}
 }
 
 function fmtT(ms){
-if(ms<=0)return'Reset segera';
+if(ms<=0)return'Resetting soon';
 const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);
-return d>0?`${d}h ${h}j lagi`:h>0?`${h}j ${m}m lagi`:`${m}m lagi`;
+return d>0?`${d}d ${h}h left`:h>0?`${h}h ${m}m left`:`${m}m left`;
 }
 
 function renderLB(cat){
 const tbl=$('lb-tbl'),me=$('lb-meta');
-if(!lbE.length){tbl.innerHTML='<div class="emp">Belum ada data leaderboard</div>';if(me)me.textContent='';return}
+if(!lbE.length){tbl.innerHTML='<div class="emp">No leaderboard data yet</div>';if(me)me.textContent='';return}
 let s;
 if(cat==='score')s=[...lbE].sort((a,b)=>(b.score||0)-(a.score||0));
 else s=[...lbE].sort((a,b)=>(b[cat]||0)-(a[cat]||0));
-const u={score:'pts',kills:'kills',mined:'blok',placed:'blok',pvp:'kills'}[cat]||'pts';
+const u={score:'pts',kills:'kills',mined:'blocks',placed:'blocks',pvp:'kills'}[cat]||'pts';
 tbl.innerHTML=s.slice(0,10).map((p,i)=>{
 const rc=i<3?['r1','r2','r3'][i]:'rn';
 const mk=i<3?MK[i]:`${i+1}`;
 const v=cat==='score'?(p.score||0):(p[cat]||0);
-const dt=cat==='score'?`K:${p.kills||0} · M:${(p.mined||0).toLocaleString('id-ID')} · B:${(p.placed||0).toLocaleString('id-ID')} · P:${p.pvp||0}`:'';
-return`<div class="row" style="animation:fs .3s ${i*35}ms ease both"><div class="rk ${rc}">${mk}</div><div><div class="nm">${esc(p.name)}</div>${dt?`<div class="dt">${dt}</div>`:''}</div><div class="scr"><span class="v">${v.toLocaleString('id-ID')}</span><span class="u">${u}</span></div></div>`;
+const dt=cat==='score'?`K:${p.kills||0} · M:${(p.mined||0).toLocaleString('en-US')} · B:${(p.placed||0).toLocaleString('en-US')} · P:${p.pvp||0}`:'';
+return`<div class="row" style="animation:fs .3s ${i*35}ms ease both"><div class="rk ${rc}">${mk}</div><div><div class="nm">${esc(p.name)}</div>${dt?`<div class="dt">${dt}</div>`:''}</div><div class="scr"><span class="v">${v.toLocaleString('en-US')}</span><span class="u">${u}</span></div></div>`;
 }).join('');
 if(me&&lbM.synced_at){
 const el=Date.now()-new Date(lbM.synced_at).getTime(),tl=Math.max(0,(lbM.time_left_ms||0)-el),sa=Math.round(el/6e4);
-me.textContent=`Reset: ${fmtT(tl)} · Sync: ${sa<1?'baru saja':sa+'m lalu'}`;
+me.textContent=`Reset: ${fmtT(tl)} · Sync: ${sa<1?'just now':sa+'m ago'}`;
 }
 }
 
 const GC={gem:'var(--cyan)',coin:'var(--gold)',totalPulls:'var(--ac)',ptPulls:'#c084fc',eqPulls:'var(--orange)'};
-const GU={gem:'Gem',coin:'Koin',totalPulls:'pull',ptPulls:'pull',eqPulls:'pull'};
+const GU={gem:'Gems',coin:'Coins',totalPulls:'pulls',ptPulls:'pulls',eqPulls:'pulls'};
 
 function renderG(cat){
 const tbl=$('g-tbl'),me=$('g-meta'),en=gD[cat]||[];
-if(!en.length){tbl.innerHTML='<div class="emp">Belum ada data gacha</div>';if(me)me.textContent='';return}
+if(!en.length){tbl.innerHTML='<div class="emp">No gacha data yet</div>';if(me)me.textContent='';return}
 const u=GU[cat]||'',c=GC[cat]||'var(--gold)';
 tbl.innerHTML=en.slice(0,10).map((p,i)=>{
 const rc=i<3?['r1','r2','r3'][i]:'rn',mk=i<3?MK[i]:`${i+1}`,v=p[cat]||0;
-const dt=cat==='gem'?`Pull: ${p.totalPulls||0}x`:cat==='coin'?`Gem: ${(p.gem||0).toLocaleString('id-ID')}`:cat==='totalPulls'?`PT:${p.ptPulls||0} · EQ:${p.eqPulls||0}`:'';
-return`<div class="row" style="animation:fs .3s ${i*35}ms ease both"><div class="rk ${rc}">${mk}</div><div><div class="nm">${esc(p.name)}</div>${dt?`<div class="dt">${dt}</div>`:''}</div><div class="scr"><span class="v" style="color:${c}">${v.toLocaleString('id-ID')}</span><span class="u">${u}</span></div></div>`;
+const dt=cat==='gem'?`Pulls: ${p.totalPulls||0}x`:cat==='coin'?`Gems: ${(p.gem||0).toLocaleString('en-US')}`:cat==='totalPulls'?`PT:${p.ptPulls||0} · EQ:${p.eqPulls||0}`:'';
+return`<div class="row" style="animation:fs .3s ${i*35}ms ease both"><div class="rk ${rc}">${mk}</div><div><div class="nm">${esc(p.name)}</div>${dt?`<div class="dt">${dt}</div>`:''}</div><div class="scr"><span class="v" style="color:${c}">${v.toLocaleString('en-US')}</span><span class="u">${u}</span></div></div>`;
 }).join('');
-if(me&&lbM.synced_at){const el=Date.now()-new Date(lbM.synced_at).getTime(),sa=Math.round(el/6e4);me.textContent=`Sync: ${sa<1?'baru saja':sa+'m lalu'}`}
+if(me&&lbM.synced_at){const el=Date.now()-new Date(lbM.synced_at).getTime(),sa=Math.round(el/6e4);me.textContent=`Sync: ${sa<1?'just now':sa+'m ago'}`}
 }
 
 async function fetchLB(){

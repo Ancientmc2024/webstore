@@ -37,7 +37,7 @@ async function doLogin() {
   errEl.style.display = 'none';
 
   if (!email || !pw) {
-    errEl.textContent = 'Email dan password wajib diisi.';
+    errEl.textContent = 'Email and password are required.';
     errEl.style.display = 'block';
     return;
   }
@@ -54,13 +54,13 @@ async function doLogin() {
 
     if (!authRes.ok) {
       const err = await authRes.json();
-      throw new Error(err.error_description || err.msg || 'Email atau password salah.');
+      throw new Error(err.error_description || err.msg || 'Incorrect email or password.');
     }
 
     const authData = await authRes.json();
     accessToken = authData.access_token;
     const userId = authData.user && authData.user.id;
-    if (!userId) throw new Error('Gagal mendapatkan data user.');
+    if (!userId) throw new Error('Failed to get user data.');
     adminEmail = (authData.user && authData.user.email) || '';
     adminUserId = userId;
 
@@ -71,7 +71,7 @@ async function doLogin() {
     const roles = await roleRes.json();
 
     if (!Array.isArray(roles) || !roles.length) {
-      throw new Error('Akun ini tidak terdaftar sebagai admin.');
+      throw new Error('This account is not registered as an admin.');
     }
 
     adminName = roles[0].display_name || email.split('@')[0];
@@ -93,7 +93,7 @@ async function doLogin() {
     errEl.style.display = 'block';
   } finally {
     btn.disabled = false;
-    btn.textContent = 'MASUK';
+    btn.textContent = 'SIGN IN';
   }
 }
 
@@ -148,13 +148,13 @@ $('topup-form').addEventListener('submit', async function (e) {
   const currency = $('currency').value;
   const note = $('note').value.trim();
 
-  if (!name) { toast('Nama player wajib diisi', false); return; }
-  if (/["\\]/.test(name) || name.includes('\n')) { toast('Nama mengandung karakter tidak valid', false); return; }
-  if (!amount || amount < 1) { toast('Jumlah minimal 1', false); return; }
-  if (amount > 100000) { toast('Jumlah maksimal 100.000', false); return; }
+  if (!name) { toast('Player name is required', false); return; }
+  if (/["\\]/.test(name) || name.includes('\n')) { toast('Name contains invalid characters', false); return; }
+  if (!amount || amount < 1) { toast('Minimum amount is 1', false); return; }
+  if (amount > 100000) { toast('Maximum amount is 100,000', false); return; }
 
   btn.disabled = true;
-  btn.textContent = 'MEMPROSES...';
+  btn.textContent = 'PROCESSING...';
 
   try {
     const payload = {
@@ -178,13 +178,13 @@ $('topup-form').addEventListener('submit', async function (e) {
       setTimeout(fetchHistory, 2000);
     } else {
       const err = await r.text();
-      toast('Gagal: ' + err.substring(0, 100), false);
+      toast('Failed: ' + err.substring(0, 100), false);
     }
   } catch (ex) {
     toast('Error: ' + ex.message, false);
   } finally {
     btn.disabled = false;
-    btn.textContent = 'KIRIM TOPUP';
+    btn.textContent = 'SEND TOPUP';
   }
 });
 
@@ -195,7 +195,7 @@ async function fetchHistory() {
     const r = await fetch(EP + '?order=created_at.desc&limit=30',
       { headers: authHeaders() });
     const rows = await r.json();
-    if (!rows.length) { el.innerHTML = '<div class="emp">Belum ada riwayat topup</div>'; return; }
+    if (!rows.length) { el.innerHTML = '<div class="emp">No topup history yet</div>'; return; }
     var _iSvg = {
       gem: '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="vertical-align:-1px"><path d="M6 3h12l4 6-10 13L2 9z"/><path d="M2 9h20"/></svg>',
       box: '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-1px"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/><path d="M3.27 6.96L12 12.01l8.73-5.05"/><path d="M12 22.08V12"/></svg>',
@@ -210,31 +210,31 @@ async function fetchHistory() {
       var isOnline = (rm.indexOf('(online') >= 0);
       var isOffline = (!isOnline && rm.indexOf('(offline') >= 0);
       if (st === 'done') {
-        if (isOnline) { stCls = 'online'; stLabel = _iSvg.gem + ' Masuk'; }
-        else if (isOffline) { stCls = 'queued'; stLabel = _iSvg.box + ' Antri'; }
-        else { stCls = 'done'; stLabel = _iSvg.ok + ' Selesai'; }
+        if (isOnline) { stCls = 'online'; stLabel = _iSvg.gem + ' Delivered'; }
+        else if (isOffline) { stCls = 'queued'; stLabel = _iSvg.box + ' Queued'; }
+        else { stCls = 'done'; stLabel = _iSvg.ok + ' Done'; }
       } else if (st === 'failed') {
-        stCls = 'failed'; stLabel = _iSvg.no + ' Gagal';
+        stCls = 'failed'; stLabel = _iSvg.no + ' Failed';
       } else {
         stCls = 'pending'; stLabel = _iSvg.hr + ' Server...';
       }
-      var cur = h.currency === 'coin' ? 'Koin' : 'Gem';
+      var cur = h.currency === 'coin' ? 'Coins' : 'Gems';
       var curCls = h.currency === 'coin' ? 'coin' : 'gem';
       var ago = timeAgo(h.created_at);
       var noteAdminMatch = (h.admin_note || '').match(/\[([^\]]+)\]$/);
       var adminLabel = noteAdminMatch ? noteAdminMatch[1] : (h.admin_key && h.admin_key !== 'laughtale-topup' ? h.admin_key : '');
-      var admin = adminLabel ? ' \u00b7 oleh ' + esc(adminLabel) : '';
+      var admin = adminLabel ? ' \u00b7 by ' + esc(adminLabel) : '';
       var dInfo = '';
-      if (st === 'done' && rm.indexOf('delivered on login') >= 0) dInfo = _iSvg.ok + ' Masuk saat login';
-      else if (st === 'done' && isOnline) dInfo = _iSvg.ok + ' Diterima langsung saat online';
-      else if (st === 'done' && isOffline) dInfo = _iSvg.box + ' Tercatat, masuk saat login';
-      else if (st === 'pending') dInfo = _iSvg.hr + ' Menunggu server (~30 dtk)';
-      else if (st === 'failed') dInfo = rm ? esc(rm) : 'Gagal diproses';
-      else if (st === 'done') dInfo = _iSvg.ok + ' Berhasil diproses';
+      if (st === 'done' && rm.indexOf('delivered on login') >= 0) dInfo = _iSvg.ok + ' Delivered on login';
+      else if (st === 'done' && isOnline) dInfo = _iSvg.ok + ' Delivered directly while online';
+      else if (st === 'done' && isOffline) dInfo = _iSvg.box + ' Recorded, delivered on login';
+      else if (st === 'pending') dInfo = _iSvg.hr + ' Waiting for server (~30s)';
+      else if (st === 'failed') dInfo = rm ? esc(rm) : 'Processing failed';
+      else if (st === 'done') dInfo = _iSvg.ok + ' Successfully processed';
       var cancelBtn = '';
       var canCancel = (st === 'pending') || isOffline;
       if (canCancel) {
-        cancelBtn = '<button class="h-cancel" onclick="window._cancelTopup(\'' + h.id + '\')" title="Batalkan topup ini">' +
+        cancelBtn = '<button class="h-cancel" onclick="window._cancelTopup(\'' + h.id + '\')" title="Cancel this topup">' +
           '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>' +
           'CANCEL</button>';
       }
@@ -253,7 +253,7 @@ async function fetchHistory() {
 
 // ── Cancel topup ──
 window._cancelTopup = async function(id) {
-  if (!confirm('Batalkan topup ini? Entry akan dihapus dari antrian.')) return;
+  if (!confirm('Cancel this topup? The entry will be removed from the queue.')) return;
   try {
     const res = await fetch(EP + '?id=eq.' + id, {
       method: 'DELETE',
@@ -261,10 +261,10 @@ window._cancelTopup = async function(id) {
     });
     if (!res.ok) {
       const errText = await res.text();
-      toast('Gagal cancel: ' + errText, false);
+      toast('Cancel failed: ' + errText, false);
       return;
     }
-    toast('Topup dibatalkan');
+    toast('Topup cancelled');
     fetchHistory();
   } catch (ex) {
     toast('Error: ' + ex.message, false);
@@ -302,7 +302,7 @@ async function fetchGemOrders() {
     });
 
     if (!gems.length) {
-      el.innerHTML = '<div class="emp">Tidak ada order gem pending</div>';
+      el.innerHTML = '<div class="emp">No pending gem orders</div>';
       return;
     }
 
@@ -318,7 +318,7 @@ async function fetchGemOrders() {
           '<div class="go-meta">' + shortId + ' · ' + esc(o.item_name || '?') + ' · ' + price + ' · ' + ago + '</div>' +
         '</div>' +
         '<div class="go-amount"><b>' + fmt(qty) + '</b> Gem</div>' +
-        '<button class="go-btn go-btn-send" onclick="processGemOrder(\'' + esc(o.id) + '\')" title="Kirim ' + qty + ' Gem ke ' + name + '">KIRIM</button>' +
+        '<button class="go-btn go-btn-send" onclick="processGemOrder(\'' + esc(o.id) + '\')" title="Send ' + qty + ' Gems to ' + name + '">SEND</button>' +
       '</div>';
     }).join('');
   } catch (ex) {
@@ -331,14 +331,14 @@ async function processGemOrder(orderId) {
   try {
     const r = await fetch(ORDERS_EP + '?id=eq.' + orderId + '&select=*', { headers: authHeaders() });
     const rows = await r.json();
-    if (!rows || !rows.length) { toast('Order tidak ditemukan', false); return; }
+    if (!rows || !rows.length) { toast('Order not found', false); return; }
     const o = rows[0];
 
     var playerName = (o.username || '').trim();
-    if (!playerName || playerName === 'Anonim') { toast('Username Minecraft kosong, tidak bisa topup', false); return; }
+    if (!playerName || playerName === 'Anonim' || playerName === 'Anonymous') { toast('Minecraft username is empty, cannot topup', false); return; }
 
     var amount = parseInt(o.qty) || 0;
-    if (amount <= 0) { toast('Jumlah gem = 0', false); return; }
+    if (amount <= 0) { toast('Gem amount = 0', false); return; }
 
     // Disable button
     var btn = document.querySelector('#go-' + orderId + ' .go-btn');
@@ -349,8 +349,8 @@ async function processGemOrder(orderId) {
     var checkR = await fetch(EP + '?admin_note=like.*' + encodeURIComponent(noteTag) + '*&limit=1', { headers: authHeaders() });
     var existing = await checkR.json();
     if (existing && existing.length > 0) {
-      toast('Topup sudah pernah dikirim untuk order ini', false);
-      if (btn) { btn.disabled = false; btn.textContent = 'KIRIM'; }
+      toast('Topup already sent for this order', false);
+      if (btn) { btn.disabled = false; btn.textContent = 'SEND'; }
       return;
     }
 
@@ -369,7 +369,7 @@ async function processGemOrder(orderId) {
       headers: authHeaders({ 'Content-Type': 'application/json', Prefer: 'return=minimal' }),
       body: JSON.stringify(payload),
     });
-    if (!insertR.ok) { toast('Gagal insert topup: ' + (await insertR.text()).substring(0, 80), false); return; }
+    if (!insertR.ok) { toast('Failed to insert topup: ' + (await insertR.text()).substring(0, 80), false); return; }
 
     // Mark order as selesai
     var completedAt = new Date().toISOString();
@@ -428,7 +428,7 @@ async function processGemOrder(orderId) {
   } catch (ex) {
     toast('Error: ' + ex.message, false);
     var btn2 = document.querySelector('#go-' + orderId + ' .go-btn');
-    if (btn2) { btn2.disabled = false; btn2.textContent = 'KIRIM'; }
+    if (btn2) { btn2.disabled = false; btn2.textContent = 'SEND'; }
   }
 }
 window.processGemOrder = processGemOrder;

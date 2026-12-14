@@ -17,7 +17,7 @@
   ════════════════════════════════════════════════════════ */
 
   function fmtPrice(p) {
-    if (p === 0) return '<span style="color:#17dd62">GRATIS</span>';
+    if (p === 0) return '<span style="color:#17dd62">FREE</span>';
     return 'Rp\u00a0' + p.toLocaleString('id-ID');
   }
 
@@ -42,7 +42,7 @@
     if (!gridEl || !items || !items.length) return;
 
     const tabsEl    = document.getElementById('shop-tabs');
-    const activeCat = tabsEl?.querySelector('.shop-tab.active')?.dataset.cat || 'Semua';
+    const activeCat = tabsEl?.querySelector('.shop-tab.active')?.dataset.cat || 'All';
 
     /* Gunakan shopBuildCard dari shop.js agar animasi SVG tetap muncul */
     if (typeof window.shopBuildCard === 'function') {
@@ -70,8 +70,8 @@
           <div class="shop-card-footer">
             <div class="shop-card-price">${fmtPrice(p)}${origHtml}</div>
             ${sold
-              ? `<button class="shop-btn shop-btn-sold" disabled>HABIS</button>`
-              : `<button class="shop-btn shop-btn-buy" onclick="shopOpenModal(${item.id})">Pesan</button>`}
+              ? `<button class="shop-btn shop-btn-sold" disabled>OUT OF STOCK</button>`
+              : `<button class="shop-btn shop-btn-buy" onclick="shopOpenModal(${item.id})">Order</button>`}
           </div>
         </div>`;
       }).join('');
@@ -89,12 +89,12 @@
         btn.classList.add('active');
         const cat = btn.dataset.cat;
         gridEl.querySelectorAll('.shop-card').forEach(c => {
-          c.style.display = (cat === 'Semua' || c.dataset.category === cat) ? '' : 'none';
+          c.style.display = (cat === 'All' || cat === 'Semua' || c.dataset.category === cat) ? '' : 'none';
         });
       });
     }
 
-    if (activeCat && activeCat !== 'Semua') {
+    if (activeCat && activeCat !== 'All' && activeCat !== 'Semua') {
       gridEl.querySelectorAll('.shop-card').forEach(c => {
         c.style.display = c.dataset.category === activeCat ? '' : 'none';
       });
@@ -116,7 +116,7 @@
     if (heroIpText) heroIpText.textContent = ip;
 
     const addrEl = document.getElementById('server-address-display');
-    if (addrEl && addrEl.textContent.includes('Memuat')) addrEl.textContent = ip;
+    if (addrEl && (addrEl.textContent.includes('Memuat') || addrEl.textContent.includes('Loading'))) addrEl.textContent = ip;
 
     document.querySelectorAll('.stat-label').forEach(el => {
       if (el.textContent.trim() === 'Season') {
@@ -148,12 +148,12 @@
   function showMaintenance(cfg) {
     const overlay = document.getElementById('maintenance-overlay');
     if (!overlay) return;
-    const msg     = cfg.maintenance_message || 'Server sedang dalam pemeliharaan.';
+    const msg     = cfg.maintenance_message || 'The server is currently under maintenance.';
     const contact = cfg.maintenance_contact || '';
     let etaText   = '';
     if (cfg.maintenance_eta) {
       try {
-        etaText = new Date(cfg.maintenance_eta).toLocaleString('id-ID', {
+        etaText = new Date(cfg.maintenance_eta).toLocaleString('en-US', {
           dateStyle: 'long', timeStyle: 'short'
         });
       } catch (e) { etaText = cfg.maintenance_eta; }
@@ -161,9 +161,9 @@
     const msgEl = document.getElementById('maint-msg');
     if (msgEl) msgEl.textContent = msg;
     const etaEl = document.getElementById('maint-eta');
-    if (etaEl) { etaEl.textContent = etaText ? 'Estimasi selesai: ' + etaText : ''; etaEl.style.display = etaText ? 'block' : 'none'; }
+    if (etaEl) { etaEl.textContent = etaText ? 'Estimated completion: ' + etaText : ''; etaEl.style.display = etaText ? 'block' : 'none'; }
     const conEl = document.getElementById('maint-contact');
-    if (conEl) { conEl.textContent = contact ? 'Kontak: ' + contact : ''; conEl.style.display = contact ? 'block' : 'none'; }
+    if (conEl) { conEl.textContent = contact ? 'Contact: ' + contact : ''; conEl.style.display = contact ? 'block' : 'none'; }
     overlay.style.display        = 'flex';
     document.body.style.overflow = 'hidden';
   }
@@ -307,7 +307,7 @@
         let shopMeta = {};
         try { shopMeta = cfgRow?.value ? JSON.parse(cfgRow.value) : {}; } catch(e) {}
 
-        const cats = ['Semua'];
+        const cats = ['All'];
         mapped.forEach(i => { if (!cats.includes(i.category)) cats.push(i.category); });
         const categories = shopMeta.categories || cats;
 

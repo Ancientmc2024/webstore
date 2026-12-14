@@ -32,7 +32,7 @@
 
   var startTime = Date.now();
   var msgInterval;
-  var messages = ['MEMUAT ASET...', 'MENYAMBUNGKAN...', 'MENYIAPKAN SERVER...', 'SELAMAT DATANG!'];
+  var messages = ['LOADING ASSETS...', 'CONNECTING...', 'PREPARING SERVER...', 'WELCOME!'];
   var idx = 0;
 
   // Faster cycling of messages for active and responsive feel
@@ -77,7 +77,7 @@
     if (dismissed) return;
     dismissed = true;
     clearInterval(msgInterval);
-    if (status) status.textContent = 'SELAMAT DATANG!';
+    if (status) status.textContent = 'WELCOME!';
     screen.classList.add('fade-out');
     setTimeout(function() {
       screen.style.display = 'none';
