@@ -1,4 +1,4 @@
-/* ============================================================
+﻿/* ============================================================
    RESET & BASE
 ============================================================ */
 *,
@@ -30,16 +30,16 @@
  * Hemat 107 KB download di mobile (italic jarang dipakai). */
 
 :root {
-    --green: #a855f7; /* NOTE: nama "green" adalah legacy — warnanya ungu/purple (#a855f7). Jangan ganti agar tidak break JS & CSS lain */
-    --accent: #a855f7; /* alias modern — gunakan --accent untuk code baru */
-    --emerald: #a855f7; /* legacy alias */
-    --green2: #7c3aed;
-    --diamond: #c084fc;
+    --green: #E53E3E; /* NOTE: nama "green" adalah legacy — warnanya ungu/purple (#E53E3E). Jangan ganti agar tidak break JS & CSS lain */
+    --accent: #E53E3E; /* alias modern — gunakan --accent untuk code baru */
+    --emerald: #E53E3E; /* legacy alias */
+    --green2: #B91C1C;
+    --diamond: #F87171;
     --gold: #f4c430;
     --redstone: #ff3a3a;
-    --purple: #a855f7;
-    --bg: #0d1117;
-    --bg2: #111827;
+    --purple: #E53E3E;
+    --bg: #0b0404;
+    --bg2: #1c0909;
     --bg3: #161f2e;
     --border: rgba(255, 255, 255, 0.08);
     --text: #e8eaf0;
@@ -129,8 +129,8 @@ a {
     pointer-events: none;
     z-index: 0;
     background-image:
-        linear-gradient(rgba(168, 85, 247, 0.025) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(168, 85, 247, 0.025) 1px, transparent 1px);
+        linear-gradient(rgba(229, 62, 62, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(229, 62, 62, 0.025) 1px, transparent 1px);
     background-size: 48px 48px;
 }
 canvas#bg-canvas {
@@ -156,7 +156,7 @@ nav {
     background: rgba(8, 7, 14, 0.6);
     backdrop-filter: blur(32px) saturate(180%) brightness(0.85);
     -webkit-backdrop-filter: blur(32px) saturate(180%) brightness(0.85);
-    border-bottom: 1px solid rgba(168, 85, 247, 0.08);
+    border-bottom: 1px solid rgba(229, 62, 62, 0.08);
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -182,9 +182,9 @@ nav {
 }
 nav.scrolled {
     background: rgba(6, 5, 11, 0.92);
-    border-color: rgba(168, 85, 247, 0.15);
+    border-color: rgba(229, 62, 62, 0.15);
     box-shadow:
-        0 1px 0 rgba(168, 85, 247, 0.1),
+        0 1px 0 rgba(229, 62, 62, 0.1),
         0 8px 40px rgba(0, 0, 0, 0.55),
         0 2px 12px rgba(0, 0, 0, 0.3);
     backdrop-filter: blur(40px) saturate(200%) brightness(0.8);

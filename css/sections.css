@@ -1,9 +1,9 @@
-/* Subtle top gradient accent */
+﻿/* Subtle top gradient accent */
 .status-main-card::before {
     content: "";
     position: absolute;
     inset: 0;
-    background: radial-gradient(ellipse 70% 55% at 50% 0%, rgba(168, 85, 247, 0.07) 0%, transparent 70%);
+    background: radial-gradient(ellipse 70% 55% at 50% 0%, rgba(229, 62, 62, 0.07) 0%, transparent 70%);
     pointer-events: none;
 }
 
@@ -13,7 +13,7 @@
     left: 0;
     right: 0;
     height: 1.5px;
-    background: linear-gradient(90deg, transparent 0%, rgba(168, 85, 247, 0.5) 50%, transparent 100%);
+    background: linear-gradient(90deg, transparent 0%, rgba(229, 62, 62, 0.5) 50%, transparent 100%);
     animation: scanDown 3.5s linear infinite;
     pointer-events: none;
     z-index: 1;
@@ -50,14 +50,14 @@
         background 0.2s;
 }
 .rule-card:hover {
-    border-color: rgba(168, 85, 247, 0.35);
-    background: rgba(168, 85, 247, 0.04);
+    border-color: rgba(229, 62, 62, 0.35);
+    background: rgba(229, 62, 62, 0.04);
 }
 .rule-num {
     font-family: "Nunito", sans-serif;
     font-weight: 800;
     font-size: clamp(0.9rem, 2vw, 1.1rem);
-    color: rgba(168, 85, 247, 0.4);
+    color: rgba(229, 62, 62, 0.4);
     flex-shrink: 0;
     line-height: 1;
     min-width: 20px;
@@ -146,8 +146,8 @@
 }
 .shop-tab.active,
 .shop-tab:hover {
-    background: rgba(168, 85, 247, 0.1);
-    border-color: rgba(168, 85, 247, 0.3);
+    background: rgba(229, 62, 62, 0.1);
+    border-color: rgba(229, 62, 62, 0.3);
     color: var(--green);
 }
 .shop-grid {
@@ -339,8 +339,8 @@
 .qris-note {
     font-size: clamp(0.8rem, 1.8vw, 0.85rem);
     color: var(--text-muted);
-    background: rgba(168, 85, 247, 0.05);
-    border: 1px solid rgba(168, 85, 247, 0.15);
+    background: rgba(229, 62, 62, 0.05);
+    border: 1px solid rgba(229, 62, 62, 0.15);
     border-radius: 8px;
     padding: 12px 16px;
     line-height: 1.65;
@@ -379,8 +379,8 @@ footer {
     width: 32px;
     object-fit: cover;
     border-radius: 8px;
-    border: 1px solid rgba(168, 85, 247, 0.35);
-    box-shadow: 0 0 10px rgba(168, 85, 247, 0.2);
+    border: 1px solid rgba(229, 62, 62, 0.35);
+    box-shadow: 0 0 10px rgba(229, 62, 62, 0.2);
 }
 .footer-sub {
     font-size: clamp(0.78rem, 1.8vw, 0.88rem);
@@ -955,21 +955,21 @@ footer {
     border-color: rgba(255, 255, 255, 0.18) !important;
     box-shadow:
         0 16px 48px rgba(0, 0, 0, 0.4),
-        0 0 30px rgba(168, 85, 247, 0.18),
-        0 0 0 1px rgba(168, 85, 247, 0.15) !important;
+        0 0 30px rgba(229, 62, 62, 0.18),
+        0 0 0 1px rgba(229, 62, 62, 0.15) !important;
 }
 .live-stat-card:hover {
     transform: translateY(-3px) !important;
     box-shadow:
         0 8px 32px rgba(0, 0, 0, 0.4),
-        0 0 20px rgba(168, 85, 247, 0.2) !important;
+        0 0 20px rgba(229, 62, 62, 0.2) !important;
 }
 .social-card:hover,
 .community-card:hover {
     transform: translateY(-4px) !important;
     box-shadow:
         0 12px 40px rgba(0, 0, 0, 0.4),
-        0 0 24px rgba(168, 85, 247, 0.15) !important;
+        0 0 24px rgba(229, 62, 62, 0.15) !important;
 }
 
 /* ── SECTION GRADIENT TRANSITIONS ── */
@@ -1400,10 +1400,10 @@ section {
 }
 .feat-card:hover {
     transform: translateY(-5px) !important;
-    border-color: rgba(168, 85, 247, 0.28) !important;
+    border-color: rgba(229, 62, 62, 0.28) !important;
     box-shadow:
         0 12px 40px rgba(0, 0, 0, 0.4),
-        0 0 0 1px rgba(168, 85, 247, 0.1) !important;
+        0 0 0 1px rgba(229, 62, 62, 0.1) !important;
 }
 .feat-num {
     font-size: 0.42rem !important;
@@ -1446,13 +1446,13 @@ section {
 .social-card:hover {
     transform: translateY(-4px) !important;
     box-shadow: 0 14px 44px rgba(0, 0, 0, 0.45) !important;
-    border-color: color-mix(in srgb, var(--social-color, #a855f7) 35%, transparent) !important;
+    border-color: color-mix(in srgb, var(--social-color, #E53E3E) 35%, transparent) !important;
 }
 .social-icon-wrap {
     border-radius: 10px !important;
     padding: 7px !important;
-    background: color-mix(in srgb, var(--social-color, #a855f7) 10%, transparent) !important;
-    border: 1px solid color-mix(in srgb, var(--social-color, #a855f7) 20%, transparent) !important;
+    background: color-mix(in srgb, var(--social-color, #E53E3E) 10%, transparent) !important;
+    border: 1px solid color-mix(in srgb, var(--social-color, #E53E3E) 20%, transparent) !important;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1494,8 +1494,8 @@ section {
         background 0.2s !important;
 }
 .rule-card:hover {
-    border-color: rgba(168, 85, 247, 0.2) !important;
-    background: rgba(168, 85, 247, 0.04) !important;
+    border-color: rgba(229, 62, 62, 0.2) !important;
+    background: rgba(229, 62, 62, 0.04) !important;
 }
 .rule-num {
     opacity: 0.5;
@@ -1506,8 +1506,8 @@ section {
 }
 
 .stats-bar {
-    border-top: 1px solid rgba(168, 85, 247, 0.08);
-    border-bottom: 1px solid rgba(168, 85, 247, 0.08);
+    border-top: 1px solid rgba(229, 62, 62, 0.08);
+    border-bottom: 1px solid rgba(229, 62, 62, 0.08);
 }
 .stat-item {
     position: relative;
@@ -1519,7 +1519,7 @@ section {
     top: 20%;
     height: 60%;
     width: 1px;
-    background: linear-gradient(to bottom, transparent, rgba(168, 85, 247, 0.15), transparent);
+    background: linear-gradient(to bottom, transparent, rgba(229, 62, 62, 0.15), transparent);
 }
 .stat-item:last-child::after {
     display: none;
@@ -1527,13 +1527,13 @@ section {
 
 .status-main-card {
     border-radius: 16px !important;
-    border: 1px solid rgba(168, 85, 247, 0.12) !important;
+    border: 1px solid rgba(229, 62, 62, 0.12) !important;
 }
 
 /* Gradient border via wrapper pseudo-element */
 .status-main-card {
     background:
-        linear-gradient(160deg, rgba(168, 85, 247, 0.08) 0%, rgba(20, 18, 28, 0) 45%, rgba(78, 227, 227, 0.04) 100%),
+        linear-gradient(160deg, rgba(229, 62, 62, 0.08) 0%, rgba(20, 18, 28, 0) 45%, rgba(78, 227, 227, 0.04) 100%),
         var(--bg3) !important;
     border: 1px solid transparent !important;
     border-radius: 18px !important;
@@ -1545,9 +1545,9 @@ section {
     position: relative !important;
     overflow: hidden !important;
     box-shadow:
-        0 0 0 1px rgba(168, 85, 247, 0.18),
+        0 0 0 1px rgba(229, 62, 62, 0.18),
         0 8px 32px rgba(0, 0, 0, 0.45),
-        0 0 60px rgba(168, 85, 247, 0.06) inset !important;
+        0 0 60px rgba(229, 62, 62, 0.06) inset !important;
 }
 
 /* Top edge glow line */
@@ -1561,7 +1561,7 @@ section {
     background: linear-gradient(
         90deg,
         transparent,
-        rgba(168, 85, 247, 0.7) 30%,
+        rgba(229, 62, 62, 0.7) 30%,
         rgba(78, 227, 227, 0.5) 70%,
         transparent
     ) !important;
@@ -1574,7 +1574,7 @@ section {
     position: absolute !important;
     inset: 0 !important;
     background:
-        radial-gradient(ellipse 55% 70% at 5% 50%, rgba(168, 85, 247, 0.07) 0%, transparent 60%),
+        radial-gradient(ellipse 55% 70% at 5% 50%, rgba(229, 62, 62, 0.07) 0%, transparent 60%),
         radial-gradient(ellipse 40% 60% at 95% 50%, rgba(78, 227, 227, 0.04) 0%, transparent 60%) !important;
     pointer-events: none !important;
 }
@@ -1585,7 +1585,7 @@ section {
     left: 0;
     right: 0;
     height: 1.5px;
-    background: linear-gradient(90deg, transparent 0%, rgba(168, 85, 247, 0.6) 50%, transparent 100%);
+    background: linear-gradient(90deg, transparent 0%, rgba(229, 62, 62, 0.6) 50%, transparent 100%);
     animation: scanDown 3.5s linear infinite;
     pointer-events: none;
     z-index: 1;
@@ -1595,7 +1595,7 @@ section {
     position: absolute;
     width: 14px;
     height: 14px;
-    border-color: rgba(168, 85, 247, 0.45);
+    border-color: rgba(229, 62, 62, 0.45);
     border-style: solid;
     pointer-events: none;
 }
@@ -1639,7 +1639,7 @@ section {
     width: 52px !important;
     height: 52px !important;
     flex-shrink: 0 !important;
-    background: radial-gradient(circle, rgba(168, 85, 247, 0.12) 0%, transparent 70%);
+    background: radial-gradient(circle, rgba(229, 62, 62, 0.12) 0%, transparent 70%);
     border-radius: 50%;
 }
 
@@ -1741,7 +1741,7 @@ html:not(.no-scroll) body:not(.no-scroll) main {
     width: 480px;
     height: 480px;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(168, 85, 247, 0.18) 0%, rgba(100, 20, 180, 0.08) 45%, transparent 70%);
+    background: radial-gradient(circle, rgba(229, 62, 62, 0.18) 0%, rgba(100, 20, 180, 0.08) 45%, transparent 70%);
     animation: glowBreath 4s ease-in-out infinite;
     pointer-events: none;
     z-index: 0;
@@ -1790,15 +1790,15 @@ html:not(.no-scroll) body:not(.no-scroll) main {
 .loading-eyebrow-line {
     width: 28px;
     height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(192, 132, 252, 0.6));
+    background: linear-gradient(90deg, transparent, rgba(248, 113, 113, 0.6));
 }
 .loading-eyebrow-line.right {
-    background: linear-gradient(90deg, rgba(192, 132, 252, 0.6), transparent);
+    background: linear-gradient(90deg, rgba(248, 113, 113, 0.6), transparent);
 }
 .loading-eyebrow-text {
     font-family: "Press Start 2P", monospace;
     font-size: clamp(0.3rem, 0.7vw, 0.38rem);
-    color: rgba(192, 132, 252, 0.55);
+    color: rgba(248, 113, 113, 0.55);
     letter-spacing: 0.4em;
 }
 
@@ -1809,8 +1809,8 @@ html:not(.no-scroll) body:not(.no-scroll) main {
     letter-spacing: 0.1em;
     color: #ffffff;
     text-shadow:
-        0 0 18px rgba(192, 132, 252, 0.85),
-        0 0 48px rgba(168, 85, 247, 0.5),
+        0 0 18px rgba(248, 113, 113, 0.85),
+        0 0 48px rgba(229, 62, 62, 0.5),
         0 2px 4px rgba(0, 0, 0, 0.95);
     margin-bottom: 10px;
     animation:
@@ -1821,14 +1821,14 @@ html:not(.no-scroll) body:not(.no-scroll) main {
     0%,
     100% {
         text-shadow:
-            0 0 18px rgba(192, 132, 252, 0.85),
-            0 0 48px rgba(168, 85, 247, 0.5),
+            0 0 18px rgba(248, 113, 113, 0.85),
+            0 0 48px rgba(229, 62, 62, 0.5),
             0 2px 4px rgba(0, 0, 0, 0.95);
     }
     50% {
         text-shadow:
             0 0 26px rgba(220, 180, 255, 1),
-            0 0 65px rgba(168, 85, 247, 0.8),
+            0 0 65px rgba(229, 62, 62, 0.8),
             0 2px 4px rgba(0, 0, 0, 0.95);
     }
 }
@@ -1837,7 +1837,7 @@ html:not(.no-scroll) body:not(.no-scroll) main {
 .loading-sub {
     font-family: "Press Start 2P", monospace;
     font-size: clamp(0.32rem, 0.8vw, 0.44rem);
-    color: rgba(192, 132, 252, 0.45);
+    color: rgba(248, 113, 113, 0.45);
     letter-spacing: 0.5em;
     margin-bottom: 44px;
     animation: contentRise 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.45s both;
@@ -1847,7 +1847,7 @@ html:not(.no-scroll) body:not(.no-scroll) main {
 .loading-bar-wrap {
     width: clamp(200px, 38vw, 300px);
     height: 2px;
-    background: rgba(168, 85, 247, 0.1);
+    background: rgba(229, 62, 62, 0.1);
     border-radius: 99px;
     overflow: hidden;
     position: relative;
@@ -1859,19 +1859,19 @@ html:not(.no-scroll) body:not(.no-scroll) main {
     border-radius: 99px;
     background: linear-gradient(
         90deg,
-        rgba(168, 85, 247, 0.5) 0%,
-        #c084fc 30%,
+        rgba(229, 62, 62, 0.5) 0%,
+        #F87171 30%,
         #ffffff 50%,
-        #c084fc 70%,
-        rgba(168, 85, 247, 0.5) 100%
+        #F87171 70%,
+        rgba(229, 62, 62, 0.5) 100%
     );
     background-size: 200% auto;
     transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1);
     animation: barShimmer 1.4s linear infinite;
     box-shadow:
         0 0 6px rgba(255, 255, 255, 0.9),
-        0 0 16px rgba(192, 132, 252, 1),
-        0 0 32px rgba(168, 85, 247, 0.6);
+        0 0 16px rgba(248, 113, 113, 1),
+        0 0 32px rgba(229, 62, 62, 0.6);
 }
 @keyframes barFill {
     0% {
@@ -1907,7 +1907,7 @@ html:not(.no-scroll) body:not(.no-scroll) main {
     width: 3px;
     height: 3px;
     border-radius: 50%;
-    background: rgba(192, 132, 252, 0.3);
+    background: rgba(248, 113, 113, 0.3);
     animation: dotPulse 1.6s ease-in-out infinite;
 }
 .loading-dot:nth-child(2) {
@@ -2048,7 +2048,7 @@ html:not(.no-scroll) body:not(.no-scroll) main {
     background: linear-gradient(
         90deg,
         rgba(255, 255, 255, 0.04) 25%,
-        rgba(168, 85, 247, 0.08) 50%,
+        rgba(229, 62, 62, 0.08) 50%,
         rgba(255, 255, 255, 0.04) 75%
     );
     background-size: 400px 100%;
@@ -2115,12 +2115,12 @@ html:not(.no-scroll) body:not(.no-scroll) main {
     font-size: 0.55rem;
     letter-spacing: 1.5px;
     color: #fff;
-    background: linear-gradient(135deg, #7c3aed 0%, #a855f7 50%, #c084fc 100%);
+    background: linear-gradient(135deg, #B91C1C 0%, #E53E3E 50%, #F87171 100%);
     padding: 13px 20px;
     border-radius: 10px;
     border: none;
     box-shadow:
-        0 4px 20px rgba(168, 85, 247, 0.45),
+        0 4px 20px rgba(229, 62, 62, 0.45),
         0 1px 0 rgba(255, 255, 255, 0.1) inset;
     text-decoration: none;
     transition:

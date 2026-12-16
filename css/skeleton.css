@@ -1,4 +1,4 @@
-.hero-name {
+﻿.hero-name {
     /* Two-layer shimmer: sharp white core, soft purple shoulder */
     background: linear-gradient(
         90deg,
@@ -33,10 +33,10 @@
 .hero-sub-line {
     height: 1px;
     width: clamp(24px, 5vw, 56px);
-    background: linear-gradient(90deg, transparent, rgba(168, 85, 247, 0.45));
+    background: linear-gradient(90deg, transparent, rgba(229, 62, 62, 0.45));
 }
 .hero-sub-line.right {
-    background: linear-gradient(90deg, rgba(168, 85, 247, 0.45), transparent);
+    background: linear-gradient(90deg, rgba(229, 62, 62, 0.45), transparent);
 }
 .hero-sub {
     font-family: "Press Start 2P", monospace !important;
@@ -63,7 +63,7 @@
     background: linear-gradient(
         90deg,
         rgba(255, 255, 255, 0.04) 25%,
-        rgba(168, 85, 247, 0.08) 50%,
+        rgba(229, 62, 62, 0.08) 50%,
         rgba(255, 255, 255, 0.04) 75%
     );
     background-size: 400px 100%;
@@ -91,7 +91,7 @@
     background: linear-gradient(
         90deg,
         rgba(255, 255, 255, 0.04) 25%,
-        rgba(168, 85, 247, 0.08) 50%,
+        rgba(229, 62, 62, 0.08) 50%,
         rgba(255, 255, 255, 0.04) 75%
     );
     background-size: 400px 100%;
@@ -111,7 +111,7 @@
     background: linear-gradient(
         90deg,
         rgba(255, 255, 255, 0.04) 25%,
-        rgba(168, 85, 247, 0.08) 50%,
+        rgba(229, 62, 62, 0.08) 50%,
         rgba(255, 255, 255, 0.04) 75%
     );
     background-size: 400px 100%;

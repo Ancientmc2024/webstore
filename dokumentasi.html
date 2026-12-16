@@ -1,9 +1,9 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-        <title>Documentation — Laughtale SMP</title>
+        <title>Documentation — CHAYA SMP</title>
         <style>
             *,
             *::before,
@@ -13,13 +13,13 @@
                 padding: 0;
             }
             :root {
-                --p: #a855f7;
-                --p2: #7c3aed;
-                --ps: #c084fc;
-                --bg: #080b12;
-                --bg3: #111827;
+                --p: #E53E3E;
+                --p2: #B91C1C;
+                --ps: #F87171;
+                --bg: #0b0404;
+                --bg3: #1c0909;
                 --bdr: rgba(255, 255, 255, 0.07);
-                --bdr-p: rgba(168, 85, 247, 0.22);
+                --bdr-p: rgba(229, 62, 62, 0.22);
                 --tx: #eceef2;
                 --tx-m: #6b7280;
                 --tx-d: #374151;
@@ -89,7 +89,7 @@
             .o1 {
                 width: 500px;
                 height: 500px;
-                background: rgba(168, 85, 247, 0.1);
+                background: rgba(229, 62, 62, 0.1);
                 top: -180px;
                 left: -80px;
                 animation: drift1 18s ease-in-out infinite alternate;
@@ -124,8 +124,8 @@
                 z-index: 0;
                 pointer-events: none;
                 background-image:
-                    linear-gradient(rgba(168, 85, 247, 0.015) 1px, transparent 1px),
-                    linear-gradient(90deg, rgba(168, 85, 247, 0.015) 1px, transparent 1px);
+                    linear-gradient(rgba(229, 62, 62, 0.015) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(229, 62, 62, 0.015) 1px, transparent 1px);
                 background-size: 52px 52px;
             }
 
@@ -177,14 +177,14 @@
                 width: 28px;
                 object-fit: cover;
                 border-radius: 7px;
-                border: 1px solid rgba(168, 85, 247, 0.3);
+                border: 1px solid rgba(229, 62, 62, 0.3);
                 flex-shrink: 0;
                 transition:
                     box-shadow 0.3s var(--ease-out),
                     transform 0.3s var(--ease-spring);
             }
             .logo:hover img {
-                box-shadow: 0 0 16px rgba(168, 85, 247, 0.35);
+                box-shadow: 0 0 16px rgba(229, 62, 62, 0.35);
                 transform: scale(1.06);
             }
             .logo-t {
@@ -223,7 +223,7 @@
             .back-btn:hover {
                 color: var(--p);
                 border-color: var(--bdr-p);
-                background: rgba(168, 85, 247, 0.05);
+                background: rgba(229, 62, 62, 0.05);
                 transform: translateY(-1px);
             }
             .back-btn:hover svg {
@@ -263,7 +263,7 @@
                 padding: 5px 11px;
                 border-radius: 999px;
                 border: 1px solid var(--bdr-p);
-                background: rgba(168, 85, 247, 0.05);
+                background: rgba(229, 62, 62, 0.05);
                 margin-bottom: clamp(0.6rem, 1.5vw, 0.9rem);
                 opacity: 0;
                 transform: translateY(12px);
@@ -414,7 +414,7 @@
             .tab:hover {
                 border-color: var(--bdr-p);
                 color: var(--p);
-                background: rgba(168, 85, 247, 0.04);
+                background: rgba(229, 62, 62, 0.04);
                 transform: translateY(-1px);
             }
             .tab:hover svg {
@@ -424,10 +424,10 @@
                 transform: scale(0.96);
             }
             .tab.on {
-                border-color: rgba(168, 85, 247, 0.4);
+                border-color: rgba(229, 62, 62, 0.4);
                 color: var(--p);
-                background: rgba(168, 85, 247, 0.07);
-                box-shadow: 0 0 20px rgba(168, 85, 247, 0.1);
+                background: rgba(229, 62, 62, 0.07);
+                box-shadow: 0 0 20px rgba(229, 62, 62, 0.1);
             }
             .tab.on svg {
                 opacity: 1;
@@ -436,14 +436,14 @@
                 font-family: "Nunito", sans-serif;
                 font-size: 0.66rem;
                 font-weight: 800;
-                background: rgba(168, 85, 247, 0.16);
+                background: rgba(229, 62, 62, 0.16);
                 color: var(--ps);
                 padding: 1px 7px;
                 border-radius: 999px;
                 transition: background 0.25s var(--ease-out);
             }
             .tab.on .tc {
-                background: rgba(168, 85, 247, 0.28);
+                background: rgba(229, 62, 62, 0.28);
             }
 
             /* ── GALLERY ── */
@@ -555,17 +555,17 @@
                 position: absolute;
                 inset: 0;
                 z-index: 2;
-                background: linear-gradient(150deg, rgba(168, 85, 247, 0.08) 0%, transparent 55%);
+                background: linear-gradient(150deg, rgba(229, 62, 62, 0.08) 0%, transparent 55%);
                 opacity: 0;
                 transition: opacity 0.3s var(--ease-out);
                 pointer-events: none;
             }
             .card:hover {
                 transform: scale(1.05) translateY(-3px);
-                border-color: rgba(168, 85, 247, 0.4);
+                border-color: rgba(229, 62, 62, 0.4);
                 box-shadow:
                     0 14px 40px rgba(0, 0, 0, 0.5),
-                    0 0 0 1px rgba(168, 85, 247, 0.13);
+                    0 0 0 1px rgba(229, 62, 62, 0.13);
             }
             .card:hover::after {
                 opacity: 1;
@@ -607,7 +607,7 @@
                 border-radius: 5px;
                 background: rgba(8, 11, 18, 0.78);
                 backdrop-filter: blur(8px);
-                border: 1px solid rgba(168, 85, 247, 0.28);
+                border: 1px solid rgba(229, 62, 62, 0.28);
                 color: var(--ps);
                 opacity: 0;
                 transform: translateX(-4px);
@@ -686,7 +686,7 @@
                 width: 40px;
                 height: 40px;
                 border-radius: 50%;
-                border: 2px solid rgba(168, 85, 247, 0.15);
+                border: 2px solid rgba(229, 62, 62, 0.15);
                 border-top-color: var(--p);
                 animation: sp 1s linear infinite;
             }
@@ -796,9 +796,9 @@
                 max-height: clamp(220px, 65vh, 700px);
                 object-fit: contain;
                 border-radius: 10px;
-                border: 1px solid rgba(168, 85, 247, 0.2);
+                border: 1px solid rgba(229, 62, 62, 0.2);
                 box-shadow:
-                    0 0 60px rgba(168, 85, 247, 0.12),
+                    0 0 60px rgba(229, 62, 62, 0.12),
                     0 24px 60px rgba(0, 0, 0, 0.6);
             }
             .lb-img.switching {
@@ -866,7 +866,7 @@
                 transition-delay: 0.1s;
             }
             .lb-close:hover {
-                background: rgba(168, 85, 247, 0.12);
+                background: rgba(229, 62, 62, 0.12);
                 border-color: var(--bdr-p);
                 color: var(--p);
                 transform: scale(1.08) rotate(90deg);
@@ -882,7 +882,7 @@
                 cursor: pointer;
                 min-height: 34px;
                 border: 1px solid var(--bdr-p);
-                background: rgba(168, 85, 247, 0.07);
+                background: rgba(229, 62, 62, 0.07);
                 color: var(--p);
                 transition:
                     background 0.2s var(--ease-out),
@@ -890,8 +890,8 @@
                     transform 0.22s var(--ease-spring);
             }
             .lb-btn:hover {
-                background: rgba(168, 85, 247, 0.18);
-                border-color: rgba(168, 85, 247, 0.45);
+                background: rgba(229, 62, 62, 0.18);
+                border-color: rgba(229, 62, 62, 0.45);
                 transform: translateY(-1px);
             }
             .lb-btn:active {
@@ -993,7 +993,8 @@
                 }
             }
         </style>
-    </head>
+      <link rel="stylesheet" href="css/chaya-nav.css">
+</head>
     <body>
         <div class="amb">
             <div class="orb o1"></div>
@@ -1001,30 +1002,7 @@
         </div>
         <div class="grid"></div>
 
-        <!-- NAV -->
-        <nav>
-            <div class="nav-i">
-                <a class="logo" href="index.html">
-                    <img src="assets/logo.jpeg" alt="Logo" onerror="this.style.display = 'none'" />
-                    <div class="logo-t"><span>LAUGHTALE SMP</span><em>DOCUMENTATION</em></div>
-                </a>
-                <a class="back-btn" href="index.html">
-                    <svg
-                        width="12"
-                        height="12"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="2.2"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                    >
-                        <polyline points="15 18 9 12 15 6" />
-                    </svg>
-                    BACK
-                </a>
-            </div>
-        </nav>
+        
 
         <!-- HERO -->
         <section class="hero">
@@ -1106,7 +1084,7 @@
                             points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
                         />
                     </svg>
-                    <div><span class="sv">SMP</span><span class="sl">Laughtale</span></div>
+                    <div><span class="sv">SMP</span><span class="sl">CHAYA</span></div>
                 </div>
                 <div class="stat">
                     <svg
@@ -1250,7 +1228,7 @@
             </div>
         </div>
 
-        <footer><p class="ft">© 2026 Laughtale SMP</p></footer>
+        <footer><p class="ft">© 2026 CHAYA SMP</p></footer>
 
         <script>
             const KEY = "AIzaSyD068ub9j34KR9t0vDEdrJ2a9H-P6GTE-Q";
@@ -1466,5 +1444,6 @@
         </script>
 <script src="js/page-nav.js"></script>
 <script src="js/auto-refresh.js"></script>
-    </body>
+      <script src="js/chaya-nav.js" defer></script>
+</body>
 </html>

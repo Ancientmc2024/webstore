@@ -1,11 +1,11 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1.0">
-  <meta name="description" content="Laughtale SMP — Complete documentation of all mathematical formulas, economic equations, and server monetary algorithms.">
-  <meta name="theme-color" content="#a855f7">
-  <title>Economy Formulas — Laughtale SMP</title>
+  <meta name="description" content="CHAYA SMP — Complete documentation of all mathematical formulas, economic equations, and server monetary algorithms.">
+  <meta name="theme-color" content="#E53E3E">
+  <title>Economy Formulas — CHAYA SMP</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,7 +16,7 @@
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
     onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
   <style>
-    .fm{background:rgba(168,85,247,.04);border:1px solid rgba(168,85,247,.12);border-radius:var(--r-sm);padding:1rem 1.2rem;margin:.6rem 0;overflow-x:hidden;overflow-y:hidden}
+    .fm{background:rgba(229, 62, 62,.04);border:1px solid rgba(229, 62, 62,.12);border-radius:var(--r-sm);padding:1rem 1.2rem;margin:.6rem 0;overflow-x:hidden;overflow-y:hidden}
     .fm .katex-display{margin:.4em 0;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;padding-bottom:2px}
     .fm .katex-display>.katex{max-width:100%;text-align:left}
     .fm .katex{font-size:1.05em}
@@ -24,12 +24,12 @@
     .fn b{color:var(--text);font-weight:600}
     .benefit-box{background:rgba(52,211,153,.04);border-left:3px solid var(--green);border-radius:0 var(--r-xs) var(--r-xs) 0;padding:.6rem 1rem;margin:.5rem 0;font-size:.7rem;color:rgba(52,211,153,.85);line-height:1.6}
     .warn-box{background:rgba(248,113,113,.04);border-left:3px solid var(--red);border-radius:0 var(--r-xs) var(--r-xs) 0;padding:.6rem 1rem;margin:.5rem 0;font-size:.7rem;color:rgba(248,113,113,.85);line-height:1.6}
-    .note-box{background:rgba(168,85,247,.04);border-left:3px solid var(--ac);border-radius:0 var(--r-xs) var(--r-xs) 0;padding:.6rem 1rem;margin:.5rem 0;font-size:.7rem;color:rgba(168,85,247,.85);line-height:1.6}
+    .note-box{background:rgba(229, 62, 62,.04);border-left:3px solid var(--ac);border-radius:0 var(--r-xs) var(--r-xs) 0;padding:.6rem 1rem;margin:.5rem 0;font-size:.7rem;color:rgba(229, 62, 62,.85);line-height:1.6}
     .ptbl-math{width:100%;border-collapse:collapse;font-family:'JetBrains Mono',monospace;font-size:.65rem}
     .ptbl-math th{text-align:left;color:var(--dim);font-weight:700;padding:6px 10px;border-bottom:1px solid var(--border2);font-size:.5rem;text-transform:uppercase;letter-spacing:.5px}
     .ptbl-math td{padding:6px 10px;border-bottom:1px solid rgba(255,255,255,.03);color:var(--text)}
-    .ptbl-math tr:hover td{background:rgba(168,85,247,.05)}
-    .section-num{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:rgba(168,85,247,.12);border:1px solid rgba(168,85,247,.25);color:var(--ac);font-size:.55rem;font-weight:700;margin-right:6px;flex-shrink:0}
+    .ptbl-math tr:hover td{background:rgba(229, 62, 62,.05)}
+    .section-num{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:rgba(229, 62, 62,.12);border:1px solid rgba(229, 62, 62,.25);color:var(--ac);font-size:.55rem;font-weight:700;margin-right:6px;flex-shrink:0}
     @media(max-width:560px){
       .fm{padding:.7rem .8rem}
       .fm .katex{font-size:.78em}
@@ -41,13 +41,14 @@
       .fm .katex{font-size:.7em}
     }
   </style>
+  <link rel="stylesheet" href="css/chaya-nav.css">
 </head>
 <body>
 <div class="w">
 
 <header class="hd">
   <a href="economy.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>BACK TO ECONOMY</a>
-  <div class="logo">LAUGHTALE <b>SMP</b></div>
+  <div class="logo">CHAYA <b>SMP</b></div>
   <div class="sub">Economy Mathematics Blueprint</div>
 </header>
 
@@ -62,7 +63,7 @@
     <tr><td>$N$</td><td>Total number of active players</td></tr>
     <tr><td>$\bar{B}$</td><td>Average server balance = total coins ÷ player count</td></tr>
     <tr><td>$\tilde{B}$</td><td>Median balance (middle value in sorted balances — middle-class indicator)</td></tr>
-    <tr><td>$T$</td><td>Treasury balance (Laughtale Treasury)</td></tr>
+    <tr><td>$T$</td><td>Treasury balance (CHAYA Treasury)</td></tr>
   </table>
 </div>
 
@@ -222,7 +223,7 @@
 </div>
 
 <div class="cd">
-  <div class="sec-hd"><span class="sec-title">DEMURRAGE (HOARDING PENALTY)</span><span class="pill" style="color:#c084fc;background:rgba(192,132,252,.08);border:1px solid rgba(192,132,252,.2)">ANTI-HOARD</span></div>
+  <div class="sec-hd"><span class="sec-title">DEMURRAGE (HOARDING PENALTY)</span><span class="pill" style="color:#F87171;background:rgba(248, 113, 113,.08);border:1px solid rgba(248, 113, 113,.2)">ANTI-HOARD</span></div>
   <p class="fn"><b>Why demurrage?</b> Wealth tax alone isn't enough. Some rich players hold 100,000+ coins without ever spending — their money sits idle and doesn't circulate. Demurrage specifically targets inactive hoarded wealth, inspired by economist Silvio Gesell (1916).</p>
   <p class="fn"><b>Condition:</b> Balance > 50,000 AND no transactions for 7+ days.</p>
   <table class="ptbl-math">
@@ -281,7 +282,7 @@
 
 <!-- ═══ FOOTER ═══ -->
 <div class="ft" style="margin-top:1.5rem">
-  <span class="up">Published by Laughtale Central Bank Monetary Authority</span>
+  <span class="up">Published by CHAYA Central Bank Monetary Authority</span>
 </div>
 <div class="nav-links">
   <a href="economy.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>Economy Dashboard</a>
@@ -290,5 +291,6 @@
 </div>
 
 </div>
+  <script src="js/chaya-nav.js" defer></script>
 </body>
 </html>

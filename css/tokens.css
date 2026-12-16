@@ -1,26 +1,26 @@
-/* ============================================================
-   LAUGHTALE SMP — MODERN DESIGN TOKENS & MOBILE PRIMITIVES
+﻿/* ============================================================
+   CHAYA SMP — MODERN DESIGN TOKENS & MOBILE PRIMITIVES
    PhD-Level UI/UX Architecture · Mobile-First Responsive System
    ============================================================ */
 
 :root {
   /* ── 1. Color Palette (Semantic Tokens) ── */
-  --bg-deep: #070a0f;
-  --bg-surface: rgba(15, 23, 42, 0.75);
-  --bg-surface-hover: rgba(30, 41, 59, 0.85);
-  --bg-surface-active: rgba(51, 65, 85, 0.9);
-  --bg-glass: rgba(15, 23, 42, 0.65);
+  --bg-deep: #0b0404;
+  --bg-surface: rgba(28, 9, 9, 0.75);
+  --bg-surface-hover: rgba(42, 10, 10, 0.85);
+  --bg-surface-active: rgba(69, 20, 20, 0.9);
+  --bg-glass: rgba(28, 9, 9, 0.65);
   
   --border-subtle: rgba(255, 255, 255, 0.08);
   --border-glass: rgba(255, 255, 255, 0.12);
-  --border-accent: rgba(168, 85, 247, 0.4);
-  --border-glow: rgba(168, 85, 247, 0.6);
+  --border-accent: rgba(229, 62, 62, 0.4);
+  --border-glow: rgba(229, 62, 62, 0.6);
 
-  /* Primary Brand (Laughtale Purple / Accent) */
-  --color-primary: #a855f7;
-  --color-primary-light: #c084fc;
-  --color-primary-dark: #7c3aed;
-  --color-primary-glow: rgba(168, 85, 247, 0.25);
+  /* Primary Brand (Chai Amber / Accent) */
+  --color-primary: #E53E3E;
+  --color-primary-light: #F87171;
+  --color-primary-dark: #B91C1C;
+  --color-primary-glow: rgba(229, 62, 62, 0.25);
 
   /* Functional Status Colors */
   --color-online: #10b981;
@@ -69,7 +69,7 @@
 
   --shadow-card: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
   --shadow-glass: 0 8px 32px 0 rgba(0, 0, 0, 0.37), inset 0 1px 0 rgba(255, 255, 255, 0.1);
-  --shadow-glow-purple: 0 0 24px rgba(168, 85, 247, 0.35);
+  --shadow-glow-purple: 0 0 24px rgba(229, 62, 62, 0.35);
   --shadow-glow-emerald: 0 0 20px rgba(16, 185, 129, 0.35);
 
   --nav-bottom-height: 64px;
@@ -92,7 +92,7 @@
   transform: translateX(-50%);
   width: min(calc(100% - 24px), 440px);
   height: var(--nav-bottom-height);
-  background: rgba(13, 17, 23, 0.85);
+  background: rgba(19, 7, 7, 0.85);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   border: 1px solid rgba(255, 255, 255, 0.12);
@@ -140,9 +140,9 @@
 
 .mobile-nav-item.active {
   color: #fff;
-  background: linear-gradient(135deg, rgba(168, 85, 247, 0.25) 0%, rgba(124, 58, 237, 0.15) 100%);
-  border: 1px solid rgba(168, 85, 247, 0.4);
-  box-shadow: 0 0 16px rgba(168, 85, 247, 0.3);
+  background: linear-gradient(135deg, rgba(229, 62, 62, 0.25) 0%, rgba(185, 28, 28, 0.15) 100%);
+  border: 1px solid rgba(229, 62, 62, 0.4);
+  box-shadow: 0 0 16px rgba(229, 62, 62, 0.3);
 }
 
 .mobile-nav-item.active svg {
@@ -271,7 +271,7 @@
 .bottom-sheet-footer {
   padding: 1rem 1.25rem;
   border-top: 1px solid var(--border-subtle);
-  background: rgba(15, 23, 42, 0.95);
+  background: rgba(28, 9, 9, 0.95);
 }
 
 /* ============================================================

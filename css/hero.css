@@ -1,4 +1,4 @@
-/* ── HERO: layout horizontal profil + teks ── */
+﻿/* ── HERO: layout horizontal profil + teks ── */
 .hero {
     min-height: 100svh;
     scroll-margin-top: var(--nav-h);
@@ -101,19 +101,19 @@
     display: flex;
     align-items: center;
     gap: 0;
-    background: rgba(168, 85, 247, 0.06);
-    border: 1px solid rgba(168, 85, 247, 0.35);
+    background: rgba(229, 62, 62, 0.06);
+    border: 1px solid rgba(229, 62, 62, 0.35);
     border-radius: var(--radius-lg);
     overflow: hidden;
     cursor: pointer;
     transition:
         border-color 0.2s,
         box-shadow 0.2s;
-    box-shadow: 0 0 20px rgba(168, 85, 247, 0.08);
+    box-shadow: 0 0 20px rgba(229, 62, 62, 0.08);
 }
 .hero-ip-box:hover {
-    border-color: rgba(168, 85, 247, 0.7);
-    box-shadow: 0 0 30px rgba(168, 85, 247, 0.2);
+    border-color: rgba(229, 62, 62, 0.7);
+    box-shadow: 0 0 30px rgba(229, 62, 62, 0.2);
 }
 .hero-ip-text {
     font-family: "Press Start 2P", monospace;
@@ -130,9 +130,9 @@
     font-family: "Press Start 2P", monospace;
     font-size: 0.42rem;
     letter-spacing: 1px;
-    background: rgba(168, 85, 247, 0.15);
+    background: rgba(229, 62, 62, 0.15);
     border: none;
-    border-left: 1px solid rgba(168, 85, 247, 0.3);
+    border-left: 1px solid rgba(229, 62, 62, 0.3);
     color: var(--green);
     padding: 10px 14px;
     cursor: pointer;
@@ -142,7 +142,7 @@
     white-space: nowrap;
 }
 .hero-ip-copy:hover {
-    background: rgba(168, 85, 247, 0.28);
+    background: rgba(229, 62, 62, 0.28);
 }
 .hero-ip-copy.copied {
     color: #5dbd3a;
@@ -159,9 +159,9 @@
     font-family: "Press Start 2P", monospace;
     font-size: 0.42rem;
     letter-spacing: 0.1em;
-    color: #c084fc;
-    background: rgba(168, 85, 247, 0.08);
-    border: 1px solid rgba(168, 85, 247, 0.38);
+    color: #F87171;
+    background: rgba(229, 62, 62, 0.08);
+    border: 1px solid rgba(229, 62, 62, 0.38);
     border-radius: var(--radius-lg);
     padding: 10px 18px;
     cursor: pointer;
@@ -170,7 +170,7 @@
     margin-top: 6px;
     overflow: hidden;
     box-shadow:
-        0 0 0 0 rgba(168, 85, 247, 0),
+        0 0 0 0 rgba(229, 62, 62, 0),
         inset 0 1px 0 rgba(255, 255, 255, 0.05);
     transition:
         color 0.3s cubic-bezier(0.16, 1, 0.3, 1),
@@ -188,7 +188,7 @@
     left: -100%;
     width: 60%;
     height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(192, 132, 252, 0.12), transparent);
+    background: linear-gradient(90deg, transparent, rgba(248, 113, 113, 0.12), transparent);
     transform: skewX(-20deg);
     transition: none;
 }
@@ -199,7 +199,7 @@
     position: absolute;
     inset: 0;
     border-radius: var(--radius-lg);
-    background: radial-gradient(ellipse 80% 60% at 50% 50%, rgba(168, 85, 247, 0.15), transparent 70%);
+    background: radial-gradient(ellipse 80% 60% at 50% 50%, rgba(229, 62, 62, 0.15), transparent 70%);
     opacity: 0;
     transition: opacity 0.3s ease;
     pointer-events: none;
@@ -207,11 +207,11 @@
 
 .hero-connect-btn:hover {
     color: #e2c8ff;
-    border-color: rgba(168, 85, 247, 0.75);
-    background: rgba(168, 85, 247, 0.14);
+    border-color: rgba(229, 62, 62, 0.75);
+    background: rgba(229, 62, 62, 0.14);
     transform: translateY(-2px);
     box-shadow:
-        0 0 24px rgba(168, 85, 247, 0.22),
+        0 0 24px rgba(229, 62, 62, 0.22),
         0 4px 16px rgba(0, 0, 0, 0.4),
         inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
@@ -224,7 +224,7 @@
 }
 .hero-connect-btn:active {
     transform: translateY(0);
-    box-shadow: 0 0 10px rgba(168, 85, 247, 0.15);
+    box-shadow: 0 0 10px rgba(229, 62, 62, 0.15);
 }
 
 /* Connecting state */
@@ -281,7 +281,7 @@
     left: 50%;
     transform: translateX(-50%) translateY(20px);
     background: #1a1a2e;
-    border: 1px solid rgba(168, 85, 247, 0.4);
+    border: 1px solid rgba(229, 62, 62, 0.4);
     color: var(--text);
     font-family: "Press Start 2P", monospace;
     font-size: 0.48rem;
@@ -290,7 +290,7 @@
     border-radius: var(--radius-full);
     box-shadow:
         0 8px 32px rgba(0, 0, 0, 0.5),
-        0 0 20px rgba(168, 85, 247, 0.2);
+        0 0 20px rgba(229, 62, 62, 0.2);
     z-index: 9999;
     opacity: 0;
     pointer-events: none;
@@ -315,21 +315,21 @@
     font-size: clamp(0.55rem, 1.4vw, 0.72rem) !important;
     padding: clamp(14px, 2.5vw, 18px) clamp(24px, 5vw, 40px) !important;
     box-shadow:
-        0 4px 30px rgba(168, 85, 247, 0.45),
-        0 0 0 0 rgba(168, 85, 247, 0.3) !important;
+        0 4px 30px rgba(229, 62, 62, 0.45),
+        0 0 0 0 rgba(229, 62, 62, 0.3) !important;
     animation: heroCtaPulse 3s ease-in-out infinite;
 }
 @keyframes heroCtaPulse {
     0%,
     100% {
         box-shadow:
-            0 4px 30px rgba(168, 85, 247, 0.45),
-            0 0 0 0 rgba(168, 85, 247, 0.3);
+            0 4px 30px rgba(229, 62, 62, 0.45),
+            0 0 0 0 rgba(229, 62, 62, 0.3);
     }
     50% {
         box-shadow:
-            0 6px 40px rgba(168, 85, 247, 0.65),
-            0 0 0 8px rgba(168, 85, 247, 0);
+            0 6px 40px rgba(229, 62, 62, 0.65),
+            0 0 0 8px rgba(229, 62, 62, 0);
     }
 }
 
@@ -448,8 +448,8 @@
         border-radius: 50%;
         background: radial-gradient(
             ellipse,
-            rgba(168, 85, 247, 0.22) 0%,
-            rgba(168, 85, 247, 0.06) 50%,
+            rgba(229, 62, 62, 0.22) 0%,
+            rgba(229, 62, 62, 0.06) 50%,
             transparent 75%
         );
         pointer-events: none;

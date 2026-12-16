@@ -1,13 +1,13 @@
- <!DOCTYPE html>
+﻿ <!DOCTYPE html>
 <html lang="en">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1.0">
   <meta name="description"
-    content="Laughtale SMP — Server economy analytics and activity logs: wealth distribution, inflation, pricing intelligence.">
-  <meta name="theme-color" content="#a855f7">
-  <title>Economy — Laughtale SMP</title>
+    content="CHAYA SMP — Server economy analytics and activity logs: wealth distribution, inflation, pricing intelligence.">
+  <meta name="theme-color" content="#E53E3E">
+  <title>Economy — CHAYA SMP</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,9 +26,9 @@
     .wb{display:flex;height:8px;border-radius:4px;overflow:hidden;border:1px solid var(--border);margin:8px 0}
     .wb div{height:100%;transition:width .6s}
     .ptbl{width:100%;border-collapse:separate;border-spacing:0;font-family:'JetBrains Mono',monospace;font-size:.48rem}
-    .ptbl th{text-align:left;color:var(--dim);font-weight:700;padding:8px 10px;border-bottom:1px solid var(--border2);font-size:.4rem;text-transform:uppercase;letter-spacing:1px;background:rgba(15,15,26,0.95);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);position:sticky;top:0;z-index:10}
+    .ptbl th{text-align:left;color:var(--dim);font-weight:700;padding:8px 10px;border-bottom:1px solid var(--border2);font-size:.4rem;text-transform:uppercase;letter-spacing:1px;background:rgba(19, 7, 7,0.95);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);position:sticky;top:0;z-index:10}
     .ptbl td{padding:8px 10px;border-bottom:1px solid rgba(255,255,255,.03);color:var(--text);transition:background .2s, color .2s}
-    .ptbl tr:hover td{background:rgba(168,85,247,.08);color:#fff;border-bottom-color:rgba(168,85,247,.15)}
+    .ptbl tr:hover td{background:rgba(229, 62, 62,.08);color:#fff;border-bottom-color:rgba(229, 62, 62,.15)}
     .ptbl tr:last-child td{border-bottom:none}
     .mod-tabs{display:flex;gap:4px;margin-bottom:.75rem;border-bottom:1px solid var(--border);padding-bottom:6px;flex-wrap:wrap}
     .mod-tab{font-family:'JetBrains Mono',monospace;font-size:.5rem;font-weight:600;padding:6px 14px;border-radius:var(--r-xs) var(--r-xs) 0 0;background:none;border:1px solid transparent;color:var(--mute);cursor:pointer;letter-spacing:.5px;transition:all .2s;white-space:nowrap}
@@ -44,7 +44,7 @@
     .tx{font-size:.52rem;color:var(--red);opacity:.7;display:block}
     .dup{opacity:.5;font-size:.5rem}
     .dc-empty{text-align:center;padding:1rem;color:var(--mute);font-size:.6rem;border:1px dashed var(--border);border-radius:var(--r-sm)}
-    .dc-toast{position:fixed;bottom:1.5rem;left:50%;transform:translateX(-50%) translateY(20px);background:rgba(168,85,247,.9);color:#fff;font-family:'JetBrains Mono',monospace;font-size:.62rem;font-weight:600;padding:6px 16px;border-radius:var(--r-xs);opacity:0;transition:all .3s;z-index:100;pointer-events:none}
+    .dc-toast{position:fixed;bottom:1.5rem;left:50%;transform:translateX(-50%) translateY(20px);background:rgba(229, 62, 62,.9);color:#fff;font-family:'JetBrains Mono',monospace;font-size:.62rem;font-weight:600;padding:6px 16px;border-radius:var(--r-xs);opacity:0;transition:all .3s;z-index:100;pointer-events:none}
     .dc-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
     #inf-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
     #tx-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
@@ -56,8 +56,8 @@
     .trend-info-line{font-family:'JetBrains Mono',monospace;font-size:.36rem;color:var(--mute);margin-bottom:8px;letter-spacing:.3px}
     .trend-canvas-wrap{position:relative;width:100%;margin-bottom:8px;border-radius:12px;overflow:hidden;
       border:1px solid rgba(255,255,255,0.06);
-      box-shadow:inset 0 2px 12px rgba(0,0,0,0.5),0 0 0 1px rgba(168,85,247,0.06),0 8px 32px rgba(0,0,0,0.3);
-      background:linear-gradient(180deg,rgba(15,15,26,0.7) 0%,rgba(9,9,15,0.9) 100%)}
+      box-shadow:inset 0 2px 12px rgba(0,0,0,0.5),0 0 0 1px rgba(229, 62, 62,0.06),0 8px 32px rgba(0,0,0,0.3);
+      background:linear-gradient(180deg,rgba(19, 7, 7,0.7) 0%,rgba(9,9,15,0.9) 100%)}
     #trend-scroll{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;cursor:grab;user-select:none;position:relative}
     #trend-scroll::-webkit-scrollbar{display:none}
     #trend-scroll.grabbing{cursor:grabbing}
@@ -65,9 +65,9 @@
     .trend-minimap{height:6px;border-radius:3px;background:rgba(255,255,255,0.035);margin-top:0;position:relative;overflow:hidden;
       border-top:1px solid rgba(255,255,255,0.04);box-shadow:inset 0 1px 3px rgba(0,0,0,0.3)}
     .trend-minimap-thumb{height:100%;border-radius:3px;
-      background:linear-gradient(90deg,rgba(168,85,247,0.45),rgba(34,211,238,0.4));
+      background:linear-gradient(90deg,rgba(229, 62, 62,0.45),rgba(34,211,238,0.4));
       position:absolute;transition:left .15s ease,width .15s ease;
-      box-shadow:0 0 6px rgba(168,85,247,0.25)}
+      box-shadow:0 0 6px rgba(229, 62, 62,0.25)}
     .trend-toolbar{display:flex;align-items:center;gap:8px;margin-bottom:10px}
     .trend-zoom{display:flex;align-items:center;gap:4px;margin-left:auto;padding:3px;border-radius:8px;
       background:rgba(255,255,255,0.025);border:1px solid rgba(255,255,255,0.06);
@@ -75,12 +75,12 @@
     .trend-zoom button{font-family:'JetBrains Mono',monospace;font-size:.38rem;font-weight:700;padding:5px 12px;border-radius:6px;
       background:transparent;border:1px solid transparent;color:var(--mute);cursor:pointer;
       transition:all .2s ease;line-height:1;letter-spacing:.3px}
-    .trend-zoom button:hover{color:var(--text);border-color:rgba(168,85,247,0.25);background:rgba(168,85,247,.06)}
-    .trend-zoom button:active{background:rgba(168,85,247,0.15);color:var(--ac);transform:scale(0.95)}
+    .trend-zoom button:hover{color:var(--text);border-color:rgba(229, 62, 62,0.25);background:rgba(229, 62, 62,.06)}
+    .trend-zoom button:active{background:rgba(229, 62, 62,0.15);color:var(--ac);transform:scale(0.95)}
     .trend-zoom span{font-family:'JetBrains Mono',monospace;font-size:.36rem;color:var(--dim);min-width:40px;text-align:center;padding:0 6px;
       border-left:1px solid rgba(255,255,255,0.04);border-right:1px solid rgba(255,255,255,0.04)}
     .trend-metric-bar .tab{font-size:.42rem;padding:4px 10px;transition:all .2s}
-    .trend-metric-bar .tab.a{box-shadow:0 0 10px rgba(168,85,247,0.12)}
+    .trend-metric-bar .tab.a{box-shadow:0 0 10px rgba(229, 62, 62,0.12)}
     #health-content{font-family:'JetBrains Mono',monospace;font-size:.42rem;color:var(--dim);line-height:1.7}
     .ptbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none}
     .ptbl-wrap::-webkit-scrollbar{display:none}
@@ -223,7 +223,7 @@
     .st-cat-count{display:inline-block;min-width:18px;padding:1px 6px;font-size:.36rem;color:var(--mute);background:rgba(255,255,255,.04);border-radius:8px;font-weight:600;margin-left:4px}
     .st-btn{font-family:'JetBrains Mono',monospace;font-size:.44rem;padding:5px 12px;background:var(--surface2);border:1px solid var(--border);border-radius:4px;color:var(--text);cursor:pointer;font-weight:600;letter-spacing:.3px;transition:all .15s}
     .st-btn:hover{border-color:var(--border2);background:rgba(255,255,255,.04)}
-    .st-btn.active{background:rgba(168,85,247,.1);border-color:var(--ac);color:var(--ac)}
+    .st-btn.active{background:rgba(229, 62, 62,.1);border-color:var(--ac);color:var(--ac)}
     @media(max-width:700px){
       .st-tier-grid{gap:3px;padding:8px}
       .st-tier{padding:3px 2px}
@@ -246,16 +246,16 @@
     /* ═══ MARKET ANALYTICS v2 — Advanced ═══ */
     .mkt-toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
     .mkt-search{flex:1;min-width:150px;max-width:260px;font-family:'Inter',sans-serif;font-size:.52rem;padding:8px 16px;background:var(--surface2);border:1px solid var(--border);border-radius:20px;color:var(--text);outline:none;transition:all .2s;box-shadow:inset 0 1px 3px rgba(0,0,0,0.15)}
-    .mkt-search:focus{border-color:var(--ac);box-shadow:0 0 0 2px rgba(168,85,247,0.15), inset 0 1px 3px rgba(0,0,0,0.1)}
+    .mkt-search:focus{border-color:var(--ac);box-shadow:0 0 0 2px rgba(229, 62, 62,0.15), inset 0 1px 3px rgba(0,0,0,0.1)}
     .mkt-search::placeholder{color:var(--mute)}
     .mkt-btn{font-family:'JetBrains Mono',monospace;font-size:.4rem;font-weight:600;padding:6px 14px;border-radius:14px;border:1px solid var(--border);background:var(--surface);color:var(--dim);cursor:pointer;transition:all .2s;letter-spacing:.3px;white-space:nowrap}
-    .mkt-btn:hover{border-color:rgba(168,85,247,0.3);background:rgba(168,85,247,.08);color:var(--text);transform:translateY(-1px)}
-    .mkt-btn.act{background:rgba(168,85,247,.12);border-color:var(--ac);color:var(--ac);box-shadow:0 2px 8px rgba(168,85,247,0.15)}
+    .mkt-btn:hover{border-color:rgba(229, 62, 62,0.3);background:rgba(229, 62, 62,.08);color:var(--text);transform:translateY(-1px)}
+    .mkt-btn.act{background:rgba(229, 62, 62,.12);border-color:var(--ac);color:var(--ac);box-shadow:0 2px 8px rgba(229, 62, 62,0.15)}
     .mkt-btn svg{width:12px;height:12px;vertical-align:middle;margin-right:3px}
     .mkt-cats{display:flex;gap:4px;flex-wrap:wrap}
     .mkt-kpi-row{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:10px}
     .mkt-kpi{text-align:center;padding:10px 6px;border-radius:10px;background:linear-gradient(135deg,rgba(255,255,255,0.02),rgba(255,255,255,0.005));border:1px solid var(--border);position:relative;overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,0.02)}
-    .mkt-kpi::before{content:'';position:absolute;top:0;left:20%;right:20%;height:1px;background:linear-gradient(90deg,transparent,rgba(168,85,247,0.4),transparent);opacity:0.8}
+    .mkt-kpi::before{content:'';position:absolute;top:0;left:20%;right:20%;height:1px;background:linear-gradient(90deg,transparent,rgba(229, 62, 62,0.4),transparent);opacity:0.8}
     .mkt-kpi-lbl{font-family:'JetBrains Mono',monospace;font-size:.3rem;color:var(--mute);text-transform:uppercase;letter-spacing:.4px;margin-bottom:3px;font-weight:600}
     .mkt-kpi-val{font-family:'JetBrains Mono',monospace;font-size:.6rem;font-weight:700;line-height:1}
     .mkt-kpi-sub{font-size:.3rem;color:var(--dim);margin-top:2px}
@@ -297,7 +297,7 @@
     /* Wealth classes styling */
     .wealth-classes-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:15px 0}
     .wealth-class-card{background:rgba(255,255,255,0.015);border:1px solid rgba(255,255,255,0.04);border-radius:8px;padding:12px;text-align:left;position:relative;transition:transform 0.2s,border-color 0.2s}
-    .wealth-class-card:hover{transform:translateY(-2px);border-color:rgba(168,85,247,0.15);background:rgba(255,255,255,0.02)}
+    .wealth-class-card:hover{transform:translateY(-2px);border-color:rgba(229, 62, 62,0.15);background:rgba(255,255,255,0.02)}
     .wealth-class-badge{font-size:0.32rem;font-weight:700;text-transform:uppercase;padding:2px 6px;border-radius:4px;display:inline-block;margin-bottom:6px;letter-spacing:0.5px;color:#fff}
     .wealth-class-val{font-family:'JetBrains Mono',monospace;font-size:0.62rem;font-weight:700;color:var(--text);margin-bottom:2px}
     .wealth-class-range{font-family:'JetBrains Mono',monospace;font-size:0.36rem;color:var(--mute);margin-bottom:6px}
@@ -307,6 +307,7 @@
     @media(max-width:900px){.wealth-classes-grid{grid-template-columns:repeat(2,1fr)}}
     @media(max-width:550px){.wealth-classes-grid{grid-template-columns:1fr}}
   </style>
+  <link rel="stylesheet" href="css/chaya-nav.css">
 </head>
 
 <body>
@@ -314,7 +315,7 @@
 
 <header class="hd">
   <a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>BACK TO HOME</a>
-  <div class="logo">LAUGHTALE <b>SMP</b></div>
+  <div class="logo">CHAYA <b>SMP</b></div>
   <div class="sub"><span class="live-dot"></span>Economy Analytics
     <span style="font-family:'JetBrains Mono',monospace;font-size:.5rem;color:var(--mute);margin-left:6px" id="eco-sync">Loading...</span>
   </div>
@@ -345,7 +346,7 @@
           </div>
           <div class="eco-card">
             <div class="eco-lbl">Total Gems</div>
-            <div class="eco-val" style="color:#a855f7" id="kpi-gem">—</div>
+            <div class="eco-val" style="color:#E53E3E" id="kpi-gem">—</div>
             <div class="eco-sub" id="kpi-gem-sub"></div>
           </div>
           <div class="eco-card">
@@ -505,7 +506,7 @@
                 <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
                 <span id="candle-cd-label">NEXT: —</span>
                 <div style="width:40px;height:3px;border-radius:2px;background:rgba(255,255,255,0.06);overflow:hidden;margin-left:2px">
-                  <div id="candle-cd-bar" style="height:100%;border-radius:2px;width:0%;background:var(--ac);transition:width 1s linear;box-shadow:0 0 4px rgba(168,85,247,0.4)"></div>
+                  <div id="candle-cd-bar" style="height:100%;border-radius:2px;width:0%;background:var(--ac);transition:width 1s linear;box-shadow:0 0 4px rgba(229, 62, 62,0.4)"></div>
                 </div>
               </div>
 
@@ -515,8 +516,8 @@
               <div style="display:flex;justify-content:center;align-items:center;gap:12px;font-family:'Inter',sans-serif;font-size:9px;font-weight:600;color:var(--mute);letter-spacing:0.5px">
                 <div onclick="openEcoDict('up')" style="display:flex;align-items:center;gap:4px;cursor:pointer;transition:color .2s" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='var(--mute)'"><span style="width:6px;height:6px;border-radius:50%;background:#26a69a"></span> UP</div>
                 <div onclick="openEcoDict('down')" style="display:flex;align-items:center;gap:4px;cursor:pointer;transition:color .2s" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='var(--mute)'"><span style="width:6px;height:6px;border-radius:50%;background:#ef5350"></span> DOWN</div>
-                <div onclick="openEcoDict('sma')" style="display:flex;align-items:center;gap:4px;cursor:pointer;transition:color .2s" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='var(--mute)'"><span style="width:12px;height:2px;background:#a855f7"></span> SMA</div>
-                <div onclick="openEcoDict('bb')" style="display:flex;align-items:center;gap:4px;cursor:pointer;transition:color .2s" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='var(--mute)'"><span style="width:12px;height:6px;background:rgba(168,85,247,0.2);border-top:1px dashed rgba(168,85,247,0.5)"></span> VOLATILITY</div>
+                <div onclick="openEcoDict('sma')" style="display:flex;align-items:center;gap:4px;cursor:pointer;transition:color .2s" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='var(--mute)'"><span style="width:12px;height:2px;background:#E53E3E"></span> SMA</div>
+                <div onclick="openEcoDict('bb')" style="display:flex;align-items:center;gap:4px;cursor:pointer;transition:color .2s" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='var(--mute)'"><span style="width:12px;height:6px;background:rgba(229, 62, 62,0.2);border-top:1px dashed rgba(229, 62, 62,0.5)"></span> VOLATILITY</div>
               </div>
 
               <div class="trend-btm-divider"></div>
@@ -684,7 +685,7 @@
             </div>
 
             <div class="cd">
-              <div class="sec-hd"><span class="sec-title" style="color:#c084fc">DEMURRAGE</span><span class="pill">ANTI-HOARD</span></div>
+              <div class="sec-hd"><span class="sec-title" style="color:#F87171">DEMURRAGE</span><span class="pill">ANTI-HOARD</span></div>
               <div id="demurrage-detail" style="font-family:'JetBrains Mono',monospace;font-size:.42rem;color:var(--dim);line-height:1.7">—</div>
             </div>
           </div>
@@ -735,10 +736,10 @@
       <div class="mod" id="mod-panduan">
 
         <a href="rumus_ekonomi.html" style="display:block;text-decoration:none;margin-bottom:.75rem">
-          <div class="cd" style="border-color:rgba(168,85,247,.2);background:linear-gradient(135deg,rgba(168,85,247,.06),rgba(34,211,238,.03));cursor:pointer;transition:all .25s" onmouseover="this.style.borderColor='rgba(168,85,247,.4)';this.style.transform='translateY(-2px)'" onmouseout="this.style.borderColor='rgba(168,85,247,.2)';this.style.transform='none'">
+          <div class="cd" style="border-color:rgba(229, 62, 62,.2);background:linear-gradient(135deg,rgba(229, 62, 62,.06),rgba(34,211,238,.03));cursor:pointer;transition:all .25s" onmouseover="this.style.borderColor='rgba(229, 62, 62,.4)';this.style.transform='translateY(-2px)'" onmouseout="this.style.borderColor='rgba(229, 62, 62,.2)';this.style.transform='none'">
             <div style="display:flex;align-items:center;gap:12px">
-              <div style="width:40px;height:40px;border-radius:10px;background:rgba(168,85,247,.1);border:1px solid rgba(168,85,247,.2);display:flex;align-items:center;justify-content:center;flex-shrink:0">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="2" stroke-linecap="round"><path d="M4 4v16h16"/><path d="M4 14l4-4 4 2 4-6 4 4"/></svg>
+              <div style="width:40px;height:40px;border-radius:10px;background:rgba(229, 62, 62,.1);border:1px solid rgba(229, 62, 62,.2);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E53E3E" stroke-width="2" stroke-linecap="round"><path d="M4 4v16h16"/><path d="M4 14l4-4 4 2 4-6 4 4"/></svg>
               </div>
               <div style="flex:1;min-width:0">
                 <div style="font-family:'JetBrains Mono',monospace;font-size:.6rem;font-weight:700;color:#fff;letter-spacing:.5px">ECONOMY MATHEMATICS BLUEPRINT</div>
@@ -778,7 +779,7 @@
             <p style="margin-bottom:6px">Where coins enter and exit over the last 5 minutes.</p>
             <table style="width:100%;border-collapse:collapse;font-size:.4rem">
               <tr style="border-bottom:1px solid rgba(255,255,255,0.04)"><td style="color:var(--green);padding:5px 8px;font-weight:600;width:100px">Sources (+)</td><td style="padding:5px 8px"><b>Mob Kill</b> = kill mobs (2 coins/kill). <b>Gacha Refund</b> = refund. <b>Weekly LB</b> = weekly rewards. <b>1st Sale</b> = first sale bonus. <b>Land Refund</b> = land deletion refund. <b>Tax Distrib</b> = treasury distribution to players. <b style="color:#86efac">UBI</b> = 7-day new player bonus.</td></tr>
-              <tr><td style="color:var(--red);padding:5px 8px;font-weight:600">Sinks (-)</td><td style="padding:5px 8px"><b>Gacha Cost</b> = gacha fee. <b>Bank Tax</b> = <b style="color:#86efac">flat 2%</b> transfer tax. <b>Anti-Stack</b> = excessive farm penalty. <b>Auction Fee</b> = listing fee. <b>Wealth Tax</b> = daily wealth tax. <b style="color:#c084fc">Demurrage</b> = hoarding fee for balances &gt;50K inactive &gt;7 days (1–2%/day). <b>Land Buy</b> = land purchase (coins). <b>Land PPN</b> = land tax. <b>Store Buy</b> = building material purchases at /store.</td></tr>
+              <tr><td style="color:var(--red);padding:5px 8px;font-weight:600">Sinks (-)</td><td style="padding:5px 8px"><b>Gacha Cost</b> = gacha fee. <b>Bank Tax</b> = <b style="color:#86efac">flat 2%</b> transfer tax. <b>Anti-Stack</b> = excessive farm penalty. <b>Auction Fee</b> = listing fee. <b>Wealth Tax</b> = daily wealth tax. <b style="color:#F87171">Demurrage</b> = hoarding fee for balances &gt;50K inactive &gt;7 days (1–2%/day). <b>Land Buy</b> = land purchase (coins). <b>Land PPN</b> = land tax. <b>Store Buy</b> = building material purchases at /store.</td></tr>
             </table>
             <p style="margin-top:6px"><span style="color:var(--green)">Sources > Sinks</span> = inflation. <span style="color:var(--red)">Sinks > Sources</span> = deflation. Ideally <span style="color:var(--cyan)">balanced</span>.</p>
           </div>
@@ -875,17 +876,17 @@
           </div>
 
           <div style="margin-bottom:18px">
-            <div style="color:#c084fc;font-weight:700;font-size:.48rem;margin-bottom:6px;border-bottom:1px solid rgba(255,255,255,0.06);padding-bottom:4px">Demurrage — Hoarding Fee</div>
+            <div style="color:#F87171;font-weight:700;font-size:.48rem;margin-bottom:6px;border-bottom:1px solid rgba(255,255,255,0.06);padding-bottom:4px">Demurrage — Hoarding Fee</div>
             <p style="margin-bottom:6px">Based on <b style="color:var(--text)">Silvio Gesell</b>'s theory (1916), praised by Keynes in <i>The General Theory</i>. Coins hoarded without use gradually lose value. This <b>encourages higher velocity</b> without punishing success.</p>
             <table style="width:100%;border-collapse:collapse;font-size:.4rem">
-              <tr style="border-bottom:1px solid rgba(255,255,255,0.04)"><td style="color:#c084fc;padding:5px 8px;font-weight:600;width:120px">Who is affected?</td><td style="padding:5px 8px">Only balances <b>&gt; 50,000 coins</b> with no transactions for &gt; 7 days.</td></tr>
-              <tr style="border-bottom:1px solid rgba(255,255,255,0.04)"><td style="color:#c084fc;padding:5px 8px;font-weight:600">Rate</td><td style="padding:5px 8px">Days 8–14 inactive = <b>1%/day</b>. Day 15+ = <b>2%/day</b>.</td></tr>
-              <tr style="border-bottom:1px solid rgba(255,255,255,0.04)"><td style="color:#c084fc;padding:5px 8px;font-weight:600">How to reset</td><td style="padding:5px 8px">Make a transaction: bank transfer, buy/sell on auction, gacha pull, buy land, or buy at /store. Your activity timestamp updates automatically.</td></tr>
-              <tr style="border-bottom:1px solid rgba(255,255,255,0.04)"><td style="color:#c084fc;padding:5px 8px;font-weight:600">7-day grace</td><td style="padding:5px 8px">No deduction for the first week, so you don't have to worry when you're busy.</td></tr>
-              <tr><td style="color:#c084fc;padding:5px 8px;font-weight:600">Destination</td><td style="padding:5px 8px">Treasury — just like wealth tax, redistributed to low-balance players.</td></tr>
+              <tr style="border-bottom:1px solid rgba(255,255,255,0.04)"><td style="color:#F87171;padding:5px 8px;font-weight:600;width:120px">Who is affected?</td><td style="padding:5px 8px">Only balances <b>&gt; 50,000 coins</b> with no transactions for &gt; 7 days.</td></tr>
+              <tr style="border-bottom:1px solid rgba(255,255,255,0.04)"><td style="color:#F87171;padding:5px 8px;font-weight:600">Rate</td><td style="padding:5px 8px">Days 8–14 inactive = <b>1%/day</b>. Day 15+ = <b>2%/day</b>.</td></tr>
+              <tr style="border-bottom:1px solid rgba(255,255,255,0.04)"><td style="color:#F87171;padding:5px 8px;font-weight:600">How to reset</td><td style="padding:5px 8px">Make a transaction: bank transfer, buy/sell on auction, gacha pull, buy land, or buy at /store. Your activity timestamp updates automatically.</td></tr>
+              <tr style="border-bottom:1px solid rgba(255,255,255,0.04)"><td style="color:#F87171;padding:5px 8px;font-weight:600">7-day grace</td><td style="padding:5px 8px">No deduction for the first week, so you don't have to worry when you're busy.</td></tr>
+              <tr><td style="color:#F87171;padding:5px 8px;font-weight:600">Destination</td><td style="padding:5px 8px">Treasury — just like wealth tax, redistributed to low-balance players.</td></tr>
             </table>
-            <div style="margin-top:8px;padding:8px 10px;border-radius:6px;background:rgba(192,132,252,0.05);line-height:2">
-              <div style="color:#c084fc;font-weight:700;margin-bottom:4px">Check your status:</div>
+            <div style="margin-top:8px;padding:8px 10px;border-radius:6px;background:rgba(248, 113, 113,0.05);line-height:2">
+              <div style="color:#F87171;font-weight:700;margin-bottom:4px">Check your status:</div>
               <div>Type <code style="color:var(--ac)">/lt:demurrage</code> in chat to preview your activity status and next deduction.</div>
             </div>
           </div>
@@ -896,7 +897,7 @@
               <div>1. Monitor <b style="color:var(--green)">Gini</b> regularly. High inequality makes new players quit sooner.</div>
               <div>2. Keep <b style="color:var(--cyan)">Inflation</b> low. Too much money = rising item prices.</div>
               <div>3. Encourage <b style="color:var(--gold)">Velocity</b>. A healthy economy = money circulates, not hoarded.</div>
-              <div>4. Check <b style="color:#c084fc">Purchasing Power</b> to see if average players can participate.</div>
+              <div>4. Check <b style="color:#F87171">Purchasing Power</b> to see if average players can participate.</div>
               <div>5. Use <b style="color:var(--ac)">Pricing Intelligence</b> as a guide for pricing new items.</div>
             </div>
           </div>
@@ -979,11 +980,11 @@ const ECO_DICT = {
   },
   'gem_sma': {
     title: 'Gem Value Average Line',
-    body: '<div style="margin-bottom:16px"><span style="display:inline-block;padding:3px 8px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:6px;font-size:10px;font-weight:700;letter-spacing:1px;margin-bottom:8px;color:rgba(255,255,255,0.6)">WHAT DOES IT MEAN?</span><div style="line-height:1.6">This purple line is the long-term <b style="color:rgba(255,255,255,0.9)">"Fair Value"</b> benchmark for Gems relative to Coins.</div></div><div><span style="display:inline-block;padding:3px 8px;background:rgba(168,85,247,0.15);border:1px solid rgba(168,85,247,0.3);border-radius:6px;font-size:10px;font-weight:700;letter-spacing:1px;margin-bottom:8px;color:#c084fc">WHAT SHOULD YOU DO?</span><div style="line-height:1.6"><b style="color:#60a5fa">✓ USE GEMS AT PEAKS:</b> If the chart is far <b>ABOVE</b> the purple line, spend Gems in Mimi Land!<br><b style="color:#f97316">✓ USE COINS IN VALLEYS:</b> If the chart drops <b>BELOW</b> the purple line, save your Gems and use Coins.</div></div>'
+    body: '<div style="margin-bottom:16px"><span style="display:inline-block;padding:3px 8px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:6px;font-size:10px;font-weight:700;letter-spacing:1px;margin-bottom:8px;color:rgba(255,255,255,0.6)">WHAT DOES IT MEAN?</span><div style="line-height:1.6">This purple line is the long-term <b style="color:rgba(255,255,255,0.9)">"Fair Value"</b> benchmark for Gems relative to Coins.</div></div><div><span style="display:inline-block;padding:3px 8px;background:rgba(229, 62, 62,0.15);border:1px solid rgba(229, 62, 62,0.3);border-radius:6px;font-size:10px;font-weight:700;letter-spacing:1px;margin-bottom:8px;color:#F87171">WHAT SHOULD YOU DO?</span><div style="line-height:1.6"><b style="color:#60a5fa">✓ USE GEMS AT PEAKS:</b> If the chart is far <b>ABOVE</b> the purple line, spend Gems in Mimi Land!<br><b style="color:#f97316">✓ USE COINS IN VALLEYS:</b> If the chart drops <b>BELOW</b> the purple line, save your Gems and use Coins.</div></div>'
   },
   'gem_bb': {
     title: 'Gem Value Volatility',
-    body: '<div style="margin-bottom:16px"><span style="display:inline-block;padding:3px 8px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:6px;font-size:10px;font-weight:700;letter-spacing:1px;margin-bottom:8px;color:rgba(255,255,255,0.6)">WHAT DOES IT MEAN?</span><div style="line-height:1.6">The purple shaded cloud measures how <b style="color:rgba(255,255,255,0.9)">unstable</b> the Gem-to-Coin ratio currently is.</div></div><div><span style="display:inline-block;padding:3px 8px;background:rgba(168,85,247,0.15);border:1px solid rgba(168,85,247,0.3);border-radius:6px;font-size:10px;font-weight:700;letter-spacing:1px;margin-bottom:8px;color:#c084fc">WHAT SHOULD YOU DO?</span><div style="line-height:1.6"><b>WIDE</b> band = Gem/Coin ratio is volatile, be careful when choosing payment methods in Mimi Land.<br><b>NARROW</b> band = Stable value, safe for large transactions.</div></div>'
+    body: '<div style="margin-bottom:16px"><span style="display:inline-block;padding:3px 8px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:6px;font-size:10px;font-weight:700;letter-spacing:1px;margin-bottom:8px;color:rgba(255,255,255,0.6)">WHAT DOES IT MEAN?</span><div style="line-height:1.6">The purple shaded cloud measures how <b style="color:rgba(255,255,255,0.9)">unstable</b> the Gem-to-Coin ratio currently is.</div></div><div><span style="display:inline-block;padding:3px 8px;background:rgba(229, 62, 62,0.15);border:1px solid rgba(229, 62, 62,0.3);border-radius:6px;font-size:10px;font-weight:700;letter-spacing:1px;margin-bottom:8px;color:#F87171">WHAT SHOULD YOU DO?</span><div style="line-height:1.6"><b>WIDE</b> band = Gem/Coin ratio is volatile, be careful when choosing payment methods in Mimi Land.<br><b>NARROW</b> band = Stable value, safe for large transactions.</div></div>'
   }
 };
 function openEcoDict(key) {
@@ -994,6 +995,7 @@ function openEcoDict(key) {
   if (entry) showEcoModal(entry.title, entry.body);
 }
 </script>
+  <script src="js/chaya-nav.js" defer></script>
 </body>
 
 </html>

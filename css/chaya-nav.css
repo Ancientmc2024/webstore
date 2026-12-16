@@ -1,0 +1,164 @@
+/* Chaya SMP Unified Top Navbar for Secondary Pages */
+.chaya-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 950;
+  background: rgba(11, 4, 4, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(253, 232, 215, 0.08);
+  font-family: "Inter", "Nunito", system-ui, sans-serif;
+}
+
+.chaya-nav-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0.65rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.chaya-nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-shrink: 0;
+  text-decoration: none;
+}
+
+.chaya-nav-brand img {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  object-fit: cover;
+  border: 1px solid rgba(253, 232, 215, 0.22);
+}
+
+.chaya-nav-brand-text {
+  font-family: "Outfit", "Inter", sans-serif;
+  font-weight: 800;
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+  color: #FDE8D7;
+}
+
+.chaya-nav-brand-text span {
+  color: #E53E3E;
+}
+
+.chaya-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.chaya-nav-links::-webkit-scrollbar {
+  display: none;
+}
+
+.chaya-nav-links a {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  color: #a68273;
+  padding: 0.42rem 0.65rem;
+  border-radius: 8px;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+
+.chaya-nav-links a:hover {
+  color: #FDE8D7;
+  background: rgba(253, 232, 215, 0.06);
+}
+
+.chaya-nav-links a.active {
+  color: #FDE8D7;
+  background: rgba(229, 62, 62, 0.16);
+  border: 1px solid rgba(229, 62, 62, 0.45);
+}
+
+.chaya-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-shrink: 0;
+}
+
+.chaya-btn-discord {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 8px;
+  background: #5865F2;
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: filter 0.15s ease, transform 0.15s ease;
+}
+
+.chaya-btn-discord:hover {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+}
+
+.chaya-nav-toggle {
+  display: none;
+  background: rgba(253, 232, 215, 0.06);
+  border: 1px solid rgba(253, 232, 215, 0.12);
+  color: #FDE8D7;
+  border-radius: 8px;
+  padding: 0.45rem 0.6rem;
+  cursor: pointer;
+}
+
+.chaya-mobile-drawer {
+  display: none;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.75rem 1.25rem 1rem;
+  background: #130707;
+  border-bottom: 1px solid rgba(253, 232, 215, 0.1);
+}
+
+.chaya-mobile-drawer.open {
+  display: flex;
+}
+
+.chaya-mobile-drawer a {
+  padding: 0.55rem 0.75rem;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #a68273;
+  text-decoration: none;
+}
+
+.chaya-mobile-drawer a.active,
+.chaya-mobile-drawer a:hover {
+  background: rgba(229, 62, 62, 0.14);
+  color: #FDE8D7;
+}
+
+@media (max-width: 1024px) {
+  .chaya-nav-links {
+    display: none;
+  }
+  .chaya-nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}

@@ -1,13 +1,13 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1.0">
   <meta name="description"
-    content="Laughtale SMP — Realtime server performance monitor: TPS, entities, mob count, latency, and lag diagnostics.">
-  <meta name="theme-color" content="#a855f7">
-  <title>Server Monitor — Laughtale SMP</title>
+    content="CHAYA SMP — Realtime server performance monitor: TPS, entities, mob count, latency, and lag diagnostics.">
+  <meta name="theme-color" content="#E53E3E">
+  <title>Server Monitor — CHAYA SMP</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -31,8 +31,8 @@
       90% { transform: rotate(2deg); }
     }
     @keyframes bellPulse {
-      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 2px rgba(192, 132, 252, 0.4)); }
-      50% { transform: scale(1.12); filter: drop-shadow(0 0 8px rgba(192, 132, 252, 0.8)); }
+      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 2px rgba(248, 113, 113, 0.4)); }
+      50% { transform: scale(1.12); filter: drop-shadow(0 0 8px rgba(248, 113, 113, 0.8)); }
     }
     @keyframes spin {
       100% { transform: rotate(360deg); }
@@ -51,19 +51,20 @@
     /* Professional Update Assets button hover styling */
     #update-assets-btn {
       transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
-      box-shadow: 0 0 10px rgba(168, 85, 247, 0.1) !important;
+      box-shadow: 0 0 10px rgba(229, 62, 62, 0.1) !important;
     }
     #update-assets-btn:hover {
-      background: rgba(168, 85, 247, 0.2) !important;
-      border-color: rgba(168, 85, 247, 0.45) !important;
+      background: rgba(229, 62, 62, 0.2) !important;
+      border-color: rgba(229, 62, 62, 0.45) !important;
       color: #dfb3ff !important;
-      box-shadow: 0 0 15px rgba(168, 85, 247, 0.3) !important;
+      box-shadow: 0 0 15px rgba(229, 62, 62, 0.3) !important;
       transform: translateY(-1.5px) !important;
     }
     #update-assets-btn:active {
       transform: translateY(0.5px) !important;
     }
   </style>
+  <link rel="stylesheet" href="css/chaya-nav.css">
 </head>
 
 <body>
@@ -74,7 +75,7 @@
           stroke-linecap="round">
           <polyline points="15 18 9 12 15 6" />
         </svg>BACK TO HOME</a>
-      <div class="logo">LAUGHTALE <b>SMP</b></div>
+      <div class="logo">CHAYA <b>SMP</b></div>
       <div class="sub"><span class="live-dot"></span>Server Performance Monitor
         <span class="notif-wrap"><button class="notif-bell" id="notif-bell" title="Toggle notifications"><svg width="10"
               height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
@@ -110,7 +111,7 @@
           </div>
           <div class="si">
             <div class="sl ld" id="s-label">LOADING...</div>
-            <div class="sn"><span id="srv-name">Laughtale SMP</span><select class="srv-select" id="srv-select"
+            <div class="sn"><span id="srv-name">CHAYA SMP</span><select class="srv-select" id="srv-select"
                 style="display:none" title="Select server"></select></div>
             <div class="sa" id="s-addr">—</div>
           </div>
@@ -245,7 +246,7 @@
             height="32"></canvas>
           <div class="mh-row-range"><span id="mhr-tps-min">min: —</span><span id="mhr-tps-max">max: —</span></div>
         </div>
-        <div class="mh-row" style="--mc:#a855f7">
+        <div class="mh-row" style="--mc:#E53E3E">
           <div class="mh-row-hd"><span class="mh-row-dot"></span><span class="mh-row-name">Players</span><span
               class="mh-row-val" id="mhr-players-v">—</span></div><canvas class="mh-row-cv" id="mhc-players"
             height="32"></canvas>
@@ -883,11 +884,11 @@
             box-shadow: 0 2px 4px rgba(0,0,0,0.2); backdrop-filter: blur(4px);
           }
           .rf-search-wrap:focus-within {
-            border-color: rgba(168, 85, 247, 0.4); box-shadow: 0 4px 12px rgba(168, 85, 247, 0.15), inset 0 1px 0 rgba(255,255,255,0.05);
-            background: rgba(168, 85, 247, 0.03); transform: translateY(-1px);
+            border-color: rgba(229, 62, 62, 0.4); box-shadow: 0 4px 12px rgba(229, 62, 62, 0.15), inset 0 1px 0 rgba(255,255,255,0.05);
+            background: rgba(229, 62, 62, 0.03); transform: translateY(-1px);
           }
           .rf-search-wrap svg { width: 10px; height: 10px; color: var(--mute); transition: color 0.2s ease; margin-right: 6px; }
-          .rf-search-wrap:focus-within svg { color: #a855f7; }
+          .rf-search-wrap:focus-within svg { color: #E53E3E; }
           .rf-search {
             background: transparent; border: none; color: var(--text); font-size: inherit; font-family: inherit;
             width: 70px; outline: none; transition: width 0.3s ease;
@@ -906,15 +907,15 @@
           }
           .cs-wrap:hover { border-color: rgba(255,255,255,0.15); }
           .cs-wrap.open {
-            border-color: rgba(168, 85, 247, 0.5); box-shadow: 0 4px 12px rgba(168, 85, 247, 0.15), inset 0 1px 0 rgba(255,255,255,0.05);
-            background: rgba(168, 85, 247, 0.03);
+            border-color: rgba(229, 62, 62, 0.5); box-shadow: 0 4px 12px rgba(229, 62, 62, 0.15), inset 0 1px 0 rgba(255,255,255,0.05);
+            background: rgba(229, 62, 62, 0.03);
           }
           .cs-value {
             display: flex; align-items: center; justify-content: space-between;
             padding: 6px 10px; cursor: pointer; color: var(--text);
           }
           .cs-value svg { width: 12px; height: 12px; color: var(--mute); transition: transform 0.3s ease; }
-          .cs-wrap.open .cs-value svg { transform: rotate(180deg); color: #a855f7; }
+          .cs-wrap.open .cs-value svg { transform: rotate(180deg); color: #E53E3E; }
           
           .cs-dropdown {
             position: absolute; top: calc(100% + 4px); left: 0; right: 0;
@@ -936,8 +937,8 @@
           }
           .cs-opt:hover { background: rgba(255,255,255,0.05); color: var(--text); padding-left: 14px; }
           .cs-opt.active {
-            background: rgba(168, 85, 247, 0.1); color: #c084fc; font-weight: 600;
-            border-left: 2px solid #a855f7; padding-left: 12px;
+            background: rgba(229, 62, 62, 0.1); color: #F87171; font-weight: 600;
+            border-left: 2px solid #E53E3E; padding-left: 12px;
           }
         </style>
         <div id="radar-filters" style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;align-items:center;">
@@ -1190,7 +1191,7 @@
 
     <div class="ft" style="margin-top:1.25rem">
       <span class="up" id="last-update">Fetching data...</span>
-      <button class="rb" id="update-assets-btn" onclick="forceUpdateAssets()" style="background:rgba(168,85,247,0.12); border:1px solid rgba(168,85,247,0.25); color:#c084fc;" title="Clear cache & force load latest version">
+      <button class="rb" id="update-assets-btn" onclick="forceUpdateAssets()" style="background:rgba(229, 62, 62,0.12); border:1px solid rgba(229, 62, 62,0.25); color:#F87171;" title="Clear cache & force load latest version">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" style="width:12px; height:12px;">
           <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l.73-.73" />
         </svg>UPDATE ASSETS
@@ -1212,6 +1213,7 @@
   <script src="js/livechat.js?v=62"></script>
   <script src="js/page-nav.js?v=62"></script>
   <script src="js/auto-refresh.js?v=62"></script>
+  <script src="js/chaya-nav.js" defer></script>
 </body>
 
 </html>

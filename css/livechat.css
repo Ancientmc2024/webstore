@@ -1,4 +1,4 @@
-/* ══════════════════════════════════════════════════════════════
+﻿/* ══════════════════════════════════════════════════════════════
    livechat.css — Enhanced Live Chat panel for monitor.html
    Premium glassmorphism design, SVG-only (no emoji)
    Mobile-first responsive: 320px → 1200px+
@@ -6,7 +6,7 @@
 
 /* ── Panel Container ── */
 .lc-panel {
-  background: var(--surface, rgba(13,17,23,.6));
+  background: var(--surface, rgba(19, 7, 7,.6));
   border: 1px solid var(--border);
   border-radius: var(--r-sm);
   padding: 0;
@@ -22,16 +22,16 @@
   position: absolute;
   top: 0; left: 0; right: 0;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(168,85,247,.15), transparent);
+  background: linear-gradient(90deg, transparent, rgba(229, 62, 62,.15), transparent);
   pointer-events: none;
 }
 .lc-panel:hover {
-  border-color: rgba(168,85,247,.12);
-  box-shadow: 0 0 20px rgba(168,85,247,.04);
+  border-color: rgba(229, 62, 62,.12);
+  box-shadow: 0 0 20px rgba(229, 62, 62,.04);
 }
 .lc-panel.open {
-  border-color: rgba(168,85,247,.18);
-  box-shadow: 0 4px 30px rgba(168,85,247,.06);
+  border-color: rgba(229, 62, 62,.18);
+  box-shadow: 0 4px 30px rgba(229, 62, 62,.06);
 }
 
 /* ── Header ── */
@@ -53,8 +53,8 @@
 .lc-header-orb {
   width: 32px; height: 32px;
   border-radius: 8px;
-  background: rgba(168,85,247,.08);
-  border: 1px solid rgba(168,85,247,.15);
+  background: rgba(229, 62, 62,.08);
+  border: 1px solid rgba(229, 62, 62,.15);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -67,11 +67,11 @@
   transition: color .3s;
 }
 .lc-panel.open .lc-header-orb {
-  background: rgba(168,85,247,.14);
-  border-color: rgba(168,85,247,.3);
-  box-shadow: 0 0 12px rgba(168,85,247,.12);
+  background: rgba(229, 62, 62,.14);
+  border-color: rgba(229, 62, 62,.3);
+  box-shadow: 0 0 12px rgba(229, 62, 62,.12);
 }
-.lc-panel.open .lc-header-orb svg { color: #c084fc; }
+.lc-panel.open .lc-header-orb svg { color: #F87171; }
 
 .lc-header-info {
   display: flex;
@@ -128,8 +128,8 @@
 }
 .lc-badge-count {
   color: var(--ac);
-  background: rgba(168,85,247,.06);
-  border: 1px solid rgba(168,85,247,.15);
+  background: rgba(229, 62, 62,.06);
+  border: 1px solid rgba(229, 62, 62,.15);
   margin-left: 4px;
   min-width: 18px;
   text-align: center;
@@ -165,7 +165,7 @@
   transition: color .2s, background .2s;
   pointer-events: all; /* don't bubble to header toggle */
 }
-.lc-fullscreen-btn:hover { color: var(--ac); background: rgba(168,85,247,.1); }
+.lc-fullscreen-btn:hover { color: var(--ac); background: rgba(229, 62, 62,.1); }
 .lc-fullscreen-btn svg { width: 13px; height: 13px; display: block; }
 
 /* ── Fullscreen Mode ── */
@@ -178,7 +178,7 @@
   border: none;
   display: flex;
   flex-direction: column;
-  background: var(--bg, #0d1117);
+  background: var(--bg, #0b0404);
 }
 .lc-panel.lc-fullscreen .lc-body {
   flex: 1;
@@ -220,7 +220,7 @@ body.lc-fs-active .mobile-bottom-nav { display: none !important; }
   flex-direction: column;
   gap: 0;
   scrollbar-width: thin;
-  scrollbar-color: rgba(168,85,247,.12) transparent;
+  scrollbar-color: rgba(229, 62, 62,.12) transparent;
   position: relative;
   -webkit-overflow-scrolling: touch;
   overscroll-behavior: contain; /* prevent scroll chaining to page */
@@ -320,13 +320,13 @@ body.lc-fs-active .mobile-bottom-nav { display: none !important; }
   background: transparent;
 }
 .lc-scroll-badge.has-unseen {
-  box-shadow: 0 0 6px rgba(168,85,247,.45);
+  box-shadow: 0 0 6px rgba(229, 62, 62,.45);
   animation: lcBadgePulse 2s ease-in-out infinite;
   /* [PERF] box-shadow is compositor-friendly — no layout or paint cost */
 }
 @keyframes lcBadgePulse {
-  0%, 100% { box-shadow: 0 0 6px rgba(168,85,247,.45); }
-  50%       { box-shadow: 0 0 14px rgba(168,85,247,.75); }
+  0%, 100% { box-shadow: 0 0 6px rgba(229, 62, 62,.45); }
+  50%       { box-shadow: 0 0 14px rgba(229, 62, 62,.75); }
 }
 @keyframes lcFadeUp {
   from { opacity: 0; transform: translateY(8px); }
@@ -336,7 +336,7 @@ body.lc-fs-active .mobile-bottom-nav { display: none !important; }
 /* Scrollbar */
 .lc-messages::-webkit-scrollbar { width: 3px; }
 .lc-messages::-webkit-scrollbar-thumb {
-  background: rgba(168,85,247,.15);
+  background: rgba(229, 62, 62,.15);
   border-radius: 2px;
 }
 
@@ -415,8 +415,8 @@ body.lc-fs-active .mobile-bottom-nav { display: none !important; }
 }
 .lc-src-web {
   color: var(--ac);
-  background: rgba(168,85,247,.1);
-  border: 1px solid rgba(168,85,247,.2);
+  background: rgba(229, 62, 62,.1);
+  border: 1px solid rgba(229, 62, 62,.2);
 }
 
 /* Message Content */
@@ -481,8 +481,8 @@ body.lc-fs-active .mobile-bottom-nav { display: none !important; }
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: rgba(168, 85, 247, 0.08);
-  border: 1px solid rgba(168, 85, 247, 0.3);
+  background: rgba(229, 62, 62, 0.08);
+  border: 1px solid rgba(229, 62, 62, 0.3);
   border-radius: 4px;
   width: 14px;
   height: 14px;
@@ -491,7 +491,7 @@ body.lc-fs-active .mobile-bottom-nav { display: none !important; }
   flex-shrink: 0;
   overflow: hidden; /* [PERF] clip ::after shimmer — required for sweep effect */
   /* [PERF] Single static shadow — no animation on ambient state */
-  box-shadow: 0 0 5px rgba(168, 85, 247, 0.2);
+  box-shadow: 0 0 5px rgba(229, 62, 62, 0.2);
   /* [PERF] Only box-shadow + border on hover — no transform, no repaint trigger */
   transition: box-shadow 0.3s, border-color 0.3s;
 }
@@ -519,7 +519,7 @@ body.lc-fs-active .mobile-bottom-nav { display: none !important; }
   position: relative;
   z-index: 2;
   /* [PERF] Static drop-shadow only — no keyframe animation on idle badges */
-  filter: drop-shadow(0 0 3px rgba(168, 85, 247, 0.7));
+  filter: drop-shadow(0 0 3px rgba(229, 62, 62, 0.7));
 }
 @keyframes lcShineSweep {
   from { left: -100%; opacity: 1; }
@@ -532,7 +532,7 @@ body.lc-fs-active .mobile-bottom-nav { display: none !important; }
   position: relative;
   /* Dark base — ensures text is always readable even before GIF loads */
   background: rgba(10, 5, 22, 0.92);
-  border: 1px solid rgba(168, 85, 247, 0.22);
+  border: 1px solid rgba(229, 62, 62, 0.22);
   border-radius: 4px;
   overflow: hidden;
   /* [PERF] Single-layer ambient shadow only — no heavy multi-layer glow */
@@ -562,12 +562,12 @@ body.lc-fs-active .mobile-bottom-nav { display: none !important; }
   content: '';
   position: absolute;
   top: 0; left: 0; bottom: 0; width: 3px;
-  background: linear-gradient(180deg, #c084fc, #9333ea, #6366f1);
+  background: linear-gradient(180deg, #F87171, #9333ea, #6366f1);
   z-index: 2;
   pointer-events: none;
 }
 body.light .lc-bg-galaxy {
-  background: linear-gradient(135deg, rgba(250,204,21,0.15) 0%, rgba(236,72,153,0.15) 33%, rgba(168,85,247,0.15) 66%, rgba(56,189,248,0.15) 100%);
+  background: linear-gradient(135deg, rgba(250,204,21,0.15) 0%, rgba(236,72,153,0.15) 33%, rgba(229, 62, 62,0.15) 66%, rgba(56,189,248,0.15) 100%);
 }
 body.light .lc-bg-galaxy::before { opacity: 0.15; }
 
@@ -622,20 +622,20 @@ body.light .lc-bg-galaxy::before { opacity: 0.15; }
   gap: 10px;
   padding: 10px 12px;
   border-radius: var(--r-xs);
-  background: rgba(168,85,247,.04);
-  border: 1px dashed rgba(168,85,247,.15);
+  background: rgba(229, 62, 62,.04);
+  border: 1px dashed rgba(229, 62, 62,.15);
   cursor: pointer;
   transition: all .2s;
   -webkit-tap-highlight-color: transparent;
 }
 .lc-auth-gate:hover {
-  background: rgba(168,85,247,.08);
-  border-color: rgba(168,85,247,.25);
+  background: rgba(229, 62, 62,.08);
+  border-color: rgba(229, 62, 62,.25);
 }
 .lc-auth-icon {
   width: 28px; height: 28px;
   border-radius: 6px;
-  background: rgba(168,85,247,.08);
+  background: rgba(229, 62, 62,.08);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -697,8 +697,8 @@ body.light .lc-bg-galaxy::before { opacity: 0.15; }
   transition: border-color .25s, box-shadow .25s;
 }
 .lc-login-row:focus-within {
-  border-color: rgba(168,85,247,.4);
-  box-shadow: 0 0 0 2px rgba(168,85,247,.08);
+  border-color: rgba(229, 62, 62,.4);
+  box-shadow: 0 0 0 2px rgba(229, 62, 62,.08);
 }
 .lc-login-icon {
   width: 14px; height: 14px;
@@ -727,7 +727,7 @@ body.light .lc-bg-galaxy::before { opacity: 0.15; }
   padding: 0;
   border-radius: var(--r-xs);
   border: none;
-  background: linear-gradient(135deg, rgba(168,85,247,.2), rgba(139,92,246,.3));
+  background: linear-gradient(135deg, rgba(229, 62, 62,.2), rgba(139,92,246,.3));
   color: #e0d0ff;
   cursor: pointer;
   transition: all .25s;
@@ -741,8 +741,8 @@ body.light .lc-bg-galaxy::before { opacity: 0.15; }
   height: 40px;
 }
 .lc-login-btn:hover {
-  background: linear-gradient(135deg, rgba(168,85,247,.3), rgba(139,92,246,.45));
-  box-shadow: 0 2px 12px rgba(168,85,247,.15);
+  background: linear-gradient(135deg, rgba(229, 62, 62,.3), rgba(139,92,246,.45));
+  box-shadow: 0 2px 12px rgba(229, 62, 62,.15);
 }
 .lc-login-btn:active { transform: scale(.98); }
 .lc-login-btn:disabled { opacity: .35; cursor: not-allowed; transform: none; }
@@ -769,7 +769,7 @@ body.light .lc-bg-galaxy::before { opacity: 0.15; }
   font-weight: 700;
   transition: color .2s;
 }
-.lc-switch-link a:hover { color: #c084fc; text-decoration: underline; }
+.lc-switch-link a:hover { color: #F87171; text-decoration: underline; }
 
 /* Authenticated State */
 .lc-authed-wrap {
@@ -842,8 +842,8 @@ body.light .lc-bg-galaxy::before { opacity: 0.15; }
   font-weight: 700;
   letter-spacing: 8px;
   color: var(--ac);
-  background: rgba(168,85,247,.06);
-  border: 1px solid rgba(168,85,247,.15);
+  background: rgba(229, 62, 62,.06);
+  border: 1px solid rgba(229, 62, 62,.15);
   border-radius: 8px;
   padding: 12px 16px;
   margin: 0 auto 8px;
@@ -852,8 +852,8 @@ body.light .lc-bg-galaxy::before { opacity: 0.15; }
   user-select: all;
 }
 @keyframes lcCodePulse {
-  0%,100% { border-color: rgba(168,85,247,.15); box-shadow: 0 0 0 rgba(168,85,247,0); }
-  50% { border-color: rgba(168,85,247,.35); box-shadow: 0 0 16px rgba(168,85,247,.08); }
+  0%,100% { border-color: rgba(229, 62, 62,.15); box-shadow: 0 0 0 rgba(229, 62, 62,0); }
+  50% { border-color: rgba(229, 62, 62,.35); box-shadow: 0 0 16px rgba(229, 62, 62,.08); }
 }
 .lc-code-hint {
   font-family: 'JetBrains Mono', monospace;
@@ -905,7 +905,7 @@ body.light .lc-bg-galaxy::before { opacity: 0.15; }
   flex-shrink: 0;
   width: 38px;
   border: none;
-  background: linear-gradient(135deg, rgba(168,85,247,.12), rgba(168,85,247,.2));
+  background: linear-gradient(135deg, rgba(229, 62, 62,.12), rgba(229, 62, 62,.2));
   color: var(--ac);
   cursor: pointer;
   transition: all .2s;
@@ -913,7 +913,7 @@ body.light .lc-bg-galaxy::before { opacity: 0.15; }
   align-items: center;
   justify-content: center;
   align-self: stretch;
-  border-left: 1px solid rgba(168,85,247,.1);
+  border-left: 1px solid rgba(229, 62, 62,.1);
   -webkit-tap-highlight-color: transparent;
   padding: 0;
   margin: 0;
@@ -924,7 +924,7 @@ body.light .lc-bg-galaxy::before { opacity: 0.15; }
   display: block;
 }
 .lc-send-btn:hover {
-  background: linear-gradient(135deg, rgba(168,85,247,.2), rgba(168,85,247,.3));
+  background: linear-gradient(135deg, rgba(229, 62, 62,.2), rgba(229, 62, 62,.3));
 }
 .lc-send-btn:hover svg { transform: translate(1px,-1px); }
 .lc-send-btn:active svg { transform: scale(.9); }
@@ -986,12 +986,12 @@ body.light .lc-panel {
   background: linear-gradient(135deg, rgba(255,255,255,.85), rgba(240,240,245,.9));
 }
 body.light .lc-panel::before {
-  background: linear-gradient(90deg, transparent, rgba(168,85,247,.1), transparent);
+  background: linear-gradient(90deg, transparent, rgba(229, 62, 62,.1), transparent);
 }
 body.light .lc-header:hover { background: rgba(0,0,0,.015); }
 body.light .lc-header-orb {
-  background: rgba(168,85,247,.06);
-  border-color: rgba(168,85,247,.12);
+  background: rgba(229, 62, 62,.06);
+  border-color: rgba(229, 62, 62,.12);
 }
 body.light .lc-msg:not(.lc-bg-galaxy):hover { background: rgba(0,0,0,.015); }
 body.light .lc-msg-wrap {
@@ -999,7 +999,7 @@ body.light .lc-msg-wrap {
   border-color: rgba(0,0,0,.06);
 }
 body.light .lc-send-btn {
-  background: linear-gradient(135deg, rgba(168,85,247,.06), rgba(168,85,247,.12));
+  background: linear-gradient(135deg, rgba(229, 62, 62,.06), rgba(229, 62, 62,.12));
 }
 
 
