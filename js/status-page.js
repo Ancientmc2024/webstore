@@ -2,7 +2,7 @@
  * Fallback chain: mcsrvstat → Supabase synced_at < 2 min ("CACHED") → OFFLINE.
  * Matches monitor-page.js pattern for reliable status detection. */
 const HOST='play.chayasmp.fun',PORT=25565,
-API=`https://api.mcsrvstat.us/3/${HOST}`,
+API=`https://api.mcstatus.io/v2/status/java/${HOST}`,
 SB=window.SB_URL,
 SK=window.SB_KEY,
 CD=10000,AI=60000;
@@ -78,18 +78,15 @@ try{await sbPromise;}catch{}
 
 if(data.online){
 $('s-orb').className='orb on';$('s-label').textContent='ONLINE';$('s-label').className='sl on';
-$('s-addr').textContent=`${HOST}:${PORT}`;
-const mx=data.players?.max??'?',ver=data.version??'Bedrock';
-// Player count: prefer Supabase (BDS = ground truth), fallback to mcsrvstat
-const sbCount=getSBPlayerCount();
+$('s-addr').textContent=`${HOST}`;
+const mx=data.players?.max??69,ver=data.version?.name_clean??data.version??'Leaf 26.3';
 const apiCount=data.players?.online??0;
-const on=isSBFresh()&&sbCount>0?sbCount:apiCount;
-$('s-on').textContent=on;$('s-max').textContent=mx;$('s-ver').textContent=ver;
-// Player list: prefer Supabase player names (always fresh from BDS sync)
+$('s-on').textContent=apiCount;$('s-max').textContent=mx;$('s-ver').textContent=ver;
 const pc=$('p-card'),pl=$('p-list'),pn=$('p-cnt');
-const sbNames=_sbPlayers.length>0?_sbPlayers:(data.players?.list??[]);
-if(sbNames.length>0)tags(sbNames,pc,pl,pn);
-else if(on>0){pn.textContent=on;pl.innerHTML='<div class="np">Player names unavailable</div>';pc.style.display='';}
+const rawList=Array.isArray(data.players?.list)?data.players.list:[];
+const names=rawList.map(p=>typeof p==='string'?p:(p.name_clean||p.name_raw||p.name||'')).filter(n=>n&&n!=='Anonymous Player');
+if(names.length>0)tags(names,pc,pl,pn);
+else if(apiCount>0){pn.textContent=apiCount;pl.innerHTML='<div class="np">Player names unavailable</div>';pc.style.display='';}
 else pc.style.display='none';
 mcsOK=true;
 }else{
@@ -186,18 +183,10 @@ if(me&&lbM.synced_at){const el=Date.now()-new Date(lbM.synced_at).getTime(),sa=M
 }
 
 async function fetchLB(){
-try{
-const r=await fetch(`${SB}/rest/v1/leaderboard_sync?id=eq.current&select=*`,{headers:{apikey:SK,Authorization:`Bearer ${SK}`}});
-const d=await r.json();
-if(d&&d[0]){
-const row=d[0];
-lbM={synced_at:row.synced_at,time_left_ms:row.time_left_ms,week_start:row.week_start};
-lbE=typeof row.entries==='string'?JSON.parse(row.entries):(row.entries||[]);
-if(row.gacha_lb)gD=typeof row.gacha_lb==='string'?JSON.parse(row.gacha_lb):row.gacha_lb;
-}
-}catch(e){console.warn('[LB]',e)}
-renderLB(document.querySelector('#lb-tabs .tab.a')?.dataset.cat||'score');
-renderG(document.querySelector('#g-tabs .tab.a')?.dataset.cat||'gem');
+const tbl=$('lb-tbl'),me=$('lb-meta'),gt=$('g-tbl');
+if(tbl)tbl.innerHTML='<div class="emp">Live player list is shown above from play.chayasmp.fun</div>';
+if(me)me.textContent='Server: play.chayasmp.fun';
+if(gt)gt.innerHTML='<div class="emp">Connect ChayaCore web sync for in-game stats</div>';
 }
 
 function bindTabs(id,fn){

@@ -68,7 +68,58 @@
     showToast('Signed in as ' + name);
   };
 
-  // ── Live Server Status (Java + Bedrock mcsrvstat.us with auto-refresh) ──
+  // ── Live Server Status + Real Online Players (mcstatus.io primary, mcsrvstat.us fallback) ──
+  function escHtml(s) {
+    const d = document.createElement('div');
+    d.textContent = s == null ? '' : String(s);
+    return d.innerHTML;
+  }
+
+  function renderOnlinePlayers(list, onlineCount) {
+    const listEl = document.getElementById('home-lb-list');
+    const metaEl = document.getElementById('home-lb-meta');
+    if (!listEl) return;
+
+    const players = Array.isArray(list) ? list : [];
+    const namedPlayers = players.filter(p => {
+      const name = typeof p === 'string' ? p : (p.name_clean || p.name_raw || p.name || '');
+      return name && name !== 'Anonymous Player';
+    });
+
+    if (metaEl) {
+      metaEl.textContent = onlineCount + ' online · Updated ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    }
+
+    if (!namedPlayers.length) {
+      listEl.innerHTML = onlineCount > 0
+        ? '<div class="lb-empty">' + onlineCount + ' players currently online on ' + SERVER_IP + '.</div>'
+        : '<div class="lb-empty">No players currently online on ' + SERVER_IP + '.</div>';
+      return;
+    }
+
+    listEl.innerHTML = namedPlayers.map((p, i) => {
+      const rawName = typeof p === 'string' ? p : (p.name_clean || p.name_raw || p.name || 'Player');
+      const name = escHtml(rawName);
+      const isBedrock = rawName.startsWith('.');
+      const uuid = (typeof p === 'object' && p.uuid && p.uuid !== '00000000-0000-0000-0000-000000000000') ? p.uuid : rawName;
+      const avatar = 'https://mc-heads.net/avatar/' + encodeURIComponent(isBedrock ? 'Steve' : uuid) + '/26';
+      const edition = isBedrock ? 'Bedrock (Geyser)' : 'Java Edition';
+      return (
+        '<div class="lb-row">' +
+          '<div class="lb-row-left">' +
+            '<span class="lb-rank ' + (i < 3 ? 'r' + (i + 1) : '') + '">' + (i + 1) + '</span>' +
+            '<img class="lb-head" src="' + avatar + '" alt="' + name + '" loading="lazy">' +
+            '<div>' +
+              '<div class="lb-name">' + name + '</div>' +
+              '<div class="lb-stats">' + edition + '</div>' +
+            '</div>' +
+          '</div>' +
+          '<span class="lb-score" style="color:var(--cardamom)">ONLINE</span>' +
+        '</div>'
+      );
+    }).join('');
+  }
+
   async function fetchServerStatus() {
     const onlineEl = document.getElementById('players-online');
     const maxEl = document.getElementById('players-max');
@@ -78,21 +129,45 @@
     const verEl = document.getElementById('server-version');
     if (!onlineEl) return;
 
-    const endpoints = [
-      'https://api.mcsrvstat.us/3/' + encodeURIComponent(SERVER_IP),
-      'https://api.mcsrvstat.us/bedrock/3/' + encodeURIComponent(SERVER_IP)
-    ];
-
     const t0 = performance.now();
-    for (const url of endpoints) {
-      try {
-        const res = await fetch(url);
-        if (!res.ok) continue;
+
+    // 1. Primary: mcstatus.io (real-time Java status + full player list)
+    try {
+      const res = await fetch('https://api.mcstatus.io/v2/status/java/' + encodeURIComponent(SERVER_IP));
+      if (res.ok) {
         const data = await res.json();
         const ms = Math.round(performance.now() - t0);
         if (data && data.online) {
-          onlineEl.textContent = data.players?.online ?? 0;
-          if (maxEl) maxEl.textContent = data.players?.max ?? 100;
+          const count = data.players?.online ?? 0;
+          onlineEl.textContent = count;
+          if (maxEl) maxEl.textContent = data.players?.max ?? 69;
+          if (badgeEl) {
+            badgeEl.textContent = 'ONLINE';
+            badgeEl.style.color = '';
+            badgeEl.style.borderColor = '';
+            badgeEl.style.background = '';
+          }
+          if (dotEl) dotEl.style.background = 'var(--cardamom)';
+          if (pingEl) pingEl.textContent = ms + 'ms';
+          if (verEl && data.version?.name_clean) verEl.textContent = data.version.name_clean;
+          renderOnlinePlayers(data.players?.list || [], count);
+          return;
+        }
+      }
+    } catch (_) {
+      // Fall through to secondary endpoint
+    }
+
+    // 2. Fallback: mcsrvstat.us
+    try {
+      const res = await fetch('https://api.mcsrvstat.us/3/' + encodeURIComponent(SERVER_IP));
+      if (res.ok) {
+        const data = await res.json();
+        const ms = Math.round(performance.now() - t0);
+        if (data && data.online) {
+          const count = data.players?.online ?? 0;
+          onlineEl.textContent = count;
+          if (maxEl) maxEl.textContent = data.players?.max ?? 69;
           if (badgeEl) {
             badgeEl.textContent = 'ONLINE';
             badgeEl.style.color = '';
@@ -102,15 +177,16 @@
           if (dotEl) dotEl.style.background = 'var(--cardamom)';
           if (pingEl) pingEl.textContent = ms + 'ms';
           if (verEl && data.version) verEl.textContent = data.version;
+          renderOnlinePlayers(data.players?.list || [], count);
           return;
         }
-      } catch (_) {
-        // Try next endpoint
       }
+    } catch (_) {
+      // Offline
     }
 
     onlineEl.textContent = '0';
-    if (maxEl) maxEl.textContent = '100';
+    if (maxEl) maxEl.textContent = '69';
     if (badgeEl) {
       badgeEl.textContent = 'OFFLINE';
       badgeEl.style.color = '#f87171';
@@ -119,90 +195,7 @@
     }
     if (dotEl) dotEl.style.background = '#f87171';
     if (pingEl) pingEl.textContent = '--';
-  }
-
-  // ── Live Leaderboard (Supabase leaderboard_sync) ──
-  let lbEntries = [];
-  let lbMeta = {};
-  let lbActiveCat = 'score';
-
-  function escHtml(s) {
-    const d = document.createElement('div');
-    d.textContent = s == null ? '' : String(s);
-    return d.innerHTML;
-  }
-
-  function renderLeaderboard(cat) {
-    lbActiveCat = cat || 'score';
-    const listEl = document.getElementById('home-lb-list');
-    const metaEl = document.getElementById('home-lb-meta');
-    if (!listEl) return;
-
-    if (!lbEntries.length) {
-      listEl.innerHTML = '<div class="lb-empty">No live leaderboard data synced yet.</div>';
-      if (metaEl && !metaEl.textContent.includes('Sync')) metaEl.textContent = 'Waiting for server sync';
-      return;
-    }
-
-    const units = { score: 'pts', kills: 'kills', mined: 'blocks', placed: 'blocks', pvp: 'kills' };
-    const unit = units[lbActiveCat] || 'pts';
-    const sorted = [...lbEntries].sort((a, b) => (b[lbActiveCat] || 0) - (a[lbActiveCat] || 0)).slice(0, 10);
-
-    listEl.innerHTML = sorted.map((p, i) => {
-      const rankClass = i < 3 ? 'r' + (i + 1) : '';
-      const val = (p[lbActiveCat] || 0).toLocaleString('en-US');
-      const name = escHtml(p.name || 'Player');
-      const avatar = 'https://mc-heads.net/avatar/' + encodeURIComponent(p.name || 'Steve') + '/26';
-      const sub = 'Kills: ' + (p.kills || 0) + ' · Mined: ' + (p.mined || 0).toLocaleString('en-US') + ' · PvP: ' + (p.pvp || 0);
-      return (
-        '<div class="lb-row">' +
-          '<div class="lb-row-left">' +
-            '<span class="lb-rank ' + rankClass + '">' + (i + 1) + '</span>' +
-            '<img class="lb-head" src="' + avatar + '" alt="' + name + '" loading="lazy">' +
-            '<div>' +
-              '<div class="lb-name">' + name + '</div>' +
-              '<div class="lb-stats">' + sub + '</div>' +
-            '</div>' +
-          '</div>' +
-          '<span class="lb-score">' + val + ' ' + unit + '</span>' +
-        '</div>'
-      );
-    }).join('');
-
-    if (metaEl && lbMeta.synced_at) {
-      const mins = Math.round((Date.now() - new Date(lbMeta.synced_at).getTime()) / 60000);
-      metaEl.textContent = 'Live sync: ' + (mins < 1 ? 'just now' : mins + 'm ago');
-    }
-  }
-
-  async function fetchLeaderboard() {
-    const listEl = document.getElementById('home-lb-list');
-    const metaEl = document.getElementById('home-lb-meta');
-    if (!listEl) return;
-
-    if (!window.SB_URL || !window.SB_KEY) {
-      listEl.innerHTML = '<div class="lb-empty">Leaderboard config unavailable.</div>';
-      return;
-    }
-
-    try {
-      const res = await fetch(window.SB_URL + '/rest/v1/leaderboard_sync?id=eq.current&select=*', {
-        headers: { apikey: window.SB_KEY, Authorization: 'Bearer ' + window.SB_KEY }
-      });
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      const rows = await res.json();
-      if (rows && rows[0]) {
-        const row = rows[0];
-        lbMeta = { synced_at: row.synced_at, time_left_ms: row.time_left_ms };
-        lbEntries = typeof row.entries === 'string' ? JSON.parse(row.entries) : (row.entries || []);
-      }
-      renderLeaderboard(lbActiveCat);
-    } catch (_) {
-      if (metaEl) metaEl.textContent = 'Offline / unable to sync';
-      if (!lbEntries.length) {
-        listEl.innerHTML = '<div class="lb-empty">Unable to load live leaderboard right now.</div>';
-      }
-    }
+    renderOnlinePlayers([], 0);
   }
 
   // ── Bind Events ──
@@ -261,20 +254,7 @@
       });
     });
 
-    const lbTabs = document.getElementById('home-lb-tabs');
-    if (lbTabs) {
-      lbTabs.addEventListener('click', e => {
-        const btn = e.target.closest('.lb-tab');
-        if (!btn) return;
-        lbTabs.querySelectorAll('.lb-tab').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        renderLeaderboard(btn.dataset.cat);
-      });
-    }
-
     fetchServerStatus();
-    fetchLeaderboard();
     setInterval(fetchServerStatus, 30000);
-    setInterval(fetchLeaderboard, 60000);
   });
 })();
