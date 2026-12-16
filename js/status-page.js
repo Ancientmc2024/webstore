@@ -1,8 +1,8 @@
 ﻿/* status-page.js — Server Status & Leaderboard Page
  * Fallback chain: mcsrvstat → Supabase synced_at < 2 min ("CACHED") → OFFLINE.
  * Matches monitor-page.js pattern for reliable status detection. */
-const HOST='CHAYA.my.id',PORT=19214,
-API=`https://api.mcsrvstat.us/bedrock/3/${HOST}:${PORT}`,
+const HOST='play.chayasmp.com',PORT=25565,
+API=`https://api.mcsrvstat.us/3/${HOST}`,
 SB=window.SB_URL,
 SK=window.SB_KEY,
 CD=10000,AI=60000;

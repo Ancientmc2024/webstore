@@ -68,29 +68,57 @@
     showToast('Signed in as ' + name);
   };
 
-  // ── Live Server Status (Java Edition mcsrvstat.us with graceful fallback) ──
+  // ── Live Server Status (Java + Bedrock mcsrvstat.us with auto-refresh) ──
   async function fetchServerStatus() {
     const onlineEl = document.getElementById('players-online');
     const maxEl = document.getElementById('players-max');
     const badgeEl = document.getElementById('status-badge');
     const pingEl = document.getElementById('server-ping');
+    const dotEl = document.getElementById('status-dot');
+    const verEl = document.getElementById('server-version');
     if (!onlineEl) return;
 
+    const endpoints = [
+      'https://api.mcsrvstat.us/3/' + encodeURIComponent(SERVER_IP),
+      'https://api.mcsrvstat.us/bedrock/3/' + encodeURIComponent(SERVER_IP)
+    ];
+
     const t0 = performance.now();
-    try {
-      const res = await fetch('https://api.mcsrvstat.us/3/' + encodeURIComponent(SERVER_IP));
-      if (!res.ok) return;
-      const data = await res.json();
-      const ms = Math.round(performance.now() - t0);
-      if (data && data.online) {
-        onlineEl.textContent = data.players?.online ?? 0;
-        if (maxEl && data.players?.max) maxEl.textContent = data.players.max;
-        if (badgeEl) badgeEl.textContent = 'ONLINE';
-        if (pingEl) pingEl.textContent = ms + 'ms';
+    for (const url of endpoints) {
+      try {
+        const res = await fetch(url);
+        if (!res.ok) continue;
+        const data = await res.json();
+        const ms = Math.round(performance.now() - t0);
+        if (data && data.online) {
+          onlineEl.textContent = data.players?.online ?? 0;
+          if (maxEl) maxEl.textContent = data.players?.max ?? 100;
+          if (badgeEl) {
+            badgeEl.textContent = 'ONLINE';
+            badgeEl.style.color = '';
+            badgeEl.style.borderColor = '';
+            badgeEl.style.background = '';
+          }
+          if (dotEl) dotEl.style.background = 'var(--cardamom)';
+          if (pingEl) pingEl.textContent = ms + 'ms';
+          if (verEl && data.version) verEl.textContent = data.version;
+          return;
+        }
+      } catch (_) {
+        // Try next endpoint
       }
-    } catch (_) {
-      // Keep default display values if offline or unreachable locally
     }
+
+    onlineEl.textContent = '0';
+    if (maxEl) maxEl.textContent = '100';
+    if (badgeEl) {
+      badgeEl.textContent = 'OFFLINE';
+      badgeEl.style.color = '#f87171';
+      badgeEl.style.borderColor = 'rgba(248, 113, 113, 0.35)';
+      badgeEl.style.background = 'rgba(248, 113, 113, 0.12)';
+    }
+    if (dotEl) dotEl.style.background = '#f87171';
+    if (pingEl) pingEl.textContent = '--';
   }
 
   // ── Bind Events ──
@@ -150,5 +178,6 @@
     });
 
     fetchServerStatus();
+    setInterval(fetchServerStatus, 30000);
   });
 })();
