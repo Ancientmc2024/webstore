@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  const SERVER_IP = 'play.chayasmp.com';
+  const SERVER_IP = 'play.chayasmp.fun';
 
   // ── Toast ──
   window.showToast = function (msg) {
