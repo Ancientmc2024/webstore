@@ -1,4 +1,4 @@
-# AI_GUIDE — WebStore (Laughtale SMP)
+﻿# AI_GUIDE — WebStore (CHAYA SMP)
 
 > **Tujuan file ini:** AI baca ini dulu sebelum menyentuh kode. Berisi peta singkat
 > halaman, script, schema Supabase, dan kontrak data dari behavior pack.
@@ -160,7 +160,7 @@ Single row `id='current'`. **Only BDS writes**, all web pages read.
 
 ### `topup_queue` (admin → BDS)
 Field: `player_name, amount, currency (coin/gem), status (pending/done/failed), admin_key, admin_note, ts, completed_at`.
-- Web admin INSERT row dengan `status=pending` & `admin_key='laughtale-topup'`.
+- Web admin INSERT row dengan `status=pending` & `admin_key='CHAYA-topup'`.
 - BDS poller (`sync_topup.js`) GET pending tiap 30 detik, validate cap harian, apply ke scoreboard, PATCH `status=done`.
 
 ### `metrics_history` (time-series)
@@ -274,8 +274,8 @@ Semua aggregate ikut `CODING_STANDARDS §6` — winsorize, median + p25/p75, jus
 - `SUPABASE_URL` = `https://jlxtnbnrirxhwuyqjlzw.supabase.co`
 - `SUPABASE_KEY` (publishable) = `sb_publishable_03NmsAMGsfN63vFBmrgw9A_nB9uVVdq`
 - `SUPABASE_KEY` (anon, untuk monitor-page.js & file lama) = JWT yang exp 2091 (lihat `monitor-page.js` line ~6)
-- Server IP fallback default = `laughtale.my.id:19214`
-- Admin key topup = `laughtale-topup` (di `admin/js/admin-topup.js` & addon `sync_topup.js`)
+- Server IP fallback default = `CHAYA.my.id:19214`
+- Admin key topup = `CHAYA-topup` (di `admin/js/admin-topup.js` & addon `sync_topup.js`)
 
 ---
 

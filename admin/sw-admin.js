@@ -1,5 +1,5 @@
-/* ═══════════════════════════════════════════════════════════════
-   sw-admin.js — Service Worker for Laughtale SMP Admin Panel
+﻿/* ═══════════════════════════════════════════════════════════════
+   sw-admin.js — Service Worker for CHAYA SMP Admin Panel
    Strategy: NETWORK-FIRST + offline fallback
    Bump CACHE_VERSION on every deploy to force cache invalidation.
    ═══════════════════════════════════════════════════════════════ */
@@ -92,7 +92,7 @@ self.addEventListener('fetch', function (e) {
               return shell || new Response(
                 '<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8">' +
                 '<meta name="viewport" content="width=device-width,initial-scale=1">' +
-                '<title>Laughtale Admin — Offline</title>' +
+                '<title>Chaya Admin — Offline</title>' +
                 '<style>*{margin:0;padding:0;box-sizing:border-box}' +
                 'body{background:#070a0e;color:#dde3ec;font-family:Inter,sans-serif;' +
                 'display:flex;align-items:center;justify-content:center;min-height:100vh;padding:1.5rem}' +

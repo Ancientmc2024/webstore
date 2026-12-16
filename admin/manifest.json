@@ -1,7 +1,7 @@
-{
-  "name": "Laughtale SMP — Admin Panel",
+﻿{
+  "name": "CHAYA SMP — Admin Panel",
   "short_name": "LT Admin",
-  "description": "Panel admin Laughtale SMP: kelola pesanan, keuangan, glyph sheets, dan konfigurasi server.",
+  "description": "Panel admin CHAYA SMP: kelola pesanan, keuangan, glyph sheets, dan konfigurasi server.",
   "start_url": "/admin/",
   "scope": "/admin/",
   "display": "standalone",

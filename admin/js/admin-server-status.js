@@ -1,4 +1,4 @@
-// ==================== SERVER STATUS CONFIG ====================
+﻿// ==================== SERVER STATUS CONFIG ====================
 function onProviderChange() {
   const provider = document.getElementById('cfg-status_api_provider')?.value || 'mcsrvstat';
   const wrap = document.getElementById('ss-custom-url-wrap');
@@ -10,7 +10,7 @@ function updateStatusPreview() {
   const provider = document.getElementById('cfg-status_api_provider')?.value || 'mcsrvstat';
   const interval = document.getElementById('cfg-status_refresh_interval')?.value || '60';
   const customUrl= document.getElementById('cfg-status_custom_url')?.value || '';
-  const ip = configData['server_ip']?.value || 'laughtale.my.id:19214';
+  const ip = configData['server_ip']?.value || 'CHAYA.my.id:19214';
   const [host, port] = ip.split(':');
 
   let apiUrl = '';
@@ -20,7 +20,7 @@ function updateStatusPreview() {
     apiUrl = `https://api.mcstatus.io/v2/status/bedrock/${host}:${port||19214}`;
   } else {
     apiUrl = customUrl
-      .replace('{host}', host || 'laughtale.my.id')
+      .replace('{host}', host || 'CHAYA.my.id')
       .replace('{port}', port || '19214') || '(belum diisi)';
   }
 
@@ -33,7 +33,7 @@ function updateStatusPreview() {
 async function testStatusConnection() {
   const provider = document.getElementById('cfg-status_api_provider')?.value || 'mcsrvstat';
   const customUrl= document.getElementById('cfg-status_custom_url')?.value || '';
-  const ip = configData['server_ip']?.value || 'laughtale.my.id:19214';
+  const ip = configData['server_ip']?.value || 'CHAYA.my.id:19214';
   const [host, port] = ip.split(':');
 
   let apiUrl = '';

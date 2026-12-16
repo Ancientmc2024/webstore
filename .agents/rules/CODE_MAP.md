@@ -1,4 +1,4 @@
-# LAUGHTALE SMP — Code Map
+﻿# CHAYA SMP — Code Map
 
 **v4.3** · Peta kode untuk LT-Economy behavior pack & WebStore web dashboard.
 Companion: [`CODING_STANDARDS.md`](./CODING_STANDARDS.md) · [`AI_AGENT.md`](./AI_AGENT.md)

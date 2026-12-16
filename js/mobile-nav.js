@@ -1,5 +1,5 @@
-/**
- * Laughtale SMP — Mobile Bottom Navigation Hub
+﻿/**
+ * CHAYA SMP — Mobile Bottom Navigation Hub
  * Auto-injects and manages the floating ergonomic thumb-zone navigation bar
  * across all public pages.
  */
@@ -9,7 +9,7 @@
 
   function initMobileBottomNav() {
     // Avoid double injection
-    if (document.getElementById('laughtale-mobile-bottom-nav')) return;
+    if (document.getElementById('chaya-mobile-bottom-nav')) return;
 
     // Detect current path
     var path = window.location.pathname.toLowerCase();
@@ -19,7 +19,7 @@
     var isEconomy = path.includes('economy') || path.includes('leaderboard') || path.includes('status');
 
     var navEl = document.createElement('nav');
-    navEl.id = 'laughtale-mobile-bottom-nav';
+    navEl.id = 'chaya-mobile-bottom-nav';
     navEl.className = 'mobile-bottom-nav';
     navEl.setAttribute('aria-label', 'Mobile Hub Navigation');
 

@@ -1,4 +1,4 @@
-# LAUGHTALE SMP — AI Agent Rules
+﻿# CHAYA SMP — AI Agent Rules
 
 **v4.4** · Panduan khusus untuk AI coding assistant.
 

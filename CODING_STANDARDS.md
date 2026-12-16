@@ -1,4 +1,4 @@
-# LAUGHTALE SMP — Coding Standards
+﻿# CHAYA SMP — Coding Standards
 
 > **File ini sudah dipindahkan ke `.agents/rules/` untuk efisiensi AI.**
 >

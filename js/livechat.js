@@ -1,4 +1,4 @@
-/* ══════════════════════════════════════════════════════════════
+﻿/* ══════════════════════════════════════════════════════════════
    livechat.js — Live Chat panel for Server Monitor page
    v2: Persistent accounts (gamertag + 4-digit PIN)
    Flow A — Login:    gamertag + PIN → verified
@@ -21,7 +21,7 @@
   var VERIFY_POLL  = 5000;
   var SESSION_KEY  = 'lc_session';
   var PENDING_KEY  = 'lc_pending';
-  var SALT         = '_laughtale_chat_v2';
+  var SALT         = '_CHAYA_chat_v2';
   var MAX_LOGIN_ATTEMPTS = 5;
   var LOGIN_COOLDOWN_MS  = 60000;
 
@@ -641,11 +641,11 @@
             }
             _showToast('Notifikasi HP/PC Aktif!', true);
             try {
-              new Notification("Mimi - Laughtale SMP", {
+              new Notification("Mimi - CHAYA SMP", {
                 body: "System chat notifications enabled!",
                 icon: "assets/favicon.svg",
                 badge: "assets/favicon.svg",
-                tag: "laughtale-chat",
+                tag: "chaya-chat",
                 vibrate: [200, 100, 200]
               });
             } catch(ex) {}
@@ -899,7 +899,7 @@
                 body: nm.message,
                 icon: 'assets/favicon.svg',
                 badge: 'assets/favicon.svg',
-                tag: 'laughtale-chat-' + nm.id,
+                tag: 'chaya-chat-' + nm.id,
                 vibrate: [200, 100, 200],
                 renotify: true,
                 silent: false
@@ -915,11 +915,11 @@
             }
             if (incomingMsgs.length > 5) body += '\n+' + (incomingMsgs.length - 5) + ' more messages';
             try {
-              new Notification('Laughtale SMP Chat (' + incomingMsgs.length + ')', {
+              new Notification('CHAYA SMP Chat (' + incomingMsgs.length + ')', {
                 body: body,
                 icon: 'assets/favicon.svg',
                 badge: 'assets/favicon.svg',
-                tag: 'laughtale-chat-batch',
+                tag: 'chaya-chat-batch',
                 vibrate: [200, 100, 200],
                 renotify: true,
                 silent: false

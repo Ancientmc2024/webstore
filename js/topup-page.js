@@ -1,4 +1,4 @@
-const SB = window.SB_URL,
+﻿const SB = window.SB_URL,
   SK = window.SB_KEY;
 const EP = `${SB}/rest/v1/topup_queue`;
 const $ = id => document.getElementById(id);
@@ -162,7 +162,7 @@ $('topup-form').addEventListener('submit', async function (e) {
       amount: amount,
       currency: currency,
       status: 'pending',
-      admin_key: 'laughtale-topup',
+      admin_key: 'CHAYA-topup',
       admin_note: (note ? note + ' ' : '') + '[' + adminName + ']',
     };
     const r = await fetch(EP, {
@@ -222,7 +222,7 @@ async function fetchHistory() {
       var curCls = h.currency === 'coin' ? 'coin' : 'gem';
       var ago = timeAgo(h.created_at);
       var noteAdminMatch = (h.admin_note || '').match(/\[([^\]]+)\]$/);
-      var adminLabel = noteAdminMatch ? noteAdminMatch[1] : (h.admin_key && h.admin_key !== 'laughtale-topup' ? h.admin_key : '');
+      var adminLabel = noteAdminMatch ? noteAdminMatch[1] : (h.admin_key && h.admin_key !== 'CHAYA-topup' ? h.admin_key : '');
       var admin = adminLabel ? ' \u00b7 by ' + esc(adminLabel) : '';
       var dInfo = '';
       if (st === 'done' && rm.indexOf('delivered on login') >= 0) dInfo = _iSvg.ok + ' Delivered on login';
@@ -282,7 +282,7 @@ function timeAgo(ts) {
 
 // ── Gem Orders from Shop ──
 const ORDERS_EP = SB + '/rest/v1/orders';
-const TOPUP_KEY = 'laughtale-topup';
+const TOPUP_KEY = 'CHAYA-topup';
 
 async function fetchGemOrders() {
   const el = $('gem-orders');

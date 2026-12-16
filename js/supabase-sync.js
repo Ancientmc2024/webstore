@@ -1,4 +1,4 @@
-/* ══════════════════════════════════════════════════════════════
+﻿/* ══════════════════════════════════════════════════════════════
    supabase-sync.js — Sinkronisasi otomatis dari Admin Panel
    Fetch site_config dari Supabase, lalu terapkan ke website
 
@@ -105,7 +105,7 @@
 
   /* ── Terapkan config ke DOM ── */
   function applyServerConfig(cfg, sc) {
-    const ip     = cfg.server_ip || sc.ip || 'laughtale.my.id:19214';
+    const ip     = cfg.server_ip || sc.ip || 'CHAYA.my.id:19214';
     const season = cfg.season    || sc.season || '';
     const seed   = cfg.seed      || String(sc.seed || '');
 

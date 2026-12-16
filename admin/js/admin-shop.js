@@ -1,5 +1,5 @@
-/* ════════════════════════════════════════════════════════════════
-   admin-shop.js — Shop Configurator for Laughtale Admin Panel
+﻿/* ════════════════════════════════════════════════════════════════
+   admin-shop.js — Shop Configurator for Chaya Admin Panel
    ────────────────────────────────────────────────────────────
    Tabel yang dipakai:
    • shop_items  → setiap item (id, name, price, stock, …)
@@ -530,7 +530,7 @@
     }
     if (!shopMeta.admins) shopMeta.admins = [];
     if (!shopMeta.gemAdmins) shopMeta.gemAdmins = [];
-    if (!shopMeta.title) shopMeta.title = "Laughtale Store";
+    if (!shopMeta.title) shopMeta.title = "Chaya Store";
     if (!shopMeta.subtitle) shopMeta.subtitle = "";
 
     dirty = false;

@@ -1,8 +1,8 @@
-// ==================== ADMIN TOPUP GEM/KOIN ====================
+﻿// ==================== ADMIN TOPUP GEM/KOIN ====================
 // Uses sb (supabase client) from supabase-config.js
 // Uses showAdminToast, escHtml from supabase-config.js
 
-const GT_ADMIN_KEY = 'laughtale-topup';
+const GT_ADMIN_KEY = 'CHAYA-topup';
 const GT_TABLE = 'topup_queue';
 let _gtLoaded = false;
 let _gtRefTimer = null;

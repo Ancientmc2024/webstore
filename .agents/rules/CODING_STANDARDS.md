@@ -1,4 +1,4 @@
-# LAUGHTALE SMP — Coding Standards
+﻿# CHAYA SMP — Coding Standards
 
 **v4.4** · Berlaku untuk semua behavior pack & web dashboard.
 

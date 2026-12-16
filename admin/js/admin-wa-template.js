@@ -1,4 +1,4 @@
-/* ════════════════════════════════════════════════════════════════
+﻿/* ════════════════════════════════════════════════════════════════
    admin-wa-template.js — Editor Format Pesan Pemesanan WA
    Menyimpan template ke shop_config key='wa_template' di Supabase.
    Frontend (shop-supabase.js) membaca key ini lalu override
@@ -8,7 +8,7 @@
   'use strict';
 
   const DEFAULT_TEMPLATE =
-    'Halo Admin Laughtale Store!\n\n' +
+    'Halo Admin Chaya Store!\n\n' +
     'Saya ingin memesan:\n' +
     'No. Order: {order_id}\n' +
     'Item    : {item}\n' +
@@ -19,7 +19,7 @@
     'Mohon konfirmasi pesanan saya. Terima kasih!';
 
   const DEFAULT_GREETING =
-    'Halo Admin, saya ingin bertanya tentang item di Laughtale Store.';
+    'Halo Admin, saya ingin bertanya tentang item di Chaya Store.';
 
   let templateDirty = false;
 

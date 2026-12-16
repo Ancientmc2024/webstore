@@ -1,6 +1,6 @@
-/* ═══════════════════════════════════════════════════════════
+﻿/* ═══════════════════════════════════════════════════════════
    admin-finance.js  —  Finance Dashboard V2
-   Laughtale SMP Admin Panel
+   CHAYA SMP Admin Panel
    FIX: Semua akses DB via _getSb() untuk null-safety
    FIX: player_snapshots references dibersihkan (deprecated)
    ═══════════════════════════════════════════════════════════ */
@@ -122,7 +122,7 @@
     if (window.configData && window.configData['server_ip'] && window.configData['server_ip'].value) {
       return window.configData['server_ip'].value;
     }
-    return 'laughtale.my.id:19214';
+    return 'CHAYA.my.id:19214';
   }
 
   /* ══════════════════════════════════════════════════════════
@@ -1391,7 +1391,7 @@
     var balance = totalIn - totalOut;
 
     var wb = new ExcelJS.Workbook();
-    wb.creator = 'Laughtale SMP Admin Panel';
+    wb.creator = 'CHAYA SMP Admin Panel';
     wb.created = now;
     var ws = wb.addWorksheet('Laporan Keuangan', {
       views: [{ state: 'frozen', ySplit: 10 }],
@@ -1412,7 +1412,7 @@
     ws.addRow([]);
     ws.mergeCells('A1:I1');
     var titleCell = ws.getCell('A1');
-    titleCell.value     = 'LAPORAN KEUANGAN LAUGHTALE SMP';
+    titleCell.value     = 'LAPORAN KEUANGAN CHAYA SMP';
     titleCell.font      = { bold: true, size: 14, color: { argb: 'FFFFFFFF' } };
     titleCell.fill      = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF1E3A5F' } };
     titleCell.alignment = { horizontal: 'center', vertical: 'middle' };
@@ -1536,7 +1536,7 @@
     var blob = new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
     var a    = document.createElement('a');
     a.href   = URL.createObjectURL(blob);
-    a.download = 'Laporan-Keuangan-LaughtaleSMP-' + dateTag + '.xlsx';
+    a.download = 'Laporan-Keuangan-ChayaSMP-' + dateTag + '.xlsx';
     a.click();
     URL.revokeObjectURL(a.href);
     _finToast('Export Excel berhasil — ' + rows.length + ' transaksi ✓', 'success');

@@ -1,4 +1,4 @@
-// ═══════════════════════════════════════════════════════
+﻿// ═══════════════════════════════════════════════════════
 // Season Reset — Infrastructure Dashboard v5.1
 // SLO: admin tool, Supabase Auth-gated, destructive ops
 // Auth: uses Supabase signInWithPassword → authenticated role
@@ -612,7 +612,7 @@ async function exportSelectedTables() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `laughtale-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = `chaya-backup-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(url);
   } catch (err) {

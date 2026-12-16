@@ -1,4 +1,4 @@
-// admin-orders.js — Pesanan Masuk + Semua Pesanan
+﻿// admin-orders.js — Pesanan Masuk + Semua Pesanan
 //
 // PERUBAHAN v2:
 //  1. Browser Notification API + suara saat order baru masuk
@@ -438,7 +438,7 @@ function _syncAllOrdersIfActive() {
    topup_queue. Server poll queue tiap 30s → gem masuk
    saat player online.
 ───────────────────────────────────────────────────── */
-const _TOPUP_ADMIN_KEY = 'laughtale-topup';
+const _TOPUP_ADMIN_KEY = 'CHAYA-topup';
 
 async function _autoTopupGem(order) {
   const itemName = (order.item_name || '').toLowerCase();
@@ -910,7 +910,7 @@ window.allOrdersExport = async function () {
   const STATUS_LABEL = { pending:'Pending', selesai:'Selesai', refund:'Refund', cancelled:'Cancelled' };
 
   const wb = new ExcelJS.Workbook();
-  wb.creator = 'Laughtale SMP Admin';
+  wb.creator = 'CHAYA SMP Admin';
   wb.created = new Date();
 
   const ws = wb.addWorksheet('Semua Pesanan', {
@@ -1020,7 +1020,7 @@ window.allOrdersExport = async function () {
   const blob    = new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
   const a       = document.createElement('a');
   a.href        = URL.createObjectURL(blob);
-  a.download    = `Pesanan-Laughtale-${dateTag}.xlsx`;
+  a.download    = `Pesanan-Chaya-${dateTag}.xlsx`;
   a.click();
   URL.revokeObjectURL(a.href);
   showToast(`Export selesai — ${rows.length} pesanan ✅`, 'success');

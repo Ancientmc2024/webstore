@@ -1,4 +1,4 @@
-/* Service Worker — Laughtale SMP Monitor
+﻿/* Service Worker — CHAYA SMP Monitor
    Strategy: NETWORK-FIRST (stale-while-revalidate untuk offline fallback)
    Selalu coba ambil dari server. Jika berhasil, update cache.
    Jika offline, fallback ke cache terakhir.
@@ -51,7 +51,7 @@ self.addEventListener('fetch', function (e) {
         // Navigasi tanpa cache -> tampilkan halaman offline
         if (e.request.mode === 'navigate') {
           return new Response(
-            '<html><body style="background:#09090f;color:#fff;font-family:monospace;display:flex;align-items:center;justify-content:center;height:100vh;margin:0"><div style="text-align:center"><h2>Laughtale SMP</h2><p>Monitor membutuhkan koneksi internet.</p><p style="opacity:.5">Coba refresh halaman saat online.</p></div></body></html>',
+            '<html><body style="background:#09090f;color:#fff;font-family:monospace;display:flex;align-items:center;justify-content:center;height:100vh;margin:0"><div style="text-align:center"><h2>CHAYA SMP</h2><p>Monitor membutuhkan koneksi internet.</p><p style="opacity:.5">Coba refresh halaman saat online.</p></div></body></html>',
             { headers: { 'Content-Type': 'text/html' } }
           );
         }

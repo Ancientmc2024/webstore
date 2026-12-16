@@ -1,4 +1,4 @@
-/* ══════════════════════════════════════════════════
+﻿/* ══════════════════════════════════════════════════
    hero-utils.js — Hero section utilities
    Tanggal/waktu, direct connect, keyboard handlers
 ══════════════════════════════════════════════════ */
@@ -21,8 +21,8 @@
 
 /* ── Direct Connect to Minecraft Server ── */
 function heroDirectConnect() {
-  var _ip   = (window._serverIP || 'laughtale.my.id:19214').split(':');
-  var HOST  = _ip[0] || 'laughtale.my.id';
+  var _ip   = (window._serverIP || 'CHAYA.my.id:19214').split(':');
+  var HOST  = _ip[0] || 'CHAYA.my.id';
   var PORT  = _ip[1] || '19214';
   var btn  = document.getElementById('hero-connect-btn');
 

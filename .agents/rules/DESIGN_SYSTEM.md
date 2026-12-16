@@ -1,6 +1,6 @@
-# LAUGHTALE SMP — Master Design System & UI Guidelines
+﻿# CHAYA SMP — Master Design System & UI Guidelines
 
-**v2.0** · Master Visual Standard & Design DNA untuk WebStore & Dashboard Laughtale SMP.
+**v2.0** · Master Visual Standard & Design DNA untuk WebStore & Dashboard CHAYA SMP.
 Berlaku otomatis untuk semua komponen web, formulir, modal, dashboard player, dan panel admin.
 *"Simpel, Bersih, Kontras Tinggi, Simetris, dan Bebas dari AI-Slop."*
 
@@ -8,7 +8,7 @@ Berlaku otomatis untuk semua komponen web, formulir, modal, dashboard player, da
 
 ## 1. Filosofi Inti: "Pure Clarity, High Contrast & Effortless Precision"
 
-Keindahan antarmuka Laughtale lahir dari kesederhanaan ekstrem, kontras tinggi yang tajam dan nyaman dibaca, sudut lengkung *squircle* mulus standar Apple macOS / iOS, serta proporsi yang simetris sempurna.
+Keindahan antarmuka Chaya lahir dari kesederhanaan ekstrem, kontras tinggi yang tajam dan nyaman dibaca, sudut lengkung *squircle* mulus standar Apple macOS / iOS, serta proporsi yang simetris sempurna.
 
 * **Bukan Pelangi Neon**: Warna latar belakang harus tenang dan membiarkan konten utama yang bersinar.
 * **Sentuhan Berbobot**: Setiap tombol yang ditekan harus memberikan umpan balik fisik yang nyata melalui skala mikro (*micro-press feedback* `scale(0.97)`).

@@ -1,4 +1,4 @@
-/* monitor-page.js — Server Performance Monitor.
+﻿/* monitor-page.js — Server Performance Monitor.
  * SLO: render success ≥ 99%/24h. mcsrvstat fail (transport-only) tidak boleh OFFLINE-flag UI.
  * Fallback chain: live mcsrvstat → Supabase synced_at < 2 min ("CACHED") → OFFLINE banner.
  * Runbook: docs/runbook/leaderboard-sync.md (cek mcsrvstat status & Supabase freshness). */
@@ -7,7 +7,7 @@ var SB_KEY=window.SB_KEY;
 var $=function(id){return document.getElementById(id);};
 var latHistory=[],MAX_HIST=60,chartCanvas=null,chartCtx=null,refreshTimer=null;
 var _radarInteracting=false,_interactEnd=0;
-var serverIP='laughtale.my.id:19214',lastMetrics=null;
+var serverIP='CHAYA.my.id:19214',lastMetrics=null;
 var _tpsBuf=[],_hmOn=false,_hmGrid=null,_hmDirty=true,_hmMax=1;
 // [A11Y] Honor prefers-reduced-motion — disable sonar pulse, land pulse, trail anim.
 // Global flag dipakai oleh drawRadar dan _hmAnimLoop. Listener di setup di IIFE bawah.
@@ -31,7 +31,7 @@ var _lastDP=null;
 try{var _savedDP=localStorage.getItem('lt_lastDP');if(_savedDP)_lastDP=JSON.parse(_savedDP);}catch(e){}
 
 /* ═══ Feature 18: Multi-Server Support ═══ */
-var _servers=[{name:'Laughtale SMP',ip:'laughtale.my.id:19214',sync_id:'current'}];
+var _servers=[{name:'CHAYA SMP',ip:'CHAYA.my.id:19214',sync_id:'current'}];
 var _currentIdx=0;
 
 /* ═══ Moon phase state (sinkron dengan world.getMoonPhase di Bedrock) ═══
@@ -327,7 +327,7 @@ async function loadConfig(){
     var d2=await r2.json();
     if(d2&&d2[0]&&d2[0].value)serverIP=d2[0].value;
   }catch(e){}
-  _servers=[{name:'Laughtale SMP',ip:serverIP,sync_id:'current'}];
+  _servers=[{name:'CHAYA SMP',ip:serverIP,sync_id:'current'}];
   _buildServerDropdown();
 }
 
@@ -337,7 +337,7 @@ function _buildServerDropdown(){
   if(_servers.length<=1){
     // Single server — show static name, hide dropdown
     sel.style.display='none';
-    if(nameEl){nameEl.style.display='';nameEl.textContent=_servers[0].name||'Laughtale SMP';}
+    if(nameEl){nameEl.style.display='';nameEl.textContent=_servers[0].name||'CHAYA SMP';}
     return;
   }
   // Multiple servers — show dropdown, hide static name
@@ -788,7 +788,7 @@ async function fetchStatus(_retryN){
   // Set loading state
   safeClass('s-orb','orb ld');
   safeSet('s-label','LOADING...');safeClass('s-label','sl ld');
-  var host=serverIP.split(':')[0]||'laughtale.my.id';
+  var host=serverIP.split(':')[0]||'CHAYA.my.id';
   var port=serverIP.split(':')[1]||'19214';
   var t0=Date.now();
   var fetchOK=false;
@@ -2833,7 +2833,7 @@ function _sendNotif(cat,ico,msg){
   if(_notifHist.length>20)_notifHist.length=20;
   _updateNotifUI();_renderNotifList();
   if(typeof Notification!=='undefined'&&Notification.permission==='granted'){
-    try{new Notification('Laughtale SMP',{body:msg,icon:'assets/favicon.svg',tag:cat});}catch(e){}
+    try{new Notification('CHAYA SMP',{body:msg,icon:'assets/favicon.svg',tag:cat});}catch(e){}
   }
 }
 function _checkAlerts(d){
@@ -3912,7 +3912,7 @@ function _drawPeakHours(){
     var rows=mhData.map(function(r){return[r.ts,r.tps||0,r.players||0,r.mobs||0,r.entities||0,r.items||0].join(',');}).join('\n');
     var blob=new Blob([header+rows],{type:'text/csv'});
     var a=document.createElement('a');a.href=URL.createObjectURL(blob);
-    a.download='laughtale_metrics_'+new Date().toISOString().slice(0,10)+'.csv';
+    a.download='chaya_metrics_'+new Date().toISOString().slice(0,10)+'.csv';
     a.click();URL.revokeObjectURL(a.href);
   });
   var png=$('exp-png');
@@ -3924,7 +3924,7 @@ function _drawPeakHours(){
     var out=document.createElement('canvas');out.width=maxW;out.height=totalH+40;
     var ctx=out.getContext('2d');ctx.fillStyle='#09090f';ctx.fillRect(0,0,out.width,out.height);
     ctx.fillStyle='#fff';ctx.font='bold 12px JetBrains Mono,monospace';
-    ctx.fillText('Laughtale SMP — Performance '+new Date().toLocaleString('id-ID'),10,18);
+    ctx.fillText('CHAYA SMP — Performance '+new Date().toLocaleString('id-ID'),10,18);
     var y=35;
     var names=['TPS','Players','Mobs','Entity','Items'];
     canvases.forEach(function(c,i){
@@ -3933,7 +3933,7 @@ function _drawPeakHours(){
       ctx.drawImage(c,0,y);y+=c.height+20;
     });
     var a=document.createElement('a');a.href=out.toDataURL('image/png');
-    a.download='laughtale_metrics_'+new Date().toISOString().slice(0,10)+'.png';
+    a.download='chaya_metrics_'+new Date().toISOString().slice(0,10)+'.png';
     a.click();
   });
 })();

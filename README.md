@@ -1,10 +1,10 @@
-# Laughtale SMP WebStore
+﻿# CHAYA SMP WebStore
 
-[![Ask DeepWiki](https://devin.ai/assets/askdeepwiki.png)](https://deepwiki.com/LaughtaleSMP/WebStore)
+[![Ask DeepWiki](https://devin.ai/assets/askdeepwiki.png)](https://deepwiki.com/ChayaSMP/WebStore)
 
-This repository contains the source code for the official website and web store of the Laughtale SMP, a Minecraft Bedrock server. The site serves as a central hub for players, providing server status, features, rules, community links, and an item shop. It also includes a comprehensive admin panel for managing the site's content and configurations.
+This repository contains the source code for the official website and web store of the CHAYA SMP, a Minecraft Bedrock server. The site serves as a central hub for players, providing server status, features, rules, community links, and an item shop. It also includes a comprehensive admin panel for managing the site's content and configurations.
 
-**Live Site:** [store.laughtale.my.id](https://store.laughtale.my.id)
+**Live Site:** [store.CHAYA.my.id](https://store.CHAYA.my.id)
 
 ## Features
 

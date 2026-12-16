@@ -1,4 +1,4 @@
-(function () {
+﻿(function () {
   'use strict';
   var $ = function (id) { return document.getElementById(id) };
   function esc(s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML }
@@ -523,7 +523,7 @@
     var prev = {};
     try {
       if (Array.isArray(_trendData) && _trendData.length >= 2) {
-        // ── Laughtale SMP Coding Standard 6.3: Window & Smoothing ──
+        // ── CHAYA SMP Coding Standard 6.3: Window & Smoothing ──
         // "Min sample size sebelum trust signal: ≥ 7 untuk trend."
         // Membandingkan First Half (setengah awal grafik) vs Full Period.
         // Ini menjamin "Aggregate dengan jujur" and menghindari perbandingan

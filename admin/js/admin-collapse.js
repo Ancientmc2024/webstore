@@ -1,6 +1,6 @@
-/* ================================================================
+﻿/* ================================================================
    admin-collapse.js  —  Collapsible Cards + Sidebar Accordion
-   Laughtale Admin Panel — Enhancement Module
+   Chaya Admin Panel — Enhancement Module
 
    USAGE: Include after admin.css + admin-enhance.css.
    No changes to existing HTML required.

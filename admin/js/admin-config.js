@@ -1,4 +1,4 @@
-// ==================== CONFIG ====================
+﻿// ==================== CONFIG ====================
 async function loadAllConfig() {
     const { data, error } = await sb.from("site_config").select("*");
     if (error) {
@@ -169,7 +169,7 @@ function updateServerPreview() {
 
 // ==================== LIVE STATUS ====================
 async function fetchLiveStatus() {
-    const ip = configData["server_ip"]?.value || "laughtale.my.id:19214";
+    const ip = configData["server_ip"]?.value || "CHAYA.my.id:19214";
     const [host, port] = ip.split(":");
     const start = Date.now();
     const orbDot = document.getElementById("live-orb-dot");

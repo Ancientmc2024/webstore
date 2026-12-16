@@ -1,11 +1,11 @@
-/* ══════════════════════════════════════════════════
-   shop-config.js — Laughtale SMP Store
+﻿/* ══════════════════════════════════════════════════
+   shop-config.js — CHAYA SMP Store
    ✏ Edit file ini untuk mengubah data toko.
    ⚠ Jangan taruh logika di sini. Logika ada di shop.js.
 ══════════════════════════════════════════════════ */
 
 window.SHOP_CONFIG = {
-    title: "Laughtale Store",
+    title: "Chaya Store",
     subtitle: "Customize your Minecraft appearance",
 
     categories: ["All", "Name Style", "Title", "Bundle", "Currency"],

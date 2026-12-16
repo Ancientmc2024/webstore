@@ -1,6 +1,6 @@
-/**
+﻿/**
  * gestures.js — Mobile Gesture Engine
- * Laughtale SMP Admin Panel
+ * CHAYA SMP Admin Panel
  *
  * Implemented gestures:
  *  1. Swipe right from left edge (≤30px)  → open sidebar

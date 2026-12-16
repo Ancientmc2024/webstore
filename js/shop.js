@@ -1,5 +1,5 @@
-/* ══════════════════════════════════════════════════
-   shop.js — Laughtale SMP Store (Animated SVG Edition)
+﻿/* ══════════════════════════════════════════════════
+   shop.js — CHAYA SMP Store (Animated SVG Edition)
    ⚠ Jangan edit file ini. Edit shop-config.js saja.
 ══════════════════════════════════════════════════ */
 (function () {
@@ -1103,7 +1103,7 @@
         const _lines = [
             `Halo *${admin.name}* 👋`,
             "",
-            `I would like to order from *Laughtale Store*:`,
+            `I would like to order from *Chaya Store*:`,
             "",
             `🛒 *${item.name}*`,
             `📂 Kategori : ${item.category}`,
@@ -1172,7 +1172,7 @@
         const freeNote = `<div class="shop-qris-note">This item is <strong>FREE</strong> — no payment needed.<br>Simply send confirmation to Admin WhatsApp.</div>`;
         const qrisContent = isFree ? freeNote : `
             <div class="shop-qris-img-wrap">
-                <img src="${qrisImg}" alt="QRIS Laughtale SMP" loading="lazy">
+                <img src="${qrisImg}" alt="QRIS CHAYA SMP" loading="lazy">
             </div>
             <div class="shop-qris-steps">
                 <div class="shop-qris-step">

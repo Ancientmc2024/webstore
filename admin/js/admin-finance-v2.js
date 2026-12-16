@@ -1,4 +1,4 @@
-/* ════════════════════════════════════════════════════════════════
+﻿/* ════════════════════════════════════════════════════════════════
    admin-finance-v2.js  —  Finance V2 UI Renderer
    Meng-inject HTML ke #fv2-root lalu admin-finance.js
    menangani semua logika & data.
@@ -450,7 +450,7 @@
 (function initFv2Player() {
   'use strict';
 
-  var SERVER_HOST = 'laughtale.my.id';
+  var SERVER_HOST = 'CHAYA.my.id';
   var SERVER_PORT = '19214';
   var playerChart = null;
   var _running    = false;

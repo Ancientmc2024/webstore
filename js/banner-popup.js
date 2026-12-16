@@ -1,4 +1,4 @@
-/* ════════════════════════════════════════════════════════════════
+﻿/* ════════════════════════════════════════════════════════════════
    banner-popup.js — Popup Banner Halaman Utama (Multi-image)
    Membaca site_config key='banner_popup' dari Supabase
    Supports carousel with multiple images + nav dots
@@ -9,7 +9,7 @@
 (function () {
   'use strict';
 
-  const STORAGE_KEY = 'laughtale_banner_shown';
+  const STORAGE_KEY = 'chaya_banner_shown';
 
   /* ── Tunggu Supabase siap ── */
   function waitForSb(callback, tries) {

@@ -1,4 +1,4 @@
-/* ---- Hamburger / Nav Drawer ---- */
+﻿/* ---- Hamburger / Nav Drawer ---- */
 (function() {
   const btn     = document.getElementById('hamburger-btn');
   const drawer  = document.getElementById('nav-drawer');
@@ -77,7 +77,7 @@ window.addEventListener('scroll', () => {
   }
 
   function copyIP() {
-    const ip = 'laughtale.my.id:19214';
+    const ip = 'CHAYA.my.id:19214';
     const btn = document.getElementById('hero-ip-copy-btn');
     navigator.clipboard.writeText(ip).then(() => {
       showToast('✓ IP copied!');

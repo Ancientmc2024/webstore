@@ -1,4 +1,4 @@
-/* ══════════════════════════════════════════════════════
+﻿/* ══════════════════════════════════════════════════════
    server-status.js — Realtime server status via mcsrvstat.us
    ══════════════════════════════════════════════════════ */
 
@@ -11,13 +11,13 @@ let _lastRefreshTime = 0;
 function getServerHost() {
   const ip = window._serverIP
     || (window.SERVER_CONFIG && window.SERVER_CONFIG.ip)
-    || 'laughtale.my.id:19214';
-  return ip.split(':')[0] || 'laughtale.my.id';
+    || 'CHAYA.my.id:19214';
+  return ip.split(':')[0] || 'CHAYA.my.id';
 }
 function getServerPort() {
   const ip = window._serverIP
     || (window.SERVER_CONFIG && window.SERVER_CONFIG.ip)
-    || 'laughtale.my.id:19214';
+    || 'CHAYA.my.id:19214';
   return parseInt(ip.split(':')[1]) || 19214;
 }
 
