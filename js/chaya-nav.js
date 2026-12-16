@@ -6,8 +6,8 @@
     { label: "HOME", href: "index.html", match: ["index.html", "/"] },
     { label: "RULES", href: "index.html#rules", match: [] },
     { label: "STATUS", href: "status.html", match: ["status.html"] },
-    { label: "STAFF", href: "index.html#staff", match: [] },
-    { label: "GALLERY", href: "dokumentasi.html", match: ["dokumentasi.html"] }
+    { label: "LEADERBOARD", href: "index.html#leaderboard", match: [] },
+    { label: "STAFF", href: "index.html#staff", match: [] }
   ];
 
   function isActive(tab) {

@@ -121,6 +121,90 @@
     if (pingEl) pingEl.textContent = '--';
   }
 
+  // ── Live Leaderboard (Supabase leaderboard_sync) ──
+  let lbEntries = [];
+  let lbMeta = {};
+  let lbActiveCat = 'score';
+
+  function escHtml(s) {
+    const d = document.createElement('div');
+    d.textContent = s == null ? '' : String(s);
+    return d.innerHTML;
+  }
+
+  function renderLeaderboard(cat) {
+    lbActiveCat = cat || 'score';
+    const listEl = document.getElementById('home-lb-list');
+    const metaEl = document.getElementById('home-lb-meta');
+    if (!listEl) return;
+
+    if (!lbEntries.length) {
+      listEl.innerHTML = '<div class="lb-empty">No live leaderboard data synced yet.</div>';
+      if (metaEl && !metaEl.textContent.includes('Sync')) metaEl.textContent = 'Waiting for server sync';
+      return;
+    }
+
+    const units = { score: 'pts', kills: 'kills', mined: 'blocks', placed: 'blocks', pvp: 'kills' };
+    const unit = units[lbActiveCat] || 'pts';
+    const sorted = [...lbEntries].sort((a, b) => (b[lbActiveCat] || 0) - (a[lbActiveCat] || 0)).slice(0, 10);
+
+    listEl.innerHTML = sorted.map((p, i) => {
+      const rankClass = i < 3 ? 'r' + (i + 1) : '';
+      const val = (p[lbActiveCat] || 0).toLocaleString('en-US');
+      const name = escHtml(p.name || 'Player');
+      const avatar = 'https://mc-heads.net/avatar/' + encodeURIComponent(p.name || 'Steve') + '/26';
+      const sub = 'Kills: ' + (p.kills || 0) + ' · Mined: ' + (p.mined || 0).toLocaleString('en-US') + ' · PvP: ' + (p.pvp || 0);
+      return (
+        '<div class="lb-row">' +
+          '<div class="lb-row-left">' +
+            '<span class="lb-rank ' + rankClass + '">' + (i + 1) + '</span>' +
+            '<img class="lb-head" src="' + avatar + '" alt="' + name + '" loading="lazy">' +
+            '<div>' +
+              '<div class="lb-name">' + name + '</div>' +
+              '<div class="lb-stats">' + sub + '</div>' +
+            '</div>' +
+          '</div>' +
+          '<span class="lb-score">' + val + ' ' + unit + '</span>' +
+        '</div>'
+      );
+    }).join('');
+
+    if (metaEl && lbMeta.synced_at) {
+      const mins = Math.round((Date.now() - new Date(lbMeta.synced_at).getTime()) / 60000);
+      metaEl.textContent = 'Live sync: ' + (mins < 1 ? 'just now' : mins + 'm ago');
+    }
+  }
+
+  async function fetchLeaderboard() {
+    const listEl = document.getElementById('home-lb-list');
+    const metaEl = document.getElementById('home-lb-meta');
+    if (!listEl) return;
+
+    if (!window.SB_URL || !window.SB_KEY) {
+      listEl.innerHTML = '<div class="lb-empty">Leaderboard config unavailable.</div>';
+      return;
+    }
+
+    try {
+      const res = await fetch(window.SB_URL + '/rest/v1/leaderboard_sync?id=eq.current&select=*', {
+        headers: { apikey: window.SB_KEY, Authorization: 'Bearer ' + window.SB_KEY }
+      });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const rows = await res.json();
+      if (rows && rows[0]) {
+        const row = rows[0];
+        lbMeta = { synced_at: row.synced_at, time_left_ms: row.time_left_ms };
+        lbEntries = typeof row.entries === 'string' ? JSON.parse(row.entries) : (row.entries || []);
+      }
+      renderLeaderboard(lbActiveCat);
+    } catch (_) {
+      if (metaEl) metaEl.textContent = 'Offline / unable to sync';
+      if (!lbEntries.length) {
+        listEl.innerHTML = '<div class="lb-empty">Unable to load live leaderboard right now.</div>';
+      }
+    }
+  }
+
   // ── Bind Events ──
   document.addEventListener('DOMContentLoaded', () => {
     const copyBtn = document.getElementById('copy-ip-btn');
@@ -177,7 +261,20 @@
       });
     });
 
+    const lbTabs = document.getElementById('home-lb-tabs');
+    if (lbTabs) {
+      lbTabs.addEventListener('click', e => {
+        const btn = e.target.closest('.lb-tab');
+        if (!btn) return;
+        lbTabs.querySelectorAll('.lb-tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderLeaderboard(btn.dataset.cat);
+      });
+    }
+
     fetchServerStatus();
+    fetchLeaderboard();
     setInterval(fetchServerStatus, 30000);
+    setInterval(fetchLeaderboard, 60000);
   });
 })();
