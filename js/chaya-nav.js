@@ -4,6 +4,7 @@
   var path = (window.location.pathname || "").toLowerCase();
   var tabs = [
     { label: "HOME", href: "index.html", match: ["index.html", "/"] },
+    { label: "RANKS", href: "index.html#ranks", match: [] },
     { label: "RULES", href: "index.html#rules", match: [] },
     { label: "TERMS", href: "index.html#terms", match: [] },
     { label: "STATUS", href: "status.html", match: ["status.html"] },
