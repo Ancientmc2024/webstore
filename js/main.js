@@ -50,6 +50,42 @@
     if (el) el.classList.remove('open');
   };
 
+  const RANK_KITS = [
+    { rank: 'ROOKIE', price: '₹10', color: '#D1D5DB', items: ['Stone Sword (Unbreaking I)', 'Stone Pickaxe (Efficiency I)', 'Stone Axe', 'Leather Helmet & Chestplate', '16x Bread'] },
+    { rank: 'KNIGHT', price: '₹30', color: '#7DD3FC', items: ['Iron Sword (Sharpness I)', 'Iron Pickaxe (Efficiency I)', 'Iron Helmet & Chestplate', 'Shield', '16x Cooked Beef'] },
+    { rank: 'WARRIOR', price: '₹50', color: '#4ADE80', items: ['Iron Sword (Sharpness II, Unbreaking I)', 'Iron Pickaxe (Efficiency II, Unbreaking I)', 'Full Iron Armor (Protection I)', '24x Cooked Beef'] },
+    { rank: 'ELITE', price: '₹80', color: '#3B82F6', items: ['Diamond Sword (Sharpness II)', 'Diamond Pickaxe (Efficiency II)', 'Full Iron Armor (Protection II)', '2x Golden Apples', '32x Cooked Beef'] },
+    { rank: 'MASTER', price: '₹100', color: '#C084FC', items: ['Diamond Sword (Sharpness III, Unbreaking II)', 'Diamond Pickaxe (Efficiency III, Unbreaking II)', 'Full Diamond Armor (Protection I)', '4x Golden Apples', '32x Cooked Beef'] },
+    { rank: 'LEGEND', price: '₹150', color: '#FACC15', items: ['Diamond Sword (Sharpness III, Unbreaking II, Looting I)', 'Diamond Pickaxe (Efficiency III, Unbreaking II, Fortune I)', 'Full Diamond Armor (Protection II, Unbreaking II)', '6x Golden Apples', '8x Ender Pearls'] },
+    { rank: 'CHAMPION', price: '₹200', color: '#EF4444', items: ['Diamond Sword (Sharpness IV, Unbreaking III, Fire Aspect I)', 'Diamond Pickaxe (Efficiency IV, Unbreaking III, Fortune II)', 'Full Diamond Armor (Protection III, Unbreaking II)', '8x Golden Apples', '16x Ender Pearls'] },
+    { rank: 'EMPEROR', price: '₹250', color: '#E879F9', items: ['Diamond Sword (Sharpness IV, Unbreaking III, Looting II, Fire Aspect II)', 'Diamond Pickaxe (Efficiency IV, Unbreaking III, Fortune II)', 'Full Diamond Armor (Protection IV, Unbreaking III)', '12x Golden Apples', '16x Ender Pearls'] },
+    { rank: 'TITAN', price: '₹300', color: '#38BDF8', items: ['Netherite Sword (Sharpness IV, Unbreaking III, Looting II)', 'Diamond Pickaxe (Efficiency V, Unbreaking III, Fortune III)', 'Full Diamond Armor (Protection IV, Unbreaking III, Mending)', '16x Golden Apples', '1x Totem of Undying'] },
+    { rank: 'OVERLORD', price: '₹350', color: '#DC2626', items: ['Netherite Sword (Sharpness V, Unbreaking III, Fire Aspect II, Looting II)', 'Netherite Pickaxe (Efficiency V, Unbreaking III, Fortune III)', 'Netherite Helmet & Chestplate (Prot III, Unb III, Mending)', 'Diamond Leggings & Boots (Prot IV, Unb III, Mending)', '16x Golden Apples', '1x Totem of Undying'] },
+    { rank: 'ASCENDANT', price: '₹400', color: '#FDE047', items: ['Netherite Sword (Sharpness V, Unbreaking III, Fire Aspect II, Looting III, Mending)', 'Netherite Pickaxe (Efficiency V, Unbreaking III, Fortune III, Mending)', 'Full Netherite Armor (Protection IV, Unbreaking III, Mending)', '24x Golden Apples', '2x Totems of Undying'] },
+    { rank: 'IMMORTAL', price: '₹450', color: '#22D3EE', items: ['Netherite Sword (Sharp V, Unb III, Fire II, Looting III, Sweeping III, Mending)', 'Netherite Pickaxe (Eff V, Unb III, Fortune III, Mending)', 'Netherite Axe (Sharp V, Eff V, Unb III, Mending)', 'Full Maxed Netherite Armor (Prot IV, Unb III, Mending)', '32x Golden Apples', '1x Enchanted Golden Apple', '2x Totems of Undying'] },
+    { rank: 'GOD', price: '₹500', color: '#E53E3E', items: ['Netherite Sword (Sharp V, Unb III, Fire II, Looting III, Sweeping III, Mending)', 'Netherite Pickaxe (Eff V, Unb III, Fortune III, Mending)', 'Netherite Axe (Sharp V, Eff V, Unb III, Mending)', 'Full Maxed Netherite Armor (Prot IV, Unb III, Mending)', 'Bow (Power V, Punch II, Flame, Infinity, Unb III) + Arrow', '32x Golden Apples', '2x Enchanted Golden Apples', '3x Totems of Undying', '16x Ender Pearls'] }
+  ];
+
+  window.openKitModal = function (rankName) {
+    const kit = RANK_KITS.find(k => k.rank === rankName);
+    if (!kit) return;
+    const badge = document.getElementById('kit-modal-badge');
+    const title = document.getElementById('kit-modal-title');
+    const sub = document.getElementById('kit-modal-sub');
+    const list = document.getElementById('kit-modal-items');
+    if (badge) {
+      badge.textContent = kit.rank + ' · ' + kit.price;
+      badge.style.color = kit.color;
+      badge.style.borderColor = kit.color;
+    }
+    if (title) title.textContent = '/kit ' + kit.rank.toLowerCase();
+    if (sub) sub.textContent = 'Items included in the ' + kit.rank + ' (' + kit.price + ') kit:';
+    if (list) {
+      list.innerHTML = kit.items.map(item => '<li>' + escHtml(item) + '</li>').join('');
+    }
+    openModal('kit-modal');
+  };
+
   window.openPlayModal = function () {
     openModal('play-modal');
   };
