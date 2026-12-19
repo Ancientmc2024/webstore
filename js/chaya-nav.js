@@ -5,6 +5,7 @@
   var tabs = [
     { label: "HOME", href: "index.html", match: ["index.html", "/"] },
     { label: "RULES", href: "index.html#rules", match: [] },
+    { label: "TERMS", href: "index.html#terms", match: [] },
     { label: "STATUS", href: "status.html", match: ["status.html"] },
     { label: "LEADERBOARD", href: "index.html#leaderboard", match: [] },
     { label: "STAFF", href: "index.html#staff", match: [] }
