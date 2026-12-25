@@ -63,7 +63,20 @@
     { rank: 'OVERLORD', price: '₹350', color: '#DC2626', items: ['Netherite Sword (Sharpness V, Unbreaking III, Fire Aspect II, Looting II)', 'Netherite Pickaxe (Efficiency V, Unbreaking III, Fortune III)', 'Netherite Helmet & Chestplate (Prot III, Unb III, Mending)', 'Diamond Leggings & Boots (Prot IV, Unb III, Mending)', '16x Golden Apples', '1x Totem of Undying'] },
     { rank: 'ASCENDANT', price: '₹400', color: '#FDE047', items: ['Netherite Sword (Sharpness V, Unbreaking III, Fire Aspect II, Looting III, Mending)', 'Netherite Pickaxe (Efficiency V, Unbreaking III, Fortune III, Mending)', 'Full Netherite Armor (Protection IV, Unbreaking III, Mending)', '24x Golden Apples', '2x Totems of Undying'] },
     { rank: 'IMMORTAL', price: '₹450', color: '#22D3EE', items: ['Netherite Sword (Sharp V, Unb III, Fire II, Looting III, Sweeping III, Mending)', 'Netherite Pickaxe (Eff V, Unb III, Fortune III, Mending)', 'Netherite Axe (Sharp V, Eff V, Unb III, Mending)', 'Full Maxed Netherite Armor (Prot IV, Unb III, Mending)', '32x Golden Apples', '1x Enchanted Golden Apple', '2x Totems of Undying'] },
-    { rank: 'GOD', price: '₹500', color: '#E53E3E', items: ['Netherite Sword (Sharp V, Unb III, Fire II, Looting III, Sweeping III, Mending)', 'Netherite Pickaxe (Eff V, Unb III, Fortune III, Mending)', 'Netherite Axe (Sharp V, Eff V, Unb III, Mending)', 'Full Maxed Netherite Armor (Prot IV, Unb III, Mending)', 'Bow (Power V, Punch II, Flame, Infinity, Unb III) + Arrow', '32x Golden Apples', '2x Enchanted Golden Apples', '3x Totems of Undying', '16x Ender Pearls'] }
+    { rank: 'GOD', price: '₹500', color: '#E53E3E', items: [
+      'Netherite Sword (Sharpness V / Smite V / Bane V, Sweeping Edge III, Looting III, Fire Aspect, Unbreaking III, Mending)',
+      'Netherite Pickaxe (Efficiency V, Fortune III / Silk Touch, Unbreaking III, Mending)',
+      'Netherite Axe (Efficiency V, Sharpness V / Smite V, Silk Touch / Fortune III, Unbreaking III, Mending)',
+      'Netherite Shovel (Efficiency V, Silk Touch / Fortune III, Unbreaking III, Mending)',
+      'Netherite Hoe (Efficiency, Silk Touch / Fortune III, Unbreaking III, Mending)',
+      'Mace (Density V / Breach IV, Wind Burst III, Fire Aspect II, Unbreaking III, Mending)',
+      'Trident (Impaling V, Loyalty III + Channeling / Riptide III, Unbreaking III, Mending)',
+      'Shield (Unbreaking III, Mending)',
+      'Netherite Helmet (Protection IV, Respiration III, Aqua Affinity, Thorns III, Unbreaking III, Mending)',
+      'Netherite Chestplate (Protection IV, Thorns III, Unbreaking III, Mending)',
+      'Netherite Leggings (Protection IV, Swift Sneak III, Thorns III, Unbreaking III, Mending)',
+      'Netherite Boots (Protection IV, Feather Falling IV, Depth Strider III, Soul Speed III, Thorns III, Unbreaking III, Mending)'
+    ] }
   ];
 
   window.openKitModal = function (rankName) {
